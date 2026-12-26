@@ -2,12 +2,19 @@ version: v0.4
 project:
   name: Shannon capacity of hypergraphs via quotient recursion
   description: >-
-    Five unconditional results on exponential growth rates of codes.
-    Sunflower capacity is at least 3/2. The seventh power of capset
-    capacity is at least 268 and at least 192r - 32 + 6/(r - 1), where
-    r is sunflower capacity. The square of two-arm admissible capacity
-    is at least 2 + sqrt(2). With three or more arms the capacity is
-    exactly two. The comparison requires no numerical certificates.
+    Let C₃ denote the capset hypergraph, S₂ the Erdős–Szemerédi sunflower
+    hypergraph, and Aₙ the generalization of Edel’s admissible set hypergraph
+    to n nonzero symbols. In Edel’s construction, independent sets in powers
+    of A₂ specify how to combine smaller capsets into larger ones.
+
+    Using quotient recursion, we prove in Lean 4 that Θ(C₃) > 2.242213659,
+    Θ(S₂) > 1.583327478, and Θ(A₂) > 1.920892213. For every n ≥ 3, we
+    prove the exact formula Θ(Aₙ) = 2.
+
+    The three decimal bounds use the supplied numerical certificates,
+    checked by Lean’s compiled evaluator. The Palomar comparison covers
+    the exact equality and four other kernel-checked results, including
+    an inequality relating capset and sunflower capacities.
   authors: [Eric Naslund]
   responsible_maintainers: [Eric Naslund]
   license: Apache-2.0
