@@ -1,0 +1,93 @@
+version: v0.4
+project:
+  name: Shannon capacity of hypergraphs via quotient recursion
+  description: >-
+    Five unconditional results on exponential growth rates of codes.
+    Sunflower capacity is at least 3/2. The seventh power of capset
+    capacity is at least 268 and at least 192r - 32 + 6/(r - 1), where
+    r is sunflower capacity. The square of two-arm admissible capacity
+    is at least 2 + sqrt(2). With three or more arms the capacity is
+    exactly two. The comparison requires no numerical certificates.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 11B75]
+sources:
+  - title: Lower Bounds for Hypergraph Shannon Capacity via Quotient Recursion
+    authors: [Eric Naslund]
+    type: manuscript
+    location: >-
+      Unpublished working draft, 23 December 2026. Sections 2, 7, 9, 10,
+      12.1, 13 and 14.1. See the statement locators below and in README.md.
+    relationship: adapts
+    note: >-
+      The development adapts the finite-code model, weighted square construction,
+      valuation argument and nested seven-coordinate quotient. The explicit
+      transfer formula is derived here by combining the arm and endpoint
+      estimates. The manuscript is not needed to check the proofs.
+    author_endorsement: participated
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex]
+      framework: Codex
+      tool_setup: >-
+        Lean 4 and Mathlib with symbolic proofs, exact arithmetic and
+        finite enumeration by kernel reduction.
+      prompting_notes: >-
+        Eric Naslund directed the mathematical project and requested a
+        self-contained Lean formalization and independent audit. Codex
+        assisted with proofs, the transfer inequality, verification and
+        packaging.
+  notes: >-
+    Claude Code assisted with research software. Claude Opus 5.6 performed
+    read-only reviews of the proposed package. It did not run the build
+    or the certificate replay. No AI service is needed for verification.
+fidelity:
+  divergences: >-
+    The compared results use only the finite-code definition of capacity.
+    For S2, repeated indices enforce an antichain. The argument relating
+    that convention to unrestricted sunflower-free families via a largest
+    layer is explained informally in README.md. For three or more arms the
+    statement concerns unweighted capacity. The elementary bounds and
+    transfer formula are deductions from the cited constructions.
+    The separate Certificates module proves conditional decimal refinements.
+    Records uses native_decide for their numerical premises. Neither module
+    is imported by the compared proofs, and no decimal refinement is claimed
+    in the comparison.
+review:
+  status: self-assessed
+  notes: >-
+    Local checks included a clean build, the Lean Comparator, two external
+    proof checkers, an axiom audit, rendering and the optional numerical
+    replay. The independent AI reviews assessed the source files only.
+    No independent human peer review or registry acceptance is claimed.
+alignment:
+  namespace: Shannon
+  statements:
+    - source: Section 10, Theorem 78 and Lemma 80 at the binary target
+      lean: Shannon.sunflower_lower
+      module: Solution
+      status: proved
+    - source: Section 14.1, equation (14.3) with the Section 10 endpoint estimates
+      lean: Shannon.capset_lower
+      module: Solution
+      status: proved
+      note: Specializes the transfer argument at r = 3/2.
+    - source: Derived from Lemmas 80 and 87 and equations (14.2) and (14.3)
+      lean: Shannon.capset_transfer
+      module: Solution
+      status: proved
+      note: Relates the two capacities directly, with no numerical hypothesis.
+    - source: Section 12.1, equation (12.3) and the endpoint estimates of Lemma 80
+      lean: Shannon.admissible_two_lower
+      module: Solution
+      status: proved
+    - source: Section 9, Theorem 74 and Corollary 76, unweighted conclusion
+      lean: Shannon.admissible
+      module: Solution
+      status: proved
