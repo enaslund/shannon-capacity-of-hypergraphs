@@ -1,37 +1,49 @@
 # Shannon capacity of hypergraphs
 
-[Eric Naslund](https://github.com/enaslund) · [Lean proofs and certificates](formalizations/2026-12-26-capset-sunflower-bound/) · [Apache-2.0](LICENSE)
+For the **capset hypergraph** $C_3$ and the **Erdős–Szemerédi sunflower hypergraph** $S_2$, we prove
+
+$$
+\Theta(C_3) > 2.242213659
+\qquad\text{and}\qquad
+\Theta(S_2) > 1.583327478.
+$$
+
+For **every sufficiently large** $n$, both statements hold.
+
+- There is a **capset** in $\mathbb{F}_3^n$ with more than $(2.242213659)^n$ points.
+  It contains no three-term arithmetic progression $x, x+d, x+2d$ with $d \ne 0$.
+- There is a **sunflower-free family** of more than $(1.583327478)^n$ subsets of $\{1,\ldots,n\}$.
+  No three distinct members $A,B,C$ satisfy $A\cap B = A\cap C = B\cap C$.
+
+## Admissible sets
+
+Independent sets in powers of $A_2$ are the admissible sets used in
+[Edel’s extended product construction](https://arxiv.org/pdf/2209.10045#page=2).
+They specify how to combine smaller capsets into larger ones. Let $A_n$
+denote the generalization to $n$ nonzero symbols. We prove
+
+$$
+\Theta(A_2)>1.920892213
+\qquad\text{and}\qquad
+\Theta(A_n)=2 \quad\text{for every }n\ge 3.
+$$
+
+## Why the bounds hold for every sufficiently large dimension
+
+Write $\alpha_m(H)$ for the largest independent set size in the $m$-th
+power of $H$. The Shannon capacity is
+$\Theta(H)=\sup_{m\ge 1}\alpha_m(H)^{1/m}$.
+
+A code is an independent set of words. A strict bound $\Theta(H)>b$
+gives a code of some length $k$ with
+$M>b^k$ words. Write $n=qk+s$ with $0\le s<k$. Concatenating $q$ copies
+of the code and appending $s$ fixed coordinates gives $M^q$ words of
+length $n$. Since $M^{q/n}$ tends to $M^{1/k}>b$, the resulting code
+has more than $b^n$ words for every sufficiently large $n$.
+
+## Quotient recursion
 
 In this repository we prove new lower bounds for various capacity problems using a new recursive approach that I call *quotient recursion* that can actually solve Hypergraph capacity problems.
-
-## Results
-
-The Shannon capacity $\Theta(H)$ measures how fast the largest independent
-set grows in powers of $H$. If $\alpha_m(H)$ is the largest size in the
-$m$-th power, then
-
-$$
-\Theta(H) = \sup_{m \ge 1} \alpha_m(H)^{1/m}.
-$$
-
-| Hypergraph | Capacity | Lean proof |
-|---|---|---|
-| Capset hypergraph $C_3$ | $\Theta(C_3) > 2.242213659$ | [Capsets](formalizations/2026-12-26-capset-sunflower-bound/Records.lean#L38-L39) |
-| Erdős–Szemerédi sunflower hypergraph $S_2$ | $\Theta(S_2) > 1.583327478$ | [Sunflowers](formalizations/2026-12-26-capset-sunflower-bound/Records.lean#L29-L30) |
-| Edel’s admissible sets $A_2$ | $\Theta(A_2) > 1.920892213$ | [Two nonzero symbols](formalizations/2026-12-26-capset-sunflower-bound/Records.lean#L35-L36) |
-| Generalized admissible hypergraphs $A_n$ | $\Theta(A_n) = 2$ for every $n \ge 3$ | [Exact capacity](formalizations/2026-12-26-capset-sunflower-bound/Shannon/Admissible.lean#L386) |
-
-All four results are formalized in Lean 4. The three decimal bounds are
-rounded down here. Their proofs use the supplied numerical certificates
-and Lean’s compiled evaluator (`native_decide`). The equality for $n \ge 3$
-is checked by the Lean kernel alone.
-
-## How the problems are connected
-
-A capset is a subset of $\mathbb{F}_3^m$ with no three distinct points
-summing to zero. A sunflower consists of three distinct sets whose pairwise
-intersections are all equal. Independent sets in powers of $A_2$
-are precisely the admissible sets used to combine smaller capsets in [Edel’s extended product construction](https://arxiv.org/pdf/2209.10045#page=2).
 
 Quotient recursion groups words into blocks and records which triples of
 blocks can contain a forbidden configuration. We can then use a construction
@@ -46,8 +58,17 @@ $$
 Taking $r=3/2$ gives $\Theta(C_3)^7 \ge 268$. The stronger decimal bound
 above uses further inequalities and the numerical certificates.
 
-## Formalization
+## Lean formalization
+
+All four capacity results are formalized in Lean 4. The three decimal bounds
+are rounded down here. The proofs for [capsets](formalizations/2026-12-26-capset-sunflower-bound/Records.lean#L38-L39),
+[sunflowers](formalizations/2026-12-26-capset-sunflower-bound/Records.lean#L29-L30) and [admissible sets with two nonzero symbols](formalizations/2026-12-26-capset-sunflower-bound/Records.lean#L35-L36)
+use the supplied certificates and Lean’s compiled evaluator (`native_decide`).
+The [exact formula for three or more nonzero symbols](formalizations/2026-12-26-capset-sunflower-bound/Shannon/Admissible.lean#L386)
+is checked by the Lean kernel alone.
 
 The [proof guide](formalizations/2026-12-26-capset-sunflower-bound/README.md) explains
 the definitions, the five kernel-checked theorems, and how to reproduce
 the numerical calculations. All Lean sources and certificate data are included.
+
+[Eric Naslund](https://github.com/enaslund) · [Lean proofs and certificates](formalizations/2026-12-26-capset-sunflower-bound/) · [Apache-2.0](LICENSE)

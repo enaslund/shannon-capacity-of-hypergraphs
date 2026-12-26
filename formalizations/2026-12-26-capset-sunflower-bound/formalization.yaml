@@ -1,20 +1,15 @@
 version: v0.4
 project:
   name: Shannon capacity of hypergraphs via quotient recursion
-  description: >-
-    Let C₃ denote the capset hypergraph, S₂ the Erdős–Szemerédi sunflower
-    hypergraph, and Aₙ the generalization of Edel’s admissible set hypergraph
-    to n nonzero symbols. In Edel’s construction, independent sets in powers
-    of A₂ specify how to combine smaller capsets into larger ones.
+  description: |-
+    We prove Θ(C₃) > 2.242213659 for the capset hypergraph and
+    Θ(S₂) > 1.583327478 for the Erdős–Szemerédi sunflower hypergraph.
 
-    Using quotient recursion, we prove in Lean 4 that Θ(C₃) > 2.242213659,
-    Θ(S₂) > 1.583327478, and Θ(A₂) > 1.920892213. For every n ≥ 3, we
-    prove the exact formula Θ(Aₙ) = 2.
+    For every sufficiently large n, there is a subset of 𝔽₃ⁿ with more than (2.242213659)ⁿ points and no nontrivial three-term arithmetic progression. There is also a family of more than (1.583327478)ⁿ subsets of {1, …, n} in which no three distinct sets have equal pairwise intersections.
 
-    The three decimal bounds use the supplied numerical certificates,
-    checked by Lean’s compiled evaluator. The Palomar comparison covers
-    the exact equality and four other kernel-checked results, including
-    an inequality relating capset and sunflower capacities.
+    In Edel’s construction, large independent sets in powers of A₂ specify how to combine smaller capsets into larger ones. Let Aₙ denote the generalization of his admissible set hypergraph to n nonzero symbols. We prove Θ(A₂) > 1.920892213 and Θ(Aₙ) = 2 for every n ≥ 3.
+
+    We obtain these results by quotient recursion and formalize them in Lean 4. The three decimal bounds use numerical certificates checked by Lean’s compiled evaluator. The Palomar comparison covers the exact equality and four other kernel-checked results, including an inequality relating capset and sunflower capacities.
   authors: [Eric Naslund]
   responsible_maintainers: [Eric Naslund]
   license: Apache-2.0
