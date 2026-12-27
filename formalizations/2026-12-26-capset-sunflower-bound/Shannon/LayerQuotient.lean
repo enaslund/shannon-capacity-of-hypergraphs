@@ -1,6 +1,6 @@
 module
 
-public import Shannon.LayerBase
+public import Shannon.Target
 
 @[expose] public section
 
@@ -85,7 +85,7 @@ private lemma quotient_positive (M : Model β) (s : Finset ι) (t : β → Finse
   have : Nonempty β := ⟨hv.choose⟩
   apply le_of_forall_pos_le_add
   intro ε hε
-  have hc : (0:ℝ) < Fintype.card β := by positivity
+  have hc : (0:ℝ) < Fintype.card β := Nat.cast_pos.mpr Fintype.card_pos
   let δ := ε / Fintype.card β
   have hδ : 0 < δ := div_pos hε hc
   let X := (block G s).graph (fun i => w i.val) hs

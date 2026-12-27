@@ -91,12 +91,4 @@ lemma direction_laws : ContactLaws (direction V) where
       · exact hw 1
     linarith only [h,h']
 
-lemma dir_support (x : Fin 2 → ℝ) {p : Fin 2 → ℝ} (h : Contact (direction V) p x)
-    {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
-    a + p 0 * b / x 0 + p 1 * c / x 1 ≤ A V a b c := by
-  have hl := (h.support ![b,c] (by intro i; fin_cases i <;> simp [hb,hc])).trans
-    (dir_le V _ ha)
-  simp [Fin.sum_univ_succ] at hl
-  linarith
-
 end Shannon.Adm

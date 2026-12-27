@@ -134,7 +134,7 @@ theorem combine {w u v : ι → ℝ} (hu : ∀ i, 0 ≤ u i) (hv : ∀ i, 0 ≤ 
   apply le_of_forall_pos_le_add
   intro ε hε
   let n := (Fintype.card ι : ℝ)
-  have hn : 0 < n := by unfold n; positivity
+  have hn : 0 < n := Nat.cast_pos.mpr Fintype.card_pos
   let δ := ε / (2*n)
   have hd : 0 < δ := by unfold δ; positivity
   have h (a : ι → ℝ) (ha : ∀ i, 0 ≤ a i) : ∃ i, 0 < a i + δ :=

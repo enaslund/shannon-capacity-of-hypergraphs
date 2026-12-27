@@ -1,65 +1,59 @@
 module
 
-public import Shannon.AdmEvolutionDef
 public import Shannon.AdmEuler
+public import Shannon.AdmRates
+public import Shannon.AdmDiscount
 
 @[expose] public section
 
 /-!
-# Soundness of the rational evolution
+# Evaluating a finite Taylor sum on a supporting form
 
-Each arithmetic term is bounded using the same vector of log prices.
-The discount is rounded down by replacing exp(-s/N) by max(1-s/N,0)
-before raising it to the N-th power. The time chosen by the certificate
-is exact and need not approximate any particular real logarithm.
+The control and the lower bound for the directional derivative may
+come from different contacts. The fourth-letter estimate enters in
+the transpose of the generator. Every truncation degree is sound.
 -/
-namespace Shannon.AdmEvolution
-open Tensor Adm AdmCircuit Finset
+
+namespace Shannon.Adm.Partition
+open Tensor AdmEvolution Finset
+
+def act (l : Tr Term) (U W B C : Term) (p : Tr Term) : Tr Term :=
+  ⟨add (prod p.b W) (prod (prod p.c l.a) U),
+    add (prod (prod p.b B) U) (prod (prod p.c l.c) W),
+    add (prod (prod p.b C) W) (prod (prod p.c l.b) U)⟩
+
+def byTerm (z : Term) (p : Tr Term) : Tr Term :=
+  ⟨prod z p.a,prod z p.b,prod z p.c⟩
+
+def addRow (p q : Tr Term) : Tr Term := ⟨add p.a q.a,add p.b q.b,add p.c q.c⟩
+
+def partialSum (tick : ℕ) (l : Tr Term) (U W B C : Term) (p : Tr Term) :
+    ℕ → Tr Term × Tr Term
+  | 0 => (p,p)
+  | j+1 =>
+    let (r,q) := partialSum tick l U W B C p j
+    let r' := act l U W B C r
+    let t := frac (tick^(j+1)) (grid^(j+1) * (j+1).factorial)
+    (r',addRow q (byTerm t r'))
+
+def evolve (tick n : ℕ) (l : Tr Term) (b c : DirectionPair) (p : Tr Term) : Tr Term :=
+  byTerm (discount tick) (partialSum tick l b.left b.right c.alpha c.beta p n).2
 
 variable {V : Global adm} {y : ℕ → ℝ}
-
-private lemma sq_ok {z : Term} {r : ℝ} (hz : Valid (costs y) z r) (n : ℕ) :
-    Valid (costs y) (squarings z n) (r^(2^n)) := by
-  induction n with
-  | zero => simpa [squarings] using hz
-  | succ n ih =>
-    rw [squarings,pow_succ,pow_mul,sq]
-    exact ih.prod ih
-
-private lemma gp : 0 < grid := by unfold grid; positivity
-private lemma sp : 0 < steps := by unfold steps; positivity
-
-lemma discount_ok (tick : ℕ) :
-    Valid (costs y) (discount tick) (Real.exp (-((tick:ℝ)/grid))) := by
-  have hG : (0:ℝ) < grid := Nat.cast_pos.mpr gp
-  have hN : (0:ℝ) < steps := Nat.cast_pos.mpr sp
-  have e : Real.exp (-((tick:ℝ)/grid)) =
-      (Real.exp (-((tick:ℝ)/grid) / steps)) ^ steps := by
-    rw [← Real.exp_nat_mul,mul_div_cancel₀ _ hN.ne']
-  rw [e]
-  unfold discount
-  apply sq_ok
-  refine (frac_ok (mul_pos gp sp)).weaken ?_
-  by_cases h : tick ≤ grid * steps
-  · refine le_trans ?_ (Real.add_one_le_exp _)
-    rw [Nat.cast_sub h,Nat.cast_mul]
-    exact le_of_eq (by field_simp; ring)
-  rw [Nat.sub_eq_zero_of_le (le_of_not_ge h),Nat.cast_zero,zero_div]
-  exact (Real.exp_pos _).le
 
 noncomputable section
 def scaled (z : ℝ) (p : Tr ℝ) : Tr ℝ := ⟨z*p.a,z*p.b,z*p.c⟩
 def added (p q : Tr ℝ) : Tr ℝ := ⟨p.a+q.a,p.b+q.b,p.c+q.c⟩
 
 lemma scaled_ok {p : Tr Term} {r : Tr ℝ} {z : Term} {s : ℝ}
-    (hz : Valid (costs y) z s) (hp : Tracks y p r) :
+    (hz : OK y z s) (hp : Tracks y p r) :
     Tracks y (byTerm z p) (scaled s r) :=
   ⟨hz.prod hp.1,hz.prod hp.2.1,hz.prod hp.2.2⟩
 
 lemma added_ok {p q : Tr Term} {r t : Tr ℝ}
-    (hy : ∀ i, y i ∈ Set.Ioc (0:ℝ) 1) (hp : Tracks y p r) (hq : Tracks y q t) :
+    (hy : Box y) (hp : Tracks y p r) (hq : Tracks y q t) :
     Tracks y (addRow p q) (added r t) :=
-  ⟨hp.1.add (nn hy) hq.1,hp.2.1.add (nn hy) hq.2.1,hp.2.2.add (nn hy) hq.2.2⟩
+  ⟨hp.1.add hy hq.1,hp.2.1.add hy hq.2.1,hp.2.2.add hy hq.2.2⟩
 
 lemma pairing_scaled (s : ℝ) (p X : Tr ℝ) : pairing (scaled s p) X = s*pairing p X := by
   simp only [scaled,pairing]
@@ -69,21 +63,21 @@ lemma pairing_added (p q X : Tr ℝ) : pairing (added p q) X = pairing p X + pai
   simp only [added,pairing]
   ring
 
-variable {l U W B C : Term} {p : Tr Term} {r : Tr ℝ}
+variable {l : Tr Term} {U W B C : Term} {p : Tr Term} {r : Tr ℝ}
 
-lemma act_ok (d : Driver V) (hy : ∀ i, y i ∈ Set.Ioc (0:ℝ) 1)
-    (hl : Valid (costs y) l (lam V))
-    (hu : Valid (costs y) U d.u) (hv : Valid (costs y) W d.v)
-    (ha : Valid (costs y) B d.α) (hb : Valid (costs y) C d.β)
+lemma act_ok (d : Driver V) (hy : Box y)
+    (hl : Tracks y l d.k)
+    (hu : OK y U d.u) (hv : OK y W d.v)
+    (ha : OK y B d.α) (hb : OK y C d.β)
     (hp : Tracks y p r) : Tracks y (act l U W B C p) (d.right r) :=
-  ⟨(hp.2.1.prod hv).add (nn hy) (hp.2.2.prod hu),
-    ((hp.2.1.prod ha).prod hu).add (nn hy) ((hp.2.2.prod hl).prod hv),
-    (hp.2.1.prod hb).prod hv⟩
+  ⟨(hp.2.1.prod hv).add hy ((hp.2.2.prod hl.1).prod hu),
+    ((hp.2.1.prod ha).prod hu).add hy ((hp.2.2.prod hl.2.2).prod hv),
+    ((hp.2.1.prod hb).prod hv).add hy ((hp.2.2.prod hl.2.1).prod hu)⟩
 
-lemma partial_ok (d : Driver V) (tick : ℕ) (hy : ∀ i, y i ∈ Set.Ioc (0:ℝ) 1)
-    (hl : Valid (costs y) l (lam V))
-    (hu : Valid (costs y) U d.u) (hv : Valid (costs y) W d.v)
-    (ha : Valid (costs y) B d.α) (hb : Valid (costs y) C d.β)
+lemma partial_ok (d : Driver V) (tick : ℕ) (hy : Box y)
+    (hl : Tracks y l d.k)
+    (hu : OK y U d.u) (hv : OK y W d.v)
+    (ha : OK y B d.α) (hb : OK y C d.β)
     (hp : Tracks y p r) (n : ℕ) :
     Tracks y (partialSum tick l U W B C p n).1 (d.right^[n] r) ∧
       ∃ q, Tracks y (partialSum tick l U W B C p n).2 q ∧
@@ -103,18 +97,17 @@ lemma partial_ok (d : Driver V) (tick : ℕ) (hy : ∀ i, y i ∈ Set.Ioc (0:ℝ
     simp only [Nat.cast_pow,Nat.cast_mul,div_pow]
     ring
 
-theorem evolve_ok {u v α β : ℝ} (tick : ℕ)
-    (hy : ∀ i, y i ∈ Set.Ioc (0:ℝ) 1)
-    (hl : Valid (costs y) l (lam V))
-    (hu : Valid (costs y) U u) (hv : Valid (costs y) W v)
-    (ha : Valid (costs y) B α) (hb : Valid (costs y) C β)
-    (hd : direction V ![u,v] = 1)
-    (hs : ∀ b c, 0 ≤ b → 0 ≤ c → α*b+β*c ≤ direction V ![b,c])
-    (hp : Supports V y p) : Supports V y (evolve tick l U W B C p) := by
-  let d : Driver V := ⟨u,v,α,β,hu.1,hv.1,ha.1,hb.1,hd,hs⟩
+theorem evolve_ok {b c : DirectionPair} (hy : Box y) (tick n : ℕ)
+    (hl : Edge V y l) (huv : Certified V y b) (hab : Certified V y c)
+    (hp : Supports V y p) : Supports V y (evolve tick n l b c p) := by
+  obtain ⟨u,v,_,_,hu,hv,_,_,hd,_⟩ := huv
+  obtain ⟨_,_,α,β,_,_,ha,hb,_,hs⟩ := hab
+  obtain ⟨k,hk,hK⟩ := hl
+  let d : Driver V :=
+    ⟨u,v,α,β,hu.1,hv.1,ha.1,hb.1,k,hk.1.1,hk.2.1.1,hk.2.2.1,hK,hd,hs⟩
   obtain ⟨r,hr,lo⟩ := hp
   have hr' : nonneg r := ⟨hr.1.1,hr.2.1.1,hr.2.2.1⟩
-  obtain ⟨_,q,hq,he⟩ := partial_ok d tick hy hl hu hv ha hb hr 44
+  obtain ⟨_,q,hq,he⟩ := partial_ok d tick hy hk hu hv ha hb hr n
   refine ⟨_,scaled_ok (discount_ok tick) hq,fun a b c h₁ h₂ h₃ => ?_⟩
   let X : Tr ℝ := ⟨a,b,c⟩
   let s := (tick:ℝ) / grid
@@ -122,9 +115,9 @@ theorem evolve_ok {u v α β : ℝ} (tick : ℕ)
   have ht : 0 ≤ s := by unfold s; positivity
   change pairing (scaled (Real.exp (-s)) q) X ≤ A V X.a X.b X.c
   rw [pairing_scaled,he]
-  refine (mul_le_mul_of_nonneg_left (d.truncation_le hr' lo hX ht 44)
+  refine (mul_le_mul_of_nonneg_left (d.truncation_le hr' lo hX ht n)
     (Real.exp_pos (-s)).le).trans ?_
   rw [← mul_assoc,← Real.exp_add,neg_add_cancel,Real.exp_zero,one_mul]
 
 end
-end Shannon.AdmEvolution
+end Shannon.Adm.Partition

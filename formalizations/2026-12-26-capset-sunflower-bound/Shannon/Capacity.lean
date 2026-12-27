@@ -7,19 +7,17 @@ public import Mathlib.Logic.Equiv.Fin.Basic
 @[expose] public section
 
 /-!
-# Unweighted capacity and a uniform quotient
+# Unweighted capacity
 
 A weak ternary relation includes the diagonal. We use the supremum
-formulation of capacity, so a finite code gives a lower bound without a
-limit argument. In a uniform quotient each letter of an outer code can
-be replaced independently by any one of the same number of inner words.
+formulation of capacity, so a finite code gives a lower bound without a limit argument.
 -/
 
 namespace Shannon
 
 abbrev Weak (α : Type) := α → α → α → Prop
 
-variable {α β ι : Type} {H : Weak α} {Q : Weak β} {n b k : ℕ}
+variable {α ι : Type} {H : Weak α} {n k : ℕ}
 
 /-- The only weak triples of indexed words have all three indices equal.
 For a relation containing every diagonal, this also ensures injectivity. -/
@@ -76,53 +74,6 @@ theorem capacity_le [Nonempty α] {x : ℝ} (hx : 0 ≤ x)
   apply le_of_pow_le_pow_left₀ hn.ne' hx
   rw [Real.rpow_inv_natCast_pow (Nat.cast_nonneg _) hn.ne']
   exact h n hn ι w hw
-
-/-- An outer letter specifies a length-`b` block of `k` independent words.
-Every weak triple of inner words must project to a weak outer triple. -/
-structure UniformQuotient (H : Weak α) (Q : Weak β) (b k : ℕ) where
-  block : β → Fin k → Fin b → α
-  projects : ∀ i j l u v z,
-    (∀ t, H (block i u t) (block j v t) (block l z t)) → Q i j l
-  independent : ∀ i, IsCode H (block i)
-
-namespace UniformQuotient
-
-variable (e : UniformQuotient H Q b k)
-
-/-- Choose an inner word independently for each coordinate of the outer word. -/
-def lift (w : ι → Fin n → β) (i : ι × (Fin n → Fin k)) (s : Fin (n * b)) : α :=
-  let ct := finProdFinEquiv.symm s
-  e.block (w i.1 ct.1) (i.2 ct.1) ct.2
-
-theorem lift_isCode {w : ι → Fin n → β} (hw : IsCode Q w) :
-    IsCode H (e.lift w) := by
-  rintro ⟨i,u⟩ ⟨j,v⟩ ⟨l,z⟩ h
-  have h' : ∀ c t, H (e.block (w i c) (u c) t)
-      (e.block (w j c) (v c) t) (e.block (w l c) (z c) t) := by
-    intro c t
-    simpa [lift] using h (finProdFinEquiv (c,t))
-  obtain ⟨rfl, rfl⟩ := hw i j l fun c => e.projects _ _ _ _ _ _ (h' c)
-  have aux := fun c => e.independent (w i c) (u c) (v c) (z c) (h' c)
-  exact ⟨Prod.ext rfl (funext fun c => (aux c).1), Prod.ext rfl (funext fun c => (aux c).2)⟩
-
-include e in
-/-- A uniform quotient proves a capacity inequality at every outer length.
-The alphabet of the outer graph need only be nonempty. -/
-theorem capacity_bound [Fintype α] [Nonempty α] [Nonempty β]
-    (diag : ∀ a, H a a a) (hb : 0 < b) (hk : 0 < k) :
-    k * capacity Q ≤ capacity H ^ b := by
-  have hp : 0 < (k : ℝ) := by exact_mod_cast hk
-  have hH := le_trans zero_le_one (one_le_capacity diag)
-  apply (le_div_iff₀' hp).mp
-  apply capacity_le (div_nonneg (pow_nonneg hH _) hp.le)
-  intro n hn ι f w hw
-  have h := (e.lift_isCode hw).card_le_capacity_pow diag (Nat.mul_pos hn hb)
-  rw [Fintype.card_prod, Fintype.card_fun, Fintype.card_fin, Fintype.card_fin,
-    Nat.cast_mul, Nat.cast_pow, Nat.mul_comm n b, pow_mul] at h
-  rw [div_pow, le_div_iff₀ (pow_pos hp _)]
-  exact h
-
-end UniformQuotient
 
 /-- The capset weak relation on the additive group of order three. -/
 def C3 : Weak (Fin 3) := fun a b c => a + b + c = 0

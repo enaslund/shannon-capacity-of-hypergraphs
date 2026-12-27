@@ -56,10 +56,12 @@ def Pool.graph (W : Pool F p) : Graph :=
       have ht := F.weight _ _ hxs _ h
       exact NNReal.coe_pos.mp (ht.symm ▸ F.pos _ _ hxs)⟩
 
-def Bound (V : Global cap) (F : Frame α) (p : List ℕ) (a : ℝ) : Prop :=
+variable {T : Graph}
+
+def Bound (V : Global T) (F : Frame α) (p : List ℕ) (a : ℝ) : Prop :=
   ∃ W : Pool F p, a ≤ V.val W.graph
 
-variable (V : Global cap)
+variable (V : Global T)
 
 theorem leaf (F : Frame α) (i n : ℕ) (hn : 0 < n)
     (h : (i,n) ∈ F.leaves.map (fun r => (r.1,r.2.length))) :

@@ -19,7 +19,7 @@ namespace Shannon.Layer
 open Tensor Target Flags
 open scoped Classical
 
-variable (V : Global cap) {g : ℝ} (hg : 0 ≤ g) (H : FlagBound V g)
+variable (V : Global cap)
 
 private lemma cyclic (v : Fin 3 → ℝ) (a : Fin 3) :
     ternary.price V (fun i => v (i+a)) ≤ ternary.price V v := by
@@ -93,13 +93,6 @@ theorem weighted_of_rank {η : ℝ} (hη : 0 ≤ η) (R : RankBound V η)
   refine (mul_le_mul_of_nonneg_left h ?_).trans ((average V
     (fun i => S V (x i) (y i)) (fun i => ordered.nonneg V _)).trans (by_residues_of_rank V w hw hη R))
   exact div_nonneg (zero_le_one.trans (one_le_capacity C3_diag)) (by norm_num)
-
-include hg H in
-theorem weighted (w : Word ι → ℝ) (hw : ∀ x, 0 ≤ w x) :
-    capacity C3 / 3 * S V (7*g/8 * ∑ x ∈ Finset.univ.filter single, w x)
-      (∑ x ∈ Finset.univ.filter binary, w x) ≤ (words ι).price V w :=
-  weighted_of_rank V (η := 7*g/8) (by positivity)
-    (by intro ι β _ _ _ G w hw; exact rank_bound V hg H G w hw) w hw
 
 def digit (r : ℝ) : Fin 3 → ℝ := ![1/2,1/2,r]
 def mass (ρ : ι → ℝ) (x : Word ι) := ∏ i, digit (ρ i) (x i)
@@ -203,24 +196,4 @@ theorem unequal_of_weighted {η : ℝ} {n : ℕ}
   rw [single_sum,binary_sum] at h
   exact h.trans (product V n ρ hρ)
 
-include hg H in
-/-- The weighted layer bound for arbitrary exceptional weights. -/
-theorem unequal {n : ℕ} (ρ : Fin n → ℝ) (hρ : ∀ i, 0 ≤ ρ i) :
-    capacity C3 / 3 * S V (7*g/8 * ∑ i, ρ i) 1 ≤ ∏ i, K V (1/2) (1/2) (ρ i) :=
-  unequal_of_weighted V (η := 7*g/8) (weighted V hg H) ρ hρ
-
-include hg H in
-/-- Both the 151-letter return rows and the 172-letter bootstrap. -/
-theorem uniform (n : ℕ) :
-    capacity C3 / 3 * S V (7*(n:ℝ)*g/128) 1 ≤ ((u V-64)/128)^n := by
-  have h := unequal V hg H (n := n) (fun _ => 1/16) (fun _ => by norm_num)
-  have scale : K V (1/2) (1/2) (1/16) = (u V - 64)/128 := by
-    rw [u,add_sub_cancel_left,eq_div_iff (by norm_num),mul_comm]
-    rw [K,K,← ternary.scale V _ (by norm_num : (0:ℝ) ≤ 128)]
-    congr 1
-    funext i
-    fin_cases i <;> norm_num
-  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,
-    Finset.prod_const,scale] at h
-  rwa [show 7*(n:ℝ)*g/128 = 7*g/8 * ((n:ℝ) * (1/16)) by ring]
 end Shannon.Layer

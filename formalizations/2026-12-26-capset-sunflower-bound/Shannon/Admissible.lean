@@ -11,14 +11,14 @@ public import Mathlib.Tactic.Ring
 /-!
 # Exact admissible capacity by the square construction
 
-A word has weight p at each zero and 1-p at each positive letter. Dropping
-coordinates can only increase the best total weight: first fix the zero
-pattern there by averaging. Thus a length n inner code can be used on the
+A word has weight p at each zero and 1-p at each positive letter. Fixing
+the zero pattern by averaging shows that dropping coordinates can only
+increase the best total weight. Thus a length n inner code can be used on the
 positive positions of *each* length n outer word. With the two choices
 at a zero of the inner word this gives the exact finite inequality
 F(2n,p) ≥ F(n,p²) F(n,2p/(1+p)), where F denotes the best total weight.
 
-We work directly with codes witnessing lower bounds rather than maxima.
+We work directly with codes witnessing lower bounds.
 -/
 
 namespace Shannon.Admissible

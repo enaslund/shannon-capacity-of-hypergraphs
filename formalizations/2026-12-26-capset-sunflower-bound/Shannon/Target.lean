@@ -6,10 +6,10 @@ public import Shannon.Endpoint
 @[expose] public section
 
 /-!
-# Valuation estimates for the capset target
+# Common binary, signed and ternary valuations
 
-Choose the valuation at C₃ independently of that at S₂. The ordered,
-signed and ternary sections are evaluations of this same functional.
+The ordered and signed estimates hold for every target. At C₃ we also
+use an ordered projection and the seven-coordinate construction.
 -/
 
 noncomputable section
@@ -23,16 +23,15 @@ def ternary : Model (Fin 3) := ⟨C3,C3_diag⟩
 
 def cap : Graph := ternary.graph ![1,1,1] ⟨0,by norm_num⟩
 
-variable (V : Global cap)
+variable {T : Graph} (V : Global T)
 
 def S (a b : ℝ) := ordered.price V ![a,b]
 def A (a b c : ℝ) := signed.price V ![a,b,c]
 def K (a b c : ℝ) := ternary.price V ![a,b,c]
 
 def u := 64 + K V 64 64 8
-def z := S V (u V) (64 + u V/2)
 
-theorem exact_cap : V.val cap = capacity C3 := by
+theorem exact_cap (V : Global cap) : V.val cap = capacity C3 := by
   apply V.exact_unweighted
   change ∀ i : Fin 3, _
   intro i
@@ -51,15 +50,6 @@ theorem section_one : (fun a => S V a 1) = Binary.s V := by
   funext a
   rw [ordered_value V _ _ zero_lt_one, Binary.section_one]
 
-theorem bounds : SunBounds (fun a => S V a 1) := by
-  rw [section_one]
-  exact Binary.bounds V
-
-private lemma pos₂ {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
-    ∀ i : Fin 2, 0 ≤ ![a,b] i := by
-  intro i
-  fin_cases i <;> assumption
-
 private lemma pos₃ {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) :
     ∀ i : Fin 3, 0 ≤ ![a,b,c] i := by
   intro i
@@ -68,25 +58,6 @@ private lemma pos₃ {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) 
 lemma S_scale (a b : ℝ) (ha : 0 ≤ a) (hb : 0 < b) :
     S V a b = b * S V (a/b) 1 := by
   rw [ordered_value V _ _ hb, Binary.homogeneity V ha hb, ordered_value V _ _ zero_lt_one]
-
-lemma S_mono (a : ℝ) (ha : 0 ≤ a) : MonotoneOn (S V a) (Ici 0) := by
-  intro b hb c hc h
-  apply ordered.mono V (pos₂ ha hc)
-  intro i
-  fin_cases i
-  · exact le_rfl
-  · exact h
-
-lemma S_convex (a : ℝ) (ha : 0 ≤ a) : ConvexOn ℝ (Ici 0) (S V a) := by
-  refine ⟨convex_Ici _, ?_⟩
-  intro b hb c hc r t hr ht he
-  simp only [smul_eq_mul]
-  apply ordered.mix V (pos₂ ha hb) (pos₂ ha hc) hr ht
-  intro i
-  fin_cases i
-  · change a ≤ r*a + t*a
-    rw [← add_mul,he,one_mul]
-  · exact le_rfl
 
 lemma A_swap (a b c : ℝ) : A V a b c = A V a c b := by
   let swap : Fin 3 → Fin 3 := ![0,2,1]
@@ -169,7 +140,7 @@ private def reading : Weighted.Reading (Signed.pair true twoAtoms unitAtom).val 
       simp [twoAtoms,unitAtom,Signed.pair,Signed.atom,Weighted.pair,Weighted.atom,
         cap,Model.graph,ternary]
 
-lemma two : S V 2 1 ≤ capacity C3 := by
+lemma two (V : Global cap) : S V 2 1 ≤ capacity C3 := by
   have X : V.val twoAtoms = 2 := by
     rw [V.additive unitAtom unitAtom _ rfl,unit_price]
     norm_num
@@ -239,9 +210,11 @@ lemma step (a t : ℝ) (ha : 0 < a) (ht : 0 < t) :
 /-- The required endpoint laws are consequences of the simultaneous
 valuation, with no hypothesis about the capset construction. -/
 theorem endpointLaws : EndpointLaws (S V) (A V) where
-  sun_unit t ht := (le_max_right _ _).trans ((bounds V).lower t ht)
+  sun_unit t _ := ordered.lower V ![t,1] 1
   sun_single a _ := ordered.lower V ![a,0] 0
-  sun_total := ((bounds V).upper 1 zero_le_one).trans (by norm_num)
+  sun_total := by
+    apply (ordered.upper V (w := ![1,1]) (by intro i; fin_cases i <;> norm_num)).trans
+    norm_num [Fin.sum_univ_two]
   sun_scale := S_scale V
   signed_unit a _ := signed.lower V ![a,1,1] 1
   signed_single a _ := signed.lower V ![a,0,0] 0
@@ -266,54 +239,5 @@ theorem endpointLaws : EndpointLaws (S V) (A V) where
       show 1/2*c+1/2*b = (b+c)/2 by ring] at h
     linarith
   quotient := step V
-
-/-- The two geometric estimates needed in addition to the row derivations. -/
-structure Geometry : Prop where
-  seven : A V 12 (S V (u V) (80 + K V 40 40 6))
-    (S V (u V) (120 + K V 20 20 2)) ≤ capacity C3 ^ 7
-  flags : ∃ g : ℝ, 0 ≤ g ∧
-    (let M := A V 12 (24 + 12*0.5833) (24 + 12*0.5833)
-     let R := 36*M + 8*S V 4 (S V 2 (S V 1 g))
-     A V 96 R R / 4096 ≤ g) ∧
-    capacity C3 / 3 * S V (7*172*g/128) 1 ≤ ((u V-64)/128)^172
-
-lemma markedInput (G : Geometry V) : MarkedInput (capacity C3) (u V) (S V) (A V) (K V) where
-  subadd a b c d e f ha hb hc hd he hf := by
-    apply ternary.combine V (pos₃ ha hb hc) (pos₃ hd he hf)
-    intro i
-    fin_cases i <;> exact le_rfl
-  scale a b c r _ _ _ hr := by
-    rw [K,K,← ternary.scale V _ hr]
-    apply congrArg (ternary.price V)
-    funext i
-    fin_cases i <;> rfl
-  binary a b ha _ := K_lower V a b ha
-  binary_only a ha := le_antisymm
-    (by linarith [K_upper V a a 0 ha ha le_rfl]) (K_lower V a 0 ha)
-  ordinary_eq := rfl
-  quotient := G.seven
-
-theorem inputs (G : Geometry V) (sun : 1.5833 ≤ capacity S2) :
-    CapsetInput (capacity C3) (u V) (z V) (S V) (A V) where
-  ordinary := (ordinary_bounds V).1
-  arm := rfl
-  sunflower := by
-    rw [ordered_value V _ _ zero_lt_one,Binary.section_one]
-    exact sun.trans (Binary.dominate V)
-  zero := by
-    have h := (bounds V).upper 0 le_rfl
-    exact le_antisymm (by simpa using h) ((endpointLaws V).sun_unit 0 le_rfl)
-  two := two V
-  retain a b _ _ := ordered.lower V ![a,b] 0
-  scale := S_scale V
-  monotone := S_mono V
-  first := (bounds V).convex
-  second := S_convex V
-  relax x y a b := A_mono V 12 x y a b (by norm_num)
-  swap a b _ _ := A_swap V 12 b a
-  convex a b c d r t := A_mix V 12 a b c d r t (by norm_num)
-  endpoint := (endpointLaws V).endpoint
-  marked := (markedInput V G).marked
-  projection := G.flags
 
 end Shannon.Target

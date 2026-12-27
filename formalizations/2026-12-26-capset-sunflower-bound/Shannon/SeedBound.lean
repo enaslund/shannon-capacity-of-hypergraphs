@@ -6,7 +6,7 @@ public import Shannon.Cube
 @[expose] public section
 
 /-!
-# Weighted six- and seven-coordinate seeds
+# Weighted quotient trees on binary words
 
 A row with no further choices contributes the sum of its word weights.
 Each inner gate prefixes one choice to every path in its two children.
@@ -111,24 +111,111 @@ lemma price_row (l : List ℕ) (hw : ∀ i, 0 < w i) (hn : l ≠ []) (hd : l.Nod
         simpa [entryHost,compatible,tx,ty,tz,Seeds.descend] using hxyz
       simp [Region.split,ex,ey,ez,h'.1,h'.2]
 
-lemma price_root {ι : Type} [Fintype ι] (M : Model ι) (root : ι → Choice)
+variable {V}
+
+/-- Prefix the paths by the children of a quotient. The tagged union
+of their realizing graphs is a new witness on the combined list. -/
+lemma priced.node {ι : Type} [Fintype ι] [Nonempty ι]
+    (M : Model ι) (root : ι → Choice)
     (project : ∀ {i j k : ι} {x y z : Entry},
       compatible (prepend (root i) x) (prepend (root j) y) (prepend (root k) z) → M.H i j k)
     (paths : ι → List Entry) (entries : List Entry) (p : ι → ℝ)
     (fetch : ∀ i, ∀ e ∈ paths i, prepend (root i) e ∈ entries)
-    (A : ∀ i, priced V w (paths i) (p i))
-    (G : Graph) (f : ℕ → G.val.Letter)
-    (test : ∀ x ∈ entries, ∀ y ∈ entries, ∀ z ∈ entries,
-      G.val.H (f x.1) (f y.1) (f z.1) → compatible x y z)
-    (wt : ∀ x ∈ entries, (G.val.mass (f x.1) : ℝ) = w x.1) :
-    M.price V p ≤ V.val G := by
-  refine Region.quotient M A G (fun e => f e.1) ?_ ?_ ?_
-  · intro i j k x y z hx hy hz h
-    exact project (test _ (fetch i x hx) _ (fetch j y hy) _ (fetch k z hz) h)
-  · intro i x y z hx hy hz h
-    exact (Seeds.same _ _ _ _).mp
-      (test _ (fetch i x hx) _ (fetch i y hy) _ (fetch i z hz) h)
-  · exact fun i x hx => wt (prepend (root i) x) (fetch i x hx)
+    (A : ∀ i, priced V w (paths i) (p i)) :
+    priced V w entries (M.price V p) := by
+  choose B hB using fun i => (A i).2
+  let F (i : ι) := (hB i).2.some
+  let letter (x : Σ i, (B i).val.Letter) := prepend (root x.1) ((F x.1).f x.2)
+  let i := Classical.arbitrary ι
+  have diag (x : Entry) : compatible x x x := by
+    obtain ⟨a,l⟩ := x
+    induction l with
+    | nil => exact Seeds.independent.mpr ⟨rfl,rfl⟩
+    | cons u l ih => exact (Seeds.same u (a,l) (a,l) (a,l)).mpr ih
+  let G : Graph :=
+    ⟨⟨Σ j, (B j).val.Letter,fun x y z => compatible (letter x) (letter y) (letter z),
+      fun x => diag _,fun x => (B x.1).val.mass x.2⟩, by
+        obtain ⟨x,hx⟩ := (B i).property
+        exact ⟨⟨i,x⟩,hx⟩⟩
+  refine ⟨(A i).1.trans_le (M.lower V p i), G, ?_, ⟨letter,?_,fun _ _ _ h => h,?_⟩⟩
+  · have hp : ∃ j, 0 < p j := ⟨i,(A i).1⟩
+    let L : Tensor.Projection G.val (M.graph p hp).val (fun j => (B j).val) :=
+      { map := fun j x => ⟨j,x⟩
+        projects := fun _ _ _ _ _ _ h => project h
+        within := fun j x y z h => (F j).lift x y z ((Seeds.same _ _ _ _).mp h)
+        weights := fun _ _ => rfl }
+    rw [M.eq V hp]
+    apply V.quotient _ _ B L
+    intro j
+    change ((p j).toNNReal : ℝ) ≤ _
+    rw [Real.coe_toNNReal _ (A j).1.le]
+    exact (hB j).1
+  · exact fun x => fetch _ _ ((F x.1).member x.2)
+  · exact fun x => (F x.1).wt x.2
+
+def triple (a b c : List Entry) :=
+  a.map (prepend (.A 0)) ++ b.map (prepend (.A 1)) ++ c.map (prepend (.A 2))
+
+/-- The three subtrees are checked separately. Across subtrees only
+triples of labels forbidden by the signed quotient need testing. -/
+def separated (n : ℕ) (L : Fin 3 → List Entry) : Prop :=
+  (∀ i, ∀ x ∈ L i, x.1 < 2^n) ∧
+  ∀ i j k, ¬Ak 2 i j k → ∀ x ∈ L i, ∀ y ∈ L j, ∀ z ∈ L k,
+    x.1 ||| y.1 ||| z.1 ≠ x.1 ^^^ y.1 ^^^ z.1
+
+instance (n L) : Decidable (separated n L) := by unfold separated Ak; infer_instance
+
+theorem project_triple {n : ℕ} {a b c : List Entry}
+    (h : separated n ![a,b,c]) (ha : Seeds.Projects n a) (hb : Seeds.Projects n b)
+    (hc : Seeds.Projects n c) : Seeds.Projects n (triple a b c) := by
+  let L := ![a,b,c]
+  have find (x : Entry) (hx : x ∈ triple a b c) :
+      ∃ i, ∃ y ∈ L i, prepend (.A i) y = x := by
+    simp only [triple,List.mem_append,List.mem_map] at hx
+    rcases hx with (p | p) | p
+    · exact ⟨0,p⟩
+    · exact ⟨1,p⟩
+    · exact ⟨2,p⟩
+  have valid : ∀ i, Seeds.Projects n (L i) := by
+    intro i
+    fin_cases i
+    · exact ha
+    · exact hb
+    · exact hc
+  intro x ax y ay z az hw
+  obtain ⟨i,x,hx,rfl⟩ := find x ax
+  obtain ⟨j,y,hy,rfl⟩ := find y ay
+  obtain ⟨k,z,hz,rfl⟩ := find z az
+  change Seeds.weak n x.1 y.1 z.1 at hw
+  by_cases e : i = j ∧ j = k
+  · obtain ⟨rfl,rfl⟩ := e
+    exact (Seeds.same _ _ _ _).mpr (valid _ x hx y hy z hz hw)
+  have ok : Ak 2 i j k := by
+    by_contra h'
+    exact h.2 i j k h' x hx y hy z hz
+      ((Seeds.weak_mask (h.1 i x hx) (h.1 j y hy) (h.1 k z hz)).mp hw)
+  simp [compatible,prepend,Seeds.descend,e,Seeds.branch,ok]
+
+lemma priced.triple {s : List Entry} {z : ℝ}
+    (A : priced V w l x) (B : priced V w r y) (C : priced V w s z) :
+    priced V w (Schedule.triple l r s) (Target.A V x y z) := by
+  refine priced.node Target.signed .A (fun h => Seeds.signed h)
+    ![l,r,s] _ ![x,y,z] ?_ ?_
+  · intro i e h
+    fin_cases i
+    · exact List.mem_append_left _ (List.mem_append_left _ (List.mem_map_of_mem h))
+    · exact List.mem_append_left _ (List.mem_append_right _ (List.mem_map_of_mem h))
+    · exact List.mem_append_right _ (List.mem_map_of_mem h)
+  · intro i
+    fin_cases i
+    · exact A
+    · exact B
+    · exact C
+
+lemma priced.ordered (A : priced V w l x) (B : priced V w r y) :
+    priced V w (merge true l r) (Target.S V x y) := by
+  rw [Target.ordered_value _ _ _ B.1]
+  exact A.sun B
 
 def zeros (n m : ℕ) := (Finset.range n).filter fun j => ¬m.testBit j
 
@@ -152,100 +239,17 @@ lemma weight_eq (v : ℕ → ℝ) : weight v = cubeWeight 7 v := by
   intro j _
   cases h : m.testBit j <;> simp
 
-private theorem close_cube {ι : Type} [Fintype ι] (n : ℕ) (v : ℕ → ℝ) (hv : ∀ j, 0 < v j)
-    (M : Model ι) (root : ι → Choice)
-    (project : ∀ {i j k : ι} {x y z : Entry},
-      compatible (prepend (root i) x) (prepend (root j) y) (prepend (root k) z) → M.H i j k)
-    (paths : ι → List Entry) (entries : List Entry) (p : ι → ℝ)
-    (fetch : ∀ i, ∀ e ∈ paths i, prepend (root i) e ∈ entries)
-    (good : Seeds.Projects n entries)
-    (A : ∀ i, priced V (cubeWeight n v) (paths i) (p i)) :
-    M.price V p ≤ ∏ j ∈ Finset.range n, Binary.s V (v j) := by
-  obtain ⟨G,hG,f,hf,hw⟩ := cube V v hv (Finset.range n)
+theorem priced.cube {n : ℕ} {v : ℕ → ℝ} {t : ℝ} {entries : List Entry}
+    (A : priced V (cubeWeight n v) entries t) (hv : ∀ j, 0 < v j)
+    (good : Seeds.Projects n entries) :
+    t ≤ ∏ j ∈ Finset.range n, Binary.s V (v j) := by
+  obtain ⟨G,hG,f,hf,hw⟩ := Schedule.cube V v hv (Finset.range n)
   rw [← hG]
-  refine price_root V M root project paths entries p fetch A G (fun m => f (zeros n m)) ?_
-    (fun _ _ => hw _ (zeros_sub _ _))
-  intro x hx y hy z hz h
+  refine Region.Has.bound A G (fun x => f (zeros n x.1)) ?_ (fun _ _ => hw _ (zeros_sub _ _))
+  intro x y z hx hy hz h
   apply good _ hx _ hy _ hz
   intro i
   simpa only [zeros_bit] using
     hf _ _ _ (zeros_sub n _) (zeros_sub n _) (zeros_sub n _) h i
-
-private def sixRows : Fin 5 → List ℕ :=
-  ![[62,61,59,55,47,31],[63],[0],Seeds.third.map (fun i => 63 ^^^ i),Seeds.third]
-
-private def sixTree : Fin 4 → List Entry :=
-  ![merge true (row [] (sixRows 0)) (row [] (sixRows 1)),
-    row [] (sixRows 2),row [] (sixRows 3),row [] (sixRows 4)]
-
-private lemma six_fetch : ∀ i, ∀ e ∈ sixTree i,
-    prepend (.shell i) e ∈ Seeds.six := by decide +kernel
-
-private lemma six_leaf (t : ℝ) (ht : 0 < t) (l : List ℕ) (r : ℕ)
-    (hn : l ≠ []) (hd : l.Nodup) (hr : ∀ i ∈ l, (zeros 6 i).card = r) :
-    priced V (cubeWeight 6 (fun _ => t)) (row [] l) (l.length * t^r) := by
-  have h := price_row V l (cube_pos 6 (fun _ => t) (fun _ => ht)) hn hd
-  have e : l.map (cubeWeight 6 (fun _ => t)) = l.map (fun _ => t^r) := by
-    apply List.map_congr_left
-    intro i hi
-    simp [cubeWeight,hr i hi]
-  simpa [e] using h
-
-theorem seedSix (t : ℝ) (ht : 0 < t) :
-    shellCost V (Binary.S V (6*t) 1) (t^6) (10*t^3) ≤ Binary.s V t ^ 6 := by
-  have prices : ∀ i, priced V (cubeWeight 6 (fun _ => t)) (row [] (sixRows i))
-      (![6*t,1,t^6,10*t^3,10*t^3] i) := by
-    intro i
-    fin_cases i
-    · simpa [sixRows] using six_leaf V t ht (sixRows 0) 1 (by decide) (by decide) (by decide)
-    · simpa [sixRows] using six_leaf V t ht (sixRows 1) 0 (by decide) (by decide) (by decide)
-    · simpa [sixRows] using six_leaf V t ht (sixRows 2) 6 (by decide) (by decide) (by decide)
-    · simpa [sixRows,Seeds.third] using six_leaf V t ht (sixRows 3) 3
-        (by decide) (by decide) (by decide)
-    · simpa [sixRows,Seeds.third] using six_leaf V t ht (sixRows 4) 3
-        (by decide) (by decide) (by decide)
-  have h := close_cube V 6 (fun _ => t) (fun _ => ht) shell .shell
-    (fun h => Seeds.four_roles h) sixTree Seeds.six
-    ![Binary.S V (6*t) 1,t^6,10*t^3,10*t^3] six_fetch Seeds.six_projection (by
-      intro i
-      fin_cases i
-      · exact (prices 0).sun (prices 1)
-      · exact prices 2
-      · exact prices 3
-      · exact prices 4)
-  simpa [shellCost] using h
-
-private def sevenLeaf (i : Fin 10) := row [] (sevenRows i)
-
-private def sevenTree : Fin 3 → List Entry :=
-  ![merge true (sevenLeaf 0) (sevenLeaf 7),
-    merge true (sevenLeaf 1) (merge false (sevenLeaf 8) (merge true (sevenLeaf 2) (sevenLeaf 3))),
-    merge true (sevenLeaf 4) (merge false (sevenLeaf 9) (merge true (sevenLeaf 5) (sevenLeaf 6)))]
-
-private lemma seven_fetch : ∀ i, ∀ e ∈ sevenTree i,
-    prepend (.A i) e ∈ Seeds.seven := by decide +kernel
-
-theorem seedSeven (v : ℕ → ℝ) (hv : ∀ j, 0 < v j) :
-    0 < sevenA V v ∧ 0 < sevenB V v ∧ 0 < sevenC V v ∧
-    signedCost V (sevenA V v) (sevenB V v) (sevenC V v) ≤
-      ∏ j ∈ Finset.range 7, Binary.s V (v j) := by
-  have valid : ∀ i, sevenRows i ≠ [] ∧ (sevenRows i).Nodup := by decide +kernel
-  have P (i : Fin 10) :
-      priced V (cubeWeight 7 v) (sevenLeaf i) (rowMass v (sevenRows i)) := by
-    rw [rowMass,weight_eq]
-    exact price_row V _ (cube_pos _ _ hv) (valid i).1 (valid i).2
-  have A : priced V (cubeWeight 7 v) (sevenTree 0) (sevenA V v) := (P 0).sun (P 7)
-  have B : priced V (cubeWeight 7 v) (sevenTree 1) (sevenB V v) :=
-    (P 1).sun ((P 8).add ((P 2).sun (P 3)))
-  have C : priced V (cubeWeight 7 v) (sevenTree 2) (sevenC V v) :=
-    (P 4).sun ((P 9).add ((P 5).sun (P 6)))
-  refine ⟨A.1,B.1,C.1,?_⟩
-  apply close_cube V 7 v hv Target.signed .A (fun h => Seeds.signed h)
-    sevenTree Seeds.seven _ seven_fetch Seeds.seven_projection
-  intro i
-  fin_cases i
-  · exact A
-  · exact B
-  · exact C
 
 end Shannon.Schedule

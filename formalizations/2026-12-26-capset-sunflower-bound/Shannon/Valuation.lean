@@ -52,9 +52,6 @@ theorem step_lower (z : ι → ℕ) (i : ι) : G.F (e i) ≤ G.step z i :=
 theorem step_upper (z : ι → ℕ) (i : ι) : G.step z i ≤ G.upper i :=
   G.bound _ _
 
-theorem spread_nonneg (i : ι) : 0 ≤ G.upper i - G.F (e i) :=
-  sub_nonneg.mpr ((G.step_lower 0 i).trans (G.step_upper 0 i))
-
 theorem sub_e_add {z : ι → ℕ} (hz : ∀ i, e i ≤ z) (i : ι) :
     z - e i + e i = z := by
   ext j

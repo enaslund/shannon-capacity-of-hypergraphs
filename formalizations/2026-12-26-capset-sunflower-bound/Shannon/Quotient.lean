@@ -385,17 +385,6 @@ theorem lift (hX : Positive X) (w : (X Q).Letter → ℝ)
   linarith
 
 include D in
-/-- Quotient recursion for the same limiting valuation as the product law.
-If every label weight is bounded by the value of its block, the value
-of the quotient is bounded by the value of the parent. -/
-theorem quotient (hX : Positive X) {t : ι} (A : (growth X hX).Limit t)
-    (hw : ∀ i, ((X Q).mass i : ℝ) ≤ A.value (B i)) : A.value Q ≤ A.value P := by
-  have h := A.quotient P Q B (fun i => A.L (B i))
-    (D.lift hX _ hw) 0 (fun i => by simp)
-  rw [add_zero] at h
-  exact rpow_le_rpow_of_exponent_le (by norm_num) h
-
-include D in
 /-- A scaled form convenient for compactness. The conclusion is a closed
 constraint even when some of the limiting block values vanish. -/
 theorem quotient_scaled (hX : Positive X) {t : ι} (A : (growth X hX).Limit t)

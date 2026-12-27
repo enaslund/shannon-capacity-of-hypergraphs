@@ -434,13 +434,6 @@ theorem weight_append (x : Word X u) (y : Word X v) :
   simp [append]
 
 omit [Fintype ι] in
-theorem pack_unpack (x : Word X (m • e t)) : pack (unpack x) = x := by
-  funext i j
-  have hi := active_eq j
-  subst i
-  simp [pack,unpack]
-
-omit [Fintype ι] in
 theorem weak_unpack (x y z : Word X (m • e t)) :
     weak x y z ↔ ∀ c, (X t).H (unpack x c) (unpack y c) (unpack z c) := by
   refine ⟨fun h c => h t _, ?_⟩

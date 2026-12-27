@@ -1,16 +1,16 @@
 module
 
-public import Shannon.Capset
+public import Mathlib.Analysis.Convex.Slope
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 
 /-!
-# Two inputs to the scalar capset argument
+# Endpoint estimates for ordered and signed prices
 
-We derive the endpoint estimates from the six-cell quotient using only
-secants of convex functions. No differentiability assumption on either
-valuation is necessary. The final part uses subadditivity of the ternary
-valuation to turn a six-and-two split into the marked weight estimates.
+We derive the endpoint estimates from the six-cell quotient by convexity.
 -/
 
 noncomputable section
@@ -181,56 +181,5 @@ theorem signed_estimate (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
   rw [← le_sub_iff_add_le, div_le_iff₀ hl]
   linarith only [h]
 
-/-- The common endpoint parameter required by the scalar bootstrap. -/
-theorem endpoint : ∃ l, Endpoint l S A :=
-  ⟨slope S, by linarith [L.slope_lower], L.sun_estimate, L.signed_estimate⟩
-
 end EndpointLaws
-
-/-- Ternary valuation laws and the direct seven-coordinate quotient.
-The two unequal terms are precisely the marked parts of sizes 166 and 162. -/
-structure MarkedInput (Γ u : ℝ) (S : ℝ → ℝ → ℝ) (A K : ℝ → ℝ → ℝ → ℝ) : Prop where
-  subadd : ∀ a b c d e f, 0 ≤ a → 0 ≤ b → 0 ≤ c → 0 ≤ d → 0 ≤ e → 0 ≤ f →
-    K (a+d) (b+e) (c+f) ≤ K a b c + K d e f
-  scale : ∀ a b c r, 0 ≤ a → 0 ≤ b → 0 ≤ c → 0 ≤ r →
-    K (r*a) (r*b) (r*c) = r * K a b c
-  binary : ∀ a b, 0 ≤ a → 0 ≤ b → 2*a ≤ K a a b
-  binary_only : ∀ a, 0 ≤ a → K a a 0 = 2*a
-  ordinary_eq : u = 64 + K 64 64 8
-  quotient : A 12 (S u (80 + K 40 40 6)) (S u (120 + K 20 20 2)) ≤ Γ^7
-
-namespace MarkedInput
-
-variable {Γ u : ℝ} {S : ℝ → ℝ → ℝ} {A K : ℝ → ℝ → ℝ → ℝ}
-variable (M : MarkedInput Γ u S A K)
-
-include M
-
-theorem ordinary : 192 ≤ u := by
-  linarith [M.ordinary_eq,M.binary 64 8 (by norm_num) (by norm_num)]
-
-/-- Complete the larger marked triple to 3/4 of the ordinary triple,
-then complete the sum of the two marked triples to the ordinary triple. -/
-theorem marked : ∃ a b, 0 ≤ a ∧ 0 ≤ b ∧
-    (u-192)/4 ≤ a - (64 + u/2) ∧ 2 * (64 + u/2) ≤ a+b ∧
-    A 12 (S u a) (S u b) ≤ Γ^7 := by
-  refine ⟨80 + K 40 40 6,120 + K 20 20 2,?_,?_,?_,?_,M.quotient⟩
-  · linarith [M.binary 40 6 (by norm_num) (by norm_num)]
-  · linarith [M.binary 20 2 (by norm_num) (by norm_num)]
-  · have h := M.subadd 40 40 6 8 8 0 (by norm_num) (by norm_num) (by norm_num)
-      (by norm_num) (by norm_num) (by norm_num)
-    have h' := M.scale 64 64 8 (3/4) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    rw [M.binary_only 8 (by norm_num)] at h
-    norm_num at h h'
-    linarith [M.ordinary_eq]
-  · have h := M.subadd 40 40 6 20 20 2 (by norm_num) (by norm_num) (by norm_num)
-      (by norm_num) (by norm_num) (by norm_num)
-    have h' := M.subadd 60 60 8 4 4 0 (by norm_num) (by norm_num) (by norm_num)
-      (by norm_num) (by norm_num) (by norm_num)
-    rw [M.binary_only 4 (by norm_num)] at h'
-    norm_num at h h'
-    linarith [M.ordinary_eq]
-
-end MarkedInput
-
 end Shannon.Six

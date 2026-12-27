@@ -1,7 +1,7 @@
 module
 
 public import Shannon.AdmFlow
-public import Shannon.AdmContact
+public import Shannon.ContactLaws
 
 @[expose] public section
 
@@ -38,46 +38,6 @@ lemma A_scale (a b c k : ℝ) (hk : 0 ≤ k) :
   apply congrArg (Target.signed.price V)
   funext i
   fin_cases i <;> rfl
-
-lemma price_laws : ContactLaws (Target.signed.price V) where
-  lower _ hx i := (half_le_self (hx i)).trans (Target.signed.lower V _ _)
-  upper _ := Target.signed.upper V
-  mix _ _ _ _ _ hu hv ha hb h := Target.signed.mix V hu hv ha hb h
-
-lemma ordinary {p q : ℝ} (hp : 0 < p) (hq : 0 < q) (hs : p + q + q = 1) :
-    ∃ a b : ℝ, p ≤ a ∧ q ≤ b ∧ Upper V ⟨a,b,b⟩ ∧ Lower V ⟨p/a,q/b,q/b⟩ := by
-  obtain ⟨w,hw⟩ := (price_laws V).exists_contact (p := ![p,q,q])
-    (by intro i; fin_cases i <;> simp [hp.le,hq.le])
-    (by simpa [Fin.sum_univ_succ,add_assoc] using hs)
-  let a := w 0
-  let b := w 1
-  let c := w 2
-  have ha : p ≤ a := hw.le 0
-  have hb : q ≤ b := hw.le 1
-  have hc : q ≤ c := hw.le 2
-  have ha' := hp.trans_le ha
-  have hb' := hq.trans_le hb
-  have hc' := hq.trans_le hc
-  have hw' : A V a b c = 1 := by
-    have he : ![a,b,c] = w := by funext i; fin_cases i <;> rfl
-    rw [A, he, hw.unit]
-  have hl (x y z : ℝ) (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) :
-      p/a*x + q/b*y + q/c*z ≤ A V x y z := by
-    have h := hw.support ![x,y,z] (by intro i; fin_cases i <;> simp [hx.le,hy.le,hz.le])
-    simp [Fin.sum_univ_succ] at h
-    change p*x/a + (q*y/b + q*z/c) ≤ A V x y z at h
-    simpa only [div_mul_eq_mul_div,add_assoc] using h
-  have he : b = c := by
-    have h := hl a c b ha' hc' hb'
-    rw [A_swap V a c b,hw'] at h
-    rw [div_mul_cancel₀ _ ha'.ne'] at h
-    field_simp at h
-    have hsq : q*(b-c)^2 ≤ 0 := by
-      linarith only [h,congrArg (fun t => t*b*c) hs]
-    exact sub_eq_zero.mp (sq_eq_zero_iff.mp (le_antisymm
-      (nonpos_of_mul_nonpos_right hsq hq) (sq_nonneg _)))
-  rw [← he] at hw' hl
-  exact ⟨a,b,ha,hb,⟨ha',hb',hb',hw'.le⟩,hl⟩
 
 lemma upper_unit {u : ℝ} (hu : 0 < u) (h : capacity (Ak 2) ≤ u) :
     Upper V ⟨u⁻¹,u⁻¹,u⁻¹⟩ := by

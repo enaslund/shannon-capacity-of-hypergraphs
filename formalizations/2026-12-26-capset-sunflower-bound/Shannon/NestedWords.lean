@@ -1,6 +1,6 @@
 module
 
-public import Shannon.Ternary
+public import Shannon.WordCheck
 
 @[expose] public section
 set_option maxHeartbeats 4000000
@@ -18,7 +18,7 @@ record its one and two coordinates.
 namespace Shannon.Target.Nested.Words
 open Ternary
 
-def crossing (i j k : ℕ) : Bool :=
+def test (i j k : ℕ) : Bool :=
   let a := i / 100000
   let e := j / 100000
   let r := k / 100000
@@ -33,7 +33,9 @@ def crossing (i j k : ℕ) : Bool :=
   else if i/10 != j/10 || j/10 != k/10 then false
   else i != j && j != k && i != k
 
-theorem proper (i : ℕ) : crossing i i i = false := by simp [crossing]
+def crossing := WordCheck.orient test
+
+theorem proper (i : ℕ) : crossing i i i = false := by simp [crossing,WordCheck.orient,test]
 
 set_option maxRecDepth 4000
 set_option maxHeartbeats 5000000
@@ -160,90 +162,25 @@ theorem sizes : leaves.map (fun l => (l.1, l.2.length)) =
     [(0, 12), (100000, 64), (101000, 64), (101100, 64), (101200, 8), (110000, 64), (111000, 24), (111010, 12), (111011, 12), (111012, 1), (111100, 24), (111110, 12), (111111, 12), (111112, 1), (111200, 6), (200000, 64), (201000, 64), (201100, 64), (201200, 8), (210000, 160)] := by
   decide +kernel
 
-private lemma mask_mem {z : Word} {l : List Word} (hz : z ∈ l) :
-    (mask l).testBit (index z) = true := by
-  induction l with
-  | nil => simp at hz
-  | cons a l ih =>
-    rw [List.mem_cons] at hz
-    change Nat.testBit (mask l ||| (1 <<< index a)) _ = true
-    rcases hz with rfl | h
-    · simp [Nat.shiftLeft_eq, Nat.testBit_two_pow_self]
-    · simp [ih h]
-
-/-- A path is forbidden for the third word if the first separation
-would violate a quotient. A repeated path is handled by the diagonal. -/
-def forbidden (i j : ℕ) (rows : List (ℕ × List Word)) : ℕ :=
-  rows.foldr (fun r s => if crossing i j r.1 then s else s ||| mask r.2) 0
-
-private theorem forbidden_mem (rows : List (ℕ × List Word)) (i j k : ℕ) (zs : List Word)
-    (hz : (k,zs) ∈ rows) (z : Word) (h : z ∈ zs) (h' : crossing i j k = false) :
-    Nat.testBit (forbidden i j rows) (index z) = true := by
-  induction rows with
-  | nil => simp at hz
-  | cons a l ih =>
-    rw [List.mem_cons] at hz
-    change Nat.testBit (if crossing i j a.1 then forbidden i j l else
-      forbidden i j l ||| mask a.2) (index z) = true
-    rcases hz with rfl | hx
-    · simp [h', mask_mem h]
-    · split <;> simp [ih hx]
-
-/-- Distinct words at one leaf must be independent. A triple of equal
-words at different paths still has to pass the label test. -/
-def compareRows (u v : ℕ × List Word) : Bool :=
-  let ban := forbidden u.1 v.1 leaves
-  let other := forbidden u.1 v.1 (leaves.filter (fun r => r.1 != u.1))
-  u.2.all fun x => v.2.all fun y =>
-    if u.1 == v.1 && x == y then !(other.testBit (index x))
-    else !(ban.testBit (index (third x y)))
+/-- The pair test specialized to the nested construction. -/
+abbrev compareRows (u v : ℕ × List Word) : Bool :=
+  WordCheck.compareRows leaves test u v
 
 theorem wellformed : leaves.all (fun r => r.2.all valid) = true := by decide +kernel
 
 theorem distinct : ∀ r ∈ leaves, r.2.Nodup := by decide +kernel
 
-private theorem checkHead {α : Type} {p : α → Bool} {a : α} {l : List α}
-    (ha : p a = true) (hl : l.all p = true) : (a :: l).all p = true := by
-  simp [ha, hl]
-
 /-- Check one first leaf at a time to bound the kernel's reduction cache. -/
 theorem all_pairs : leaves.all (fun u => leaves.all (compareRows u)) = true := by
   iterate 20
-    refine checkHead (by decide +kernel) ?_
+    refine WordCheck.checkHead (by decide +kernel) ?_
   rfl
 
 theorem check (i j k : ℕ) (xs ys zs : List Word)
     (hi : (i,xs) ∈ leaves) (hj : (j,ys) ∈ leaves) (hk : (k,zs) ∈ leaves)
     (x y z : Word) (hx : x ∈ xs) (hy : y ∈ ys) (hz : z ∈ zs)
     (h : ∀ l, C3 (digit x l) (digit y l) (digit z l)) :
-    crossing i j k = true ∨ (i=j ∧ j=k ∧ x=y ∧ y=z) := by
-  have av (r : ℕ) (xs : List Word) (hr : (r,xs) ∈ leaves) (x : Word) (h : x ∈ xs) :
-      valid x = true :=
-    List.all_eq_true.mp (List.all_eq_true.mp wellformed (r,xs) hr) x h
-  have hx' := av _ _ hi _ hx
-  have he := complete hx' (av _ _ hj _ hy) (av _ _ hk _ hz) h
-  have hc : compareRows (i,xs) (j,ys) = true :=
-    List.all_eq_true.mp (List.all_eq_true.mp all_pairs (i,xs) hi) (j,ys) hj
-  unfold compareRows at hc
-  have hd := List.all_eq_true.mp (List.all_eq_true.mp hc x hx) y hy
-  simp only [Bool.and_eq_true, beq_iff_eq] at hd
-  by_cases hyes : crossing i j k = true
-  · exact Or.inl hyes
-  have hno : crossing i j k = false := by simpa using hyes
-  right
-  split at hd
-  · rename_i cond
-    obtain ⟨rfl,rfl⟩ := cond
-    have he' : third x x = x := complete hx' hx' hx' (fun _ => C3_diag _)
-    rw [he'] at he
-    subst z
-    by_cases hi' : k = i
-    · exact ⟨rfl,hi'.symm,rfl,rfl⟩
-    · have hk' : (k,zs) ∈ leaves.filter (fun r => r.1 != i) :=
-        List.mem_filter.mpr ⟨hk, by simpa using hi'⟩
-      have hb := forbidden_mem _ i i k zs hk' _ hz hno
-      simp [hb] at hd
-  · have hb := forbidden_mem leaves i j k zs hk _ hz hno
-    simp [he,hb] at hd
+    crossing i j k = true ∨ (i=j ∧ j=k ∧ x=y ∧ y=z) :=
+  WordCheck.check wellformed all_pairs i j k xs ys zs hi hj hk x y z hx hy hz h
 
 end Shannon.Target.Nested.Words

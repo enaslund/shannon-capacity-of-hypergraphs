@@ -1,6 +1,7 @@
 module
 
 public import Shannon.LayerQuotient
+public import Shannon.Flags
 
 @[expose] public section
 
@@ -143,7 +144,7 @@ private lemma point_step {q : ℝ} (hq : PointBound V q) (hq₀ : 0 ≤ q) :
   have total := (price_sum V ordered Finset.univ W hw').trans
     (Finset.sum_le_sum fun f _ => one f)
   let n := (Fintype.card (Form ι) : ℝ)
-  have hn : 0 < n := by unfold n; positivity
+  have hn : 0 < n := Nat.cast_pos.mpr Fintype.card_pos
   have hs : 0 ≤ ∑ i, w i := Finset.sum_nonneg (fun i _ => hw _)
   have t : (fun b => ∑ f, W f b) = (fun b => (n/2 * ∑ i, w i) * p b) := by
     funext b
@@ -197,27 +198,5 @@ theorem point_max :
     linarith
   have h₁ : 1 ≤ S V 1 q := ordered.lower V ![1,q] 0
   exact ⟨q,by linarith,hq₁,hs,hq⟩
-
-theorem point (sun : 1.5833 ≤ capacity S2) :
-    ∃ q, 0.5833 ≤ q ∧ q ≤ 1 ∧ S V 1 q ≤ 2*q ∧ ∀ q' ≤ q, PointBound V q' := by
-  obtain ⟨q,hlo,hq₁,hs,hq⟩ := point_max V
-  refine ⟨q,?_,hq₁,hs,hq⟩
-  have hw : ∀ i : Fin 2, 0 ≤ ![1,q] i := by
-    intro i
-    fin_cases i
-    · exact zero_le_one
-    · exact le_trans (by norm_num) hlo
-  have hd : ∀ i : Fin 2, 0 ≤ ![0,1-q] i := by
-    intro i
-    fin_cases i
-    · exact le_rfl
-    · exact sub_nonneg.mpr hq₁
-  have e := ordered.combine V (w := ![1,1]) hw hd (by intro i; fin_cases i <;> simp)
-  have t := ordered.upper V hd
-  simp only [Fin.sum_univ_two,Matrix.cons_val_zero,Matrix.cons_val_one] at t
-  have l := sun.trans (Binary.dominate V)
-  rw [← section_one] at l
-  unfold S at hs l
-  linarith
 
 end Shannon.Layer

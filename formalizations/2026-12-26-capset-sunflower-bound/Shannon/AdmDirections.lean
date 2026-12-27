@@ -61,7 +61,6 @@ lemma dir_left {b c : ℝ} (hb : 0 ≤ b) (_hc : 0 ≤ c) :
       fin_cases i <;> rfl
   exact le_sub_iff_add_le'.mpr (((endpointLaws V).sun_estimate b a hb ha).trans hS)
 
-
 lemma dir_axis : direction V ![1,0] = lam V := by
   apply le_antisymm
   · refine le_csInf (show (EndpointLaws.slopes (S V)).Nonempty from

@@ -2,7 +2,6 @@ module
 
 public import Shannon.Products
 public import Mathlib.Data.Finset.Card
-public import Mathlib.Tactic
 
 @[expose] public section
 
@@ -248,29 +247,6 @@ theorem path_label (e : Option ι) (j : ι) (x : Cell ι) :
     · simp [hs,initial_state]
   · have hx : drop j x = x := by simp [drop,Finset.erase_eq_of_notMem h]
     simp [path, step, digit, h, hx, changed_state]
-
-/-- Choose j for the first positive arm and k for the other. -/
-def independent (e : Option ι) (j k : ι) (x : Cell ι) : Path :=
-  if label e x = 1 then path e j x else path e k x
-
-lemma independent_label (e : Option ι) (j k : ι) (x : Cell ι) :
-    (independent e j k x).1 = label e x := by
-  unfold independent
-  split <;> exact path_label _ _ _
-
-/-- A single nested quotient, with the last positions chosen independently. -/
-theorem independent_projection (e : Option ι) (j k : ι) {x y z : Cell ι}
-    (h : physical x y z) :
-    projects (independent e j k x) (independent e j k y) (independent e j k z) := by
-  unfold projects
-  simp only [independent_label]
-  refine ⟨signed_projection e h, ?_⟩
-  intro h₁ h₂
-  have hep (i : ι) := (last_projection e i h).2
-    (by simpa only [path_label] using h₁) (by simpa only [path_label] using h₂)
-  by_cases hz : label e z = 1
-  · simpa only [independent,h₁,h₂,hz,ite_true] using hep j
-  · simpa only [independent,h₁,h₂,hz,ite_false] using hep k
 
 /-- A new digit on a common ordinary prefix. A zero at the mark
 moves the old centre into the second positive arm. -/

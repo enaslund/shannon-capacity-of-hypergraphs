@@ -2,10 +2,10 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Shannon.sunflower_lower",
-    "Shannon.capset_lower",
+    "Shannon.sunflower_record",
+    "Shannon.capset_record",
     "Shannon.capset_transfer",
-    "Shannon.admissible_two_lower",
+    "Shannon.admissible_two_record",
     "Shannon.admissible"
   ],
   "permitted_axioms": [

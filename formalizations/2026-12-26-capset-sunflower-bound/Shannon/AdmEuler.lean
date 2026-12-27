@@ -1,6 +1,7 @@
 module
 
-public import Shannon.AdmDirections
+public import Shannon.AdmRotation
+public import Mathlib.Analysis.SpecialFunctions.Choose
 
 @[expose] public section
 
@@ -15,7 +16,7 @@ passing to the limit avoids any regularity assumption on the price.
 -/
 noncomputable section
 namespace Shannon.AdmEvolution
-open Tensor Adm Filter Topology Finset
+open Asymptotics Tensor Region Adm Adm.Partition Filter Topology Finset
 
 structure Driver (V : Global adm) where
   u : ℝ
@@ -26,6 +27,11 @@ structure Driver (V : Global adm) where
   hv : 0 ≤ v
   ha : 0 ≤ α
   hb : 0 ≤ β
+  k : Tr ℝ
+  ka : 0 ≤ k.a
+  kb : 0 ≤ k.b
+  kc : 0 ≤ k.c
+  edge : Through V k
   unit : direction V ![u,v] = 1
   support : ∀ b c, 0 ≤ b → 0 ≤ c → α*b+β*c ≤ direction V ![b,c]
 
@@ -36,11 +42,12 @@ def nonneg (p : Tr ℝ) : Prop := 0 ≤ p.a ∧ 0 ≤ p.b ∧ 0 ≤ p.c
 def pairing (p X : Tr ℝ) : ℝ := p.a*X.a+p.b*X.b+p.c*X.c
 
 def Driver.right (d : Driver V) (p : Tr ℝ) : Tr ℝ :=
-  ⟨p.b*d.v+p.c*d.u,p.b*d.α*d.u+p.c*lam V*d.v,p.b*d.β*d.v⟩
+  ⟨p.b*d.v+p.c*d.k.a*d.u,p.b*d.α*d.u+p.c*d.k.c*d.v,
+    p.b*d.β*d.v+p.c*d.k.b*d.u⟩
 
 def Driver.step (d : Driver V) (h : ℝ) (X : Tr ℝ) : Tr ℝ :=
   ⟨X.a,X.b + h*(d.v*X.a+d.α*d.u*X.b+d.β*d.v*X.c),
-   X.c + h*(d.u*X.a+lam V*d.v*X.b)⟩
+   X.c + h*(d.k.a*d.u*X.a+d.k.b*d.u*X.c+d.k.c*d.v*X.b)⟩
 
 namespace Driver
 variable (d : Driver V) {p X : Tr ℝ} {h : ℝ}
@@ -51,7 +58,9 @@ lemma right_nn (hp : nonneg p) : nonneg (d.right p) := by
   have hv := d.hv
   have ha := d.ha
   have hb' := d.hb
-  have hl := lam_pos V
+  have hk := d.ka
+  have hm := d.kb
+  have hs := d.kc
   unfold nonneg right
   dsimp
   exact ⟨by positivity,by positivity,by positivity⟩
@@ -62,7 +71,9 @@ lemma step_pos (hh : 0 ≤ h) (hx : positive X) : positive (d.step h X) := by
   have hv := d.hv
   have ha := d.ha
   have hb := d.hb
-  have hl := lam_pos V
+  have hk := d.ka
+  have hm := d.kb
+  have hs := d.kc
   unfold positive step
   dsimp
   exact ⟨h₁,by positivity,by positivity⟩
@@ -72,55 +83,38 @@ lemma transpose (p X : Tr ℝ) (h : ℝ) :
   simp only [pairing,step,right]
   ring
 
-/-- A nonnegative direction may lie on the boundary. Use a positive
-perturbation in the square and send its cost to zero. -/
+/-- The even class of the rotated square supplies the fourth-letter
+estimate in the generator. -/
 lemma cost_step (hh : 0 ≤ h) (hx : positive X) :
     A V (d.step h X).a (d.step h X).b (d.step h X).c ≤
     A V 1 (h*d.u) (h*d.v) * A V X.a X.b X.c := by
   obtain ⟨ha,hb,hc⟩ := hx
   have hu := d.hu
   have hv := d.hv
-  have hα := d.ha
-  have hβ := d.hb
-  have hl := lam_pos V
-  have hX : 0 < A V X.a X.b X.c :=
-    ha.trans_le (Target.signed.lower V ![X.a,X.b,X.c] 0)
-  apply le_of_forall_pos_le_add
-  intro ε he
-  let t := ε / (2 * A V X.a X.b X.c)
-  have ht : 0 < t := by unfold t; positivity
-  let r := h*d.u+t
-  let s := h*d.v+t
-  have hr : 0 < r := by unfold r; positivity
-  have hs : 0 < s := by unfold s; positivity
-  have hq := square V r s _ _ _ hr hs ha hb hc
-  have hA := (d.support (r*X.b) (s*X.c) (by positivity) (by positivity)).trans
-    (dir_le V _ (a := X.b+s*X.a) (by positivity))
-  change _ ≤ A V (X.b+s*X.a) (r*X.b) (s*X.c) - (X.b+s*X.a) at hA
-  have hS := (endpointLaws V).sun_estimate (s*X.b) (X.c+r*X.a)
-    (by positivity) (by positivity)
-  change X.c+r*X.a+lam V*(s*X.b) ≤ _ at hS
-  have hlb : (d.step h X).b ≤ A V (X.b+s*X.a) (r*X.b) (s*X.c) := by
-    dsimp only [step]
-    unfold r s at hA ⊢
-    linarith only [hA,mul_pos ht ha,mul_nonneg (mul_nonneg hα ht.le) hb.le,
-      mul_nonneg (mul_nonneg hβ ht.le) hc.le]
-  have hlc : (d.step h X).c ≤ S V (s*X.b) (X.c+r*X.a) := by
-    dsimp only [step]
-    unfold r s at hS ⊢
-    linarith only [hS,mul_pos ht ha,mul_pos (mul_pos hl ht) hb]
-  have hpos := d.step_pos hh (X := X) ⟨ha,hb,hc⟩
-  refine ((A_mono V _ _ _ _ _ hpos.1.le hpos.2.1.le hpos.2.2.le hlb hlc).trans hq).trans ?_
-  have ht' : A V 1 r s ≤ A V 1 (h*d.u) (h*d.v) + 2*t := by
-    have h0 : ∀ i, 0 ≤ ![1,h*d.u,h*d.v] i := by intro i; fin_cases i <;> simp <;> positivity
-    have h1 : ∀ i, 0 ≤ ![0,t,t] i := by intro i; fin_cases i <;> simp [ht.le]
-    apply (Target.signed.combine V h0 h1 ?_).trans (add_le_add le_rfl
-      ((Target.signed.upper V h1).trans (by simp [Fin.sum_univ_succ,two_mul])))
-    intro i
-    fin_cases i <;> simp [r,s]
-  have hten : 2*t*A V X.a X.b X.c = ε := by unfold t; field_simp
-  exact (mul_le_mul_of_nonneg_right ht' hX.le).trans_eq (by rw [add_mul,hten])
-
+  let Y : Tr ℝ := ⟨1,h*d.v,h*d.u⟩
+  have hx : Nonneg (vec X) := by intro i; fin_cases i <;> simp [vec,ha.le,hb.le,hc.le]
+  have hy : Nonneg (vec Y) := by intro i; fin_cases i <;> simp [vec,Y] <;> positivity
+  have hs := d.step_pos hh (X := X) ⟨ha,hb,hc⟩
+  have r := (block_ground V hx).rotate (block_ground V hy)
+  have price := (ground_cost V Target.signed hx ⟨0,ha⟩).cross
+    (ground_cost V Target.signed hy ⟨0,zero_lt_one⟩)
+  have H : A V (d.step h X).a (d.step h X).b (d.step h X).c ≤
+      A V X.a X.b X.c * A V 1 (h*d.v) (h*d.u) := by
+    apply Block.bound (π := nextColour id id) (x := d.step h X) _ price
+    refine ⟨r.rel,fun i => Can.le (r.cover i) ?_ ?_⟩
+    · fin_cases i <;> simp [vec,hs.1.le,hs.2.1.le,hs.2.2.le]
+    fin_cases i
+    · simp [vec,step,rotated,Y]
+    · change _ ≤ A V (X.b*1+X.a*(h*d.v)) (X.b*(h*d.u)) (X.c*(h*d.v))
+      refine le_trans ?_ (Rate.add d.support (by positivity) (by positivity) (by positivity))
+      simp [step,vec]
+      exact le_of_eq (by ring)
+    · change _ ≤ K V (X.c*1) (X.a*(h*d.u)) (X.c*(h*d.u)) (X.b*(h*d.v))
+      refine le_trans ?_ (d.edge _ _ _ _ (by positivity) (by positivity) (by positivity) (by positivity))
+      simp [step,vec]
+      exact le_of_eq (by ring)
+  rw [mul_comm,A_swap V 1]
+  exact H
 
 lemma small_step {z : ℝ} (hz : 0 ≤ z) (hh : 0 ≤ h) (hs : h*z ≤ 1) :
     A V 1 (h*d.u) (h*d.v) ≤ 1 + h*(A V z d.u d.v-z) := by
@@ -206,8 +200,12 @@ lemma truncation_at (hp : nonneg p) (hl : Lower V p) (hx : positive X)
   have hlim : Tendsto (fun n => d.binom p X (t n) k n)
       atTop (𝓝 (d.truncation p X s k)) := by
     unfold truncation
-    exact tendsto_finsetSum _ (fun j _ =>
-      (ProbabilityTheory.tendsto_choose_mul_pow_atTop (p := t) j ht).mul_const _)
+    refine tendsto_finsetSum _ (fun j _ => Tendsto.mul_const _ ?_)
+    have h : (fun n : ℕ => n.choose j * t n ^ j) ~[atTop]
+        (fun n => (n * t n) ^ j / j.factorial) :=
+      ((isEquivalent_choose j).mul Asymptotics.IsEquivalent.refl).trans
+        (Filter.EventuallyEq.isEquivalent (.of_eq (by ext; simp only [Pi.mul_apply]; ring)))
+    exact h.tendsto_nhds_iff.mpr ((ht.pow j).div_const _)
   apply le_of_tendsto hlim
   have ht0 : Tendsto t atTop (𝓝 0) := tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
   have hz0 : Tendsto (fun n => t n * z) atTop (𝓝 0) := by simpa using ht0.mul_const z
@@ -223,7 +221,6 @@ lemma truncation_at (hp : nonneg p) (hl : Lower V p) (hx : positive X)
   refine (d.small_step hz htn hn.le).trans ?_
   rw [add_comm]
   exact Real.add_one_le_exp _
-
 
 lemma truncation_le (hp : nonneg p) (hl : Lower V p) (hx : positive X)
     {s : ℝ} (hs : 0 ≤ s) (k : ℕ) :

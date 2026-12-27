@@ -7,12 +7,7 @@ public import Mathlib.Data.Fintype.Sum
 @[expose] public section
 
 /-!
-# Turning a block construction into a weighted inequality
-
-The hypotheses of the product argument are isolated in `ProductLaws`.
-In particular the finite implication `signed_projection` and the corresponding
-transport of ordinary codes make no assumption about valuations. We use a
-sum type for each substitution, so choices of block labels are explicit.
+# Weighted substitutions and the six-cell signed projection
 -/
 
 namespace Shannon
@@ -93,29 +88,6 @@ structure Reading (X Y : Weighted) where
   projects : ∀ x y z, Y.H (word x) (word y) (word z) → X.H x y z
   weights : ∀ x, Y.mass (word x) = X.mass x
 
-theorem Reading.isCode {X Y : Weighted} (f : Reading X Y)
-    {n : ℕ} {ι : Type} {w : ι → Fin n → X.Letter} (hw : IsCode X.H w) :
-    IsCode Y.H (fun i j => f.word (w i j)) :=
-  fun i j k h => hw i j k fun c => f.projects _ _ _ (h c)
-
-/-- Physical weights of each codeword, including all repetitions, are unchanged. -/
-theorem Reading.weight {X Y : Weighted} (f : Reading X Y)
-    {n : ℕ} (w : Fin n → X.Letter) :
-    ∏ j, Y.mass (f.word (w j)) = ∏ j, X.mass (w j) := by
-  simp only [f.weights]
-
-/-- These are the fragment of the valuation theorem required by the product
-rule. The inequalities for substitutions allow lower estimates on the blocks.
-`read` follows from quotient recursion using a singleton for each letter. -/
-structure ProductLaws (V : Weighted → ℝ≥0) : Prop where
-  atom_eq : ∀ a, V (atom a) = a
-  prod_eq : ∀ X Y, V (prod X Y) = V X * V Y
-  read : ∀ {X Y}, Reading X Y → V X ≤ V Y
-  union_le : ∀ X Y, V X + V Y ≤ V (pair false X Y)
-  sun_le : ∀ {a b X Y}, a ≤ V X → b ≤ V Y → V (sun a b) ≤ V (pair true X Y)
-  signed_le : ∀ {a b c X Y Z}, a ≤ V X → b ≤ V Y → c ≤ V Z →
-    V (signed a b c) ≤ V (triple X Y Z)
-
 def step (v a b c : ℝ≥0) : Weighted :=
   triple (atom a) (pair true (atom (v*c)) (pair false (atom (v*a)) (atom b)))
     (pair true (atom (v*b)) (atom c))
@@ -154,18 +126,6 @@ def stepReading (v a b c : ℝ≥0) :
   weights := by
     change ∀ x : Six, _
     apply six_cases <;> simp [step, triple, pair, atom, prod, sun, signed, cell]
-
-/-- The shared one-coordinate recursion of Part II, for every valuation
-satisfying the stated product and quotient laws. -/
-theorem signed_recursion {V : Weighted → ℝ≥0} (L : ProductLaws V) (v a b c : ℝ≥0) :
-    V (signed a (V (sun (v*c) (v*a+b))) (V (sun (v*b) c))) ≤
-      V (sun v 1) * V (signed a b c) := by
-  rw [← L.prod_eq]
-  refine le_trans ?_ (L.read (stepReading v a b c))
-  apply L.signed_le (L.atom_eq _).ge
-  · apply L.sun_le (L.atom_eq _).ge
-    simpa only [L.atom_eq] using L.union_le (atom (v*a)) (atom b)
-  · exact L.sun_le (L.atom_eq _).ge (L.atom_eq _).ge
 
 end Weighted
 end Shannon

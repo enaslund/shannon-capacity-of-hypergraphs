@@ -21,12 +21,6 @@ structure Frequency where
   c : ℕ
   deriving DecidableEq
 
-def frequencies : List Frequency :=
-  ((include_str "../data/A2.fine.freq").splitOn "\n").map fun s =>
-    match s.splitOn " " with
-    | [a,b,c] => ⟨a.toNat?.getD 0,b.toNat?.getD 0,c.toNat?.getD 0⟩
-    | _ => ⟨0,0,0⟩
-
 abbrev Slot := Frequency × Fin 3
 
 def Frequency.total (p : Frequency) := p.a + p.b + p.c
@@ -43,17 +37,8 @@ def usable (s : Slot) : Prop :=
 
 instance (s : Slot) : Decidable (usable s) := by unfold usable; infer_instance
 
-def slots := (frequencies.flatMap Frequency.slots).filter (fun s => decide (usable s))
-
 def fraction (s : Slot) : ℕ × ℕ :=
   (s.1.raw s.2, if s.1.a = 0 then 2*s.1.total else s.1.total)
-
-def floorsAt (n d : ℕ) := [(1,2),(1,2),(d,n)] ++ slots.map fraction
-
-theorem slot_valid : ∀ s ∈ slots, 0 < s.1.total ∧ 0 < s.1.raw s.2 ∧
-    (s.1.a = 0 → s.2 ≠ 0) := by
-  intro s hs
-  exact of_decide_eq_true (List.mem_filter.mp hs).2
 
 noncomputable section
 variable (V : Global adm)
@@ -116,7 +101,7 @@ lemma contact_family : ∃ f, Realized V f := by
         simp only [IsContact,he,↓reduceIte]
         have e : ![z 0,z 1] = z := by funext i; fin_cases i <;> rfl
         exact ⟨rfl,show Contact _ _ ![z 0,z 1] from e.symm ▸ hz⟩
-      · obtain ⟨x,hx⟩ := (price_laws V).exists_contact hp hs
+      · obtain ⟨x,hx⟩ := (Target.signed.contactLaws V).exists_contact hp hs
         refine ⟨x,fun _ => ?_⟩
         simp only [IsContact,he,↓reduceIte]
         exact ⟨hx,fun hbc => tied V hx hbc
@@ -125,89 +110,8 @@ lemma contact_family : ∃ f, Realized V f := by
   choose f hf using obtain_one
   exact ⟨f,hf⟩
 
-
 def amount (f : Family) (s : Slot) :=
   if s.1.a = 0 then f s.1 s.2 / 2 else f s.1 s.2
 
-lemma slot_range {f : Family} (hf : Realized V f) (s : Slot) (hs : s ∈ slots) :
-    amount f s ∈ Set.Ioc (0:ℝ) 1 ∧
-      ((fraction s).1 : ℝ) / (fraction s).2 ≤ amount f s := by
-  obtain ⟨p,i⟩ := s
-  obtain ⟨ht,hp,hi⟩ := slot_valid _ hs
-  change 0 < p.total at ht
-  change 0 < p.raw i at hp
-  change p.a = 0 → i ≠ 0 at hi
-  have hx := hf p ht
-  have hpos : 0 < p.prob i := div_pos (Nat.cast_pos.mpr hp) (Nat.cast_pos.mpr ht)
-  by_cases he : p.a = 0
-  · simp only [IsContact,he,↓reduceIte] at hx
-    have hb : p.prob i ≤ f p i ∧ f p i ≤ 2 := by
-      specialize hi he
-      fin_cases i
-      · exact False.elim (hi rfl)
-      · exact ⟨hx.2.le 0,hx.2.upper 0⟩
-      · exact ⟨hx.2.le 1,hx.2.upper 1⟩
-    simp only [fraction,amount,he,↓reduceIte,Nat.cast_mul,Nat.cast_ofNat]
-    rw [mul_comm (2:ℝ),← div_div]
-    change _ ∧ p.prob i / 2 ≤ _
-    exact ⟨⟨by linarith, by linarith⟩,by linarith⟩
-  · simp only [IsContact,he,↓reduceIte] at hx
-    simp only [fraction,amount,he,↓reduceIte]
-    exact ⟨⟨hpos.trans_le (hx.1.le i),
-      (signed.lower V (f p) i).trans hx.1.unit.le⟩,hx.1.le i⟩
-
-def weights (f : Family) : ℕ → ℝ
-  | 0 => lam V
-  | 1 => nu V
-  | 2 => (capacity (Ak 2))⁻¹
-  | i+3 => (slots[i]?.map (amount f)).getD 1
-
-theorem weights_box {f : Family} (hf : Realized V f) (i : ℕ) :
-    weights V f i ∈ Set.Ioc (0:ℝ) 1 := by
-  match i with
-  | 0 => exact ⟨lam_pos V,(endpointLaws V).slope_upper⟩
-  | 1 => exact ⟨nu_pos V,show nu V ≤ 1 by linarith [nu_upper V,capacity_Ak_le_two 2]⟩
-  | 2 =>
-    have h : 1 ≤ capacity (Ak 2) := by linarith [baseline]
-    exact ⟨inv_pos.mpr (zero_lt_one.trans_le h),inv_le_one_of_one_le₀ h⟩
-  | i+3 =>
-    rw [weights]
-    cases he : slots[i]? with
-    | none => exact ⟨zero_lt_one,le_rfl⟩
-    | some s => exact (slot_range V hf s (List.mem_of_getElem? he)).1
-
-def floors := floorsAt 239948504469 125000000000
-
-theorem weights_floor_at {a b : ℕ} {f : Family} (hf : Realized V f)
-    (i n d : ℕ) (hi : i ≠ 2) (he : (floorsAt a b)[i]? = some (n,d)) :
-    (n:ℝ)/d ≤ weights V f i := by
-  have h : 1/2 ≤ lam V := (endpointLaws V).slope_lower
-  match i with
-  | 0 =>
-    change some (1,2) = some (n,d) at he
-    cases he
-    simpa [weights] using h
-  | 1 =>
-    change some (1,2) = some (n,d) at he
-    cases he
-    simpa [weights] using h.trans (lam_le V)
-  | 2 => exact False.elim (hi rfl)
-  | i+3 =>
-    change (slots.map fraction)[i]? = some (n,d) at he
-    rw [List.getElem?_map] at he
-    rw [weights]
-    cases hs : slots[i]? with
-    | none => simp [hs] at he
-    | some s =>
-      rw [hs,Option.map_some,Option.some.injEq] at he
-      have hb := (slot_range V hf s (List.mem_of_getElem? hs)).2
-      rw [he] at hb
-      exact hb
-
-theorem weights_floor {f : Family} (hf : Realized V f)
-    (i n d : ℕ) (hi : i ≠ 2) (he : floors[i]? = some (n,d)) :
-    (n:ℝ)/d ≤ weights V f i :=
-  weights_floor_at V hf i n d hi he
 end
 end Shannon.AdmCircuit
-

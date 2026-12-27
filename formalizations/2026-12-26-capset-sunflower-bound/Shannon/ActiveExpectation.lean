@@ -37,7 +37,7 @@ lemma mean_eq [Fintype γ] {f g : γ → ℝ} (h : ∀ i, f i = g i) :
 lemma price_mean [Fintype γ] [Nonempty γ] [Fintype β] [Nonempty β]
     (V : Global cap) (M : Model β) (W : γ → β → ℝ) (hW : ∀ i j, 0 ≤ W i j) :
     M.price V (fun j => 𝔼 i, W i j) ≤ 𝔼 i, M.price V (W i) := by
-  have hc : 0 < (Fintype.card γ : ℝ) := by positivity
+  have hc : 0 < (Fintype.card γ : ℝ) := Nat.cast_pos.mpr Fintype.card_pos
   apply le_of_mul_le_mul_left _ hc
   rw [← M.scale V _ hc.le,Fintype.card_mul_expect]
   simp_rw [Fintype.card_mul_expect]
@@ -110,7 +110,7 @@ lemma prob_miss {D : Space E} {d : ℕ} (hd : Module.finrank F D = d) :
     · intro h g; apply g; intro x hx; exact DFunLike.congr_fun h ⟨x,hx⟩
   simp_rw [ind,iff,Finset.expect_eq_sum_div_card,Finset.card_univ]
   change N 0 / (Fintype.card (Form E) : ℝ) = _
-  have hc : 0 < (Fintype.card (Form E) : ℝ) := by positivity
+  have hc : 0 < (Fintype.card (Form E) : ℝ) := Nat.cast_pos.mpr Fintype.card_pos
   field_simp
   rw [mul_comm,total]
 

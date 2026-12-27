@@ -3,16 +3,16 @@
 For the **capset hypergraph** $C_3$ and the **Erdős–Szemerédi sunflower hypergraph** $S_2$, we prove
 
 $$
-\Theta(C_3) > 2.242213659
+\Theta(C_3) > 2.244056151501889891
 \qquad\text{and}\qquad
-\Theta(S_2) > 1.583327478.
+\Theta(S_2) > 1.583327504033067762.
 $$
 
 For **every sufficiently large** $n$, both statements hold.
 
-- There is a **capset** in $\mathbb{F}_3^n$ with more than $(2.242213659)^n$ points.
+- There is a **capset** in $\mathbb{F}_3^n$ with more than $(2.244056151501889891)^n$ points.
   It contains no three-term arithmetic progression $x, x+d, x+2d$ with $d \ne 0$.
-- There is a **sunflower-free family** of more than $(1.583327478)^n$ subsets of $\{1,\ldots,n\}$.
+- There is a **sunflower-free family** of more than $(1.583327504033067762)^n$ subsets of $\{1,\ldots,n\}$.
   No three distinct members $A,B,C$ satisfy $A\cap B = A\cap C = B\cap C$.
 
 ## Admissible sets
@@ -23,7 +23,7 @@ They specify how to combine smaller capsets into larger ones. Let $A_n$
 denote the generalization to $n$ nonzero symbols. We prove
 
 $$
-\Theta(A_2)>1.920892213
+\Theta(A_2)>1.92670555070096
 \qquad\text{and}\qquad
 \Theta(A_n)=2 \quad\text{for every }n\ge 3.
 $$
@@ -60,12 +60,12 @@ above uses further inequalities and the numerical certificates.
 
 ## Lean formalization
 
-All four capacity results are formalized in Lean 4. The three decimal bounds
-are rounded down here. The proofs for [capsets](formalizations/2026-12-26-capset-sunflower-bound/Records.lean#L38-L39),
-[sunflowers](formalizations/2026-12-26-capset-sunflower-bound/Records.lean#L29-L30) and [admissible sets with two nonzero symbols](formalizations/2026-12-26-capset-sunflower-bound/Records.lean#L35-L36)
-use the supplied certificates and Lean’s compiled evaluator (`native_decide`).
-The [exact formula for three or more nonzero symbols](formalizations/2026-12-26-capset-sunflower-bound/Shannon/Admissible.lean#L386)
-is checked by the Lean kernel alone.
+All five [theorems](formalizations/2026-12-26-capset-sunflower-bound/Solution.lean) are proved in Lean 4.
+The Lean kernel checks the numerical certificates for
+[capsets](formalizations/2026-12-26-capset-sunflower-bound/Shannon/AxialCertificate.lean),
+[sunflowers](formalizations/2026-12-26-capset-sunflower-bound/Shannon/SunCertificate.lean) and
+[admissible sets with two nonzero symbols](formalizations/2026-12-26-capset-sunflower-bound/Shannon/AdmCertificate.lean).
+The three decimal bounds are exact rationals in Lean.
 
 The [proof guide](formalizations/2026-12-26-capset-sunflower-bound/README.md) explains
 the definitions, the five kernel-checked theorems, and how to reproduce

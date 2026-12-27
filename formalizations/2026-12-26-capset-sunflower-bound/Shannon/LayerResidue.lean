@@ -1,6 +1,7 @@
 module
 
-public import Shannon.LayerRank
+public import Shannon.LayerQuotient
+public import Shannon.Flags
 
 @[expose] public section
 
@@ -110,7 +111,7 @@ private lemma ranks_equal (hx : single x) (hy : single y) (hz : single z)
   have ge := rank_close hy hx hz (swap h)
   omega
 
-variable (V : Global cap) {g : ℝ} (hg : 0 ≤ g) (H : FlagBound V g)
+variable (V : Global cap)
     (w : Word ι → ℝ) (hw : ∀ x, 0 ≤ w x)
 
 include hw in
@@ -146,7 +147,7 @@ variable {η : ℝ} (hη : 0 ≤ η) (R : RankBound V η)
 
 include hη R hw in
 private lemma single_value (a : Fin 3) :
-    (η) * ∑ x ∈ byRes single a, w x ≤ cost V (words ι) w (byRes single a) := by
+    η * ∑ x ∈ byRes single a, w x ≤ cost V (words ι) w (byRes single a) := by
   let s : Finset (Word ι) := byRes single a
   let r (x : Word ι) : Fin (Fintype.card ι + 1) :=
     ⟨(ones x).card, Nat.lt_succ_of_le (Finset.card_le_univ _)⟩
@@ -202,13 +203,5 @@ theorem by_residues_of_rank :
   intro i j k x y z hx hy hz h
   rw [← (Finset.mem_filter.mp hx).2,← (Finset.mem_filter.mp hy).2,← (Finset.mem_filter.mp hz).2]
   exact residue_line h
-
-include hg H hw in
-/-- In each residue, the exceptional layer has the doubled role. -/
-theorem by_residues :
-    ternary.price V (fun a => S V (7*g/8 * ∑ x ∈ byRes single a, w x)
-      (∑ x ∈ byRes binary a, w x)) ≤ (words ι).price V w :=
-  by_residues_of_rank V w hw (η := 7*g/8) (by positivity)
-    (by intro ι β _ _ _ G w hw; exact rank_bound V hg H G w hw)
 
 end Shannon.Layer

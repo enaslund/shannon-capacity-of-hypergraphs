@@ -1,13 +1,13 @@
 module
 
-public import Shannon.AdmSupport
+public import Shannon.AdmForms
 
 @[expose] public section
 
 /-! # Evaluating a signed support on the boundary -/
 namespace Shannon.Adm
 
-open Tensor Target AdmCircuit
+open Tensor Target
 
 variable (V : Global adm)
 
@@ -50,18 +50,6 @@ lemma signed_pair {x y : ℝ} (hx : 0 < x) (hy : 0 < y) : A V x y y ≤ x + y :=
     fin_cases i <;> rfl
 
 variable {V} {p : Tr ℝ}
-
-lemma Lower.sun (h : Lower V p) (hc : 0 ≤ p.c) {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
-    p.b*x + p.a*y ≤ S V x y := by
-  apply le_of_forall_pos_le_add
-  intro ε he
-  linarith only [mul_nonneg hc he.le,h y x ε hy hx he,signed_binary V hy hx he]
-
-lemma Lower.axis (h : Lower V p) (hb : 0 ≤ p.b) (hc : 0 ≤ p.c) : p.a ≤ 1 := by
-  apply le_of_forall_pos_le_add
-  intro ε he
-  linarith only [mul_nonneg hb he.le,mul_nonneg hc he.le,h 1 ε ε zero_lt_one he he,
-    signed_pair V zero_lt_one he]
 
 lemma Lower.arms (h : Lower V p) (ha : 0 ≤ p.a) : p.b+p.c ≤ 1 := by
   apply le_of_forall_pos_le_add
