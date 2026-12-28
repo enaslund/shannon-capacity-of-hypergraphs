@@ -3,16 +3,16 @@
 For the **capset hypergraph** $C_3$ and the **Erdős–Szemerédi sunflower hypergraph** $S_2$, we prove
 
 $$
-\Theta(C_3) > 2.2442315364859011928714343900240141106912
+\Theta(C_3) > 2.2453769
 \qquad\text{and}\qquad
-\Theta(S_2) > 1.5854705059680133164284897691985347436064.
+\Theta(S_2) > 1.5860541.
 $$
 
 For **every sufficiently large** $n$, both statements hold.
 
-- There is a **capset** in $\mathbb{F}_3^n$ with more than $(2.2442315364859011928714343900240141106912)^n$ points.
+- There is a **capset** in $\mathbb{F}_3^n$ with more than $(2.2453769)^n$ points.
   It contains no three-term arithmetic progression $x, x+d, x+2d$ with $d \ne 0$.
-- There is a **sunflower-free family** of more than $(1.5854705059680133164284897691985347436064)^n$ subsets of $\{1,\ldots,n\}$.
+- There is a **sunflower-free family** of more than $(1.5860541)^n$ subsets of $\{1,\ldots,n\}$.
   No three distinct members $A,B,C$ satisfy $A\cap B = A\cap C = B\cap C$.
 
 ## Admissible sets
@@ -23,7 +23,7 @@ They play a role in the recursion for sunflower-free sets and capsets. Let $A_n$
 denote the generalization to $n$ nonzero symbols. We prove
 
 $$
-\Theta(A_2)>1.928068742663274760795450236140
+\Theta(A_2)>1.929389206059749833994664655182
 \qquad\text{and}\qquad
 \Theta(A_n)=2 \quad\text{for every }n\ge 3.
 $$

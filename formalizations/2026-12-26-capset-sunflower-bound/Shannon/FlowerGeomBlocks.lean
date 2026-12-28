@@ -9,14 +9,13 @@ public import Shannon.FlowerGeomTree
 
 The first has the four-role shell quotient. In the second we distinguish
 the first bit, then the second, leaving a seven-word graph on four bits.
-All four prices refer to the actual induced graphs, so the same prices
+All five prices refer to the actual induced graphs, so the same prices
 may be used in other decompositions of a larger product.
 -/
 
 noncomputable section
 namespace Shannon.Flower.Mask
 open Tensor Target Schedule
-open Shannon.Flower.Mask.Tree (one ord add)
 set_option maxRecDepth 5000
 set_option maxHeartbeats 8000000
 
@@ -27,11 +26,11 @@ def odd := first ++ [63] ++ Seeds.third ++ last
 def fiveOdd := Tree.signed (.row [2,4,8,16,32])
   (.row [52,42,38,28,26]) (.row [56,50,44,22,14])
 
-def side := ord (ord (.row [58,54]) (one 46))
-  (add (one 34) (ord (one 30) (.row [6,10,18])))
+/-- Odd masks on positions 2–5, each with a common bit at 1. -/
+def side : List ℕ := [58,54,46,30,6,10,18,34]
 
 def four : List ℕ := [12,20,24,36,40,48,60]
-def five := side.masks ++ four
+def five := side ++ four
 def even := fiveOdd.masks.map (· ||| 1) ++ five
 
 variable {T : Graph} (V : Global T)
@@ -39,6 +38,7 @@ variable {T : Graph} (V : Global T)
 def P := V.val (block odd (by decide))
 def Q := V.val (block even (by decide))
 def B := V.val (block five (by decide))
+def G := V.val (block side (by decide))
 def W := V.val (block four (by decide))
 
 lemma p_odd : shellCost V 6 1 10 ≤ P V := by
@@ -65,9 +65,7 @@ lemma p_even : S V (5*A V 1 1 1) (B V) ≤ Q V := by
   exact (a.ord (whole V (b := five) (by decide)) (by decide +kernel)).bound (by decide)
 
 lemma p_five : S V (G V) (W V) ≤ B V := by
-  have a := side.sound V (fun i => show 0 < unit i from one_pos) (by decide +kernel)
-  have he : side.eval V unit = G V := by norm_num [side,Tree.eval,one,unit,G]
-  rw [he] at a
+  have a := whole V (b := side) (by decide)
   exact (a.ord (whole V (b := four) (by decide)) (by decide +kernel)).bound (by decide)
 
 lemma p_prime : A V 1 (P V) (Q V) ≤ S V 1 1 ^ 6 := by

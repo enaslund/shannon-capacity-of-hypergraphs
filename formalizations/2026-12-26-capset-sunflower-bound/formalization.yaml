@@ -4,9 +4,9 @@ project:
   description: |-
     We prove strict lower bounds for the Shannon capacities of the capset relation C₃, the Erdős–Szemerédi sunflower relation S₂ and the two-arm admissible relation A₂.
 
-    Θ(C₃) > 2.2442315364859011928714343900240141106912
-    Θ(S₂) > 1.5854705059680133164284897691985347436064
-    Θ(A₂) > 1.928068742663274760795450236140
+    Θ(C₃) > 2.2453769
+    Θ(S₂) > 1.5860541
+    Θ(A₂) > 1.929389206059749833994664655182
 
     We also prove Θ(Aₖ) = 2 for every integer k ≥ 3 and Θ(C₃)⁷ ≥ 192r − 32 + 6/(r − 1) at r = Θ(S₂). Quotient recursion groups words into blocks, keeping track of the weak triples that can cross between them. A common valuation bounds the contributions of these blocks. Lean checks the constructions and three integer certificates. All five results are unconditional.
   authors: [Eric Naslund]
@@ -30,17 +30,6 @@ sources:
       The draft supplies the finite-code model, simultaneous valuation,
       square construction and nested seven-coordinate quotient. The explicit
       transfer inequality combines the arm and endpoint estimates.
-  - title: Lower Bounds for Hypergraph Shannon Capacity
-    type: other
-    location: >-
-      enaslund/lower-bounds-shannon-capacity, branch recursion-web-master,
-      revision 71e7e74970b852ef3c86d0dce22f73665be3143b.
-      README.md, Current certified bounds, lines 11–16.
-    relationship: adapts
-    note: >-
-      The prose above the table gives all three exact thresholds.
-      The table itself prints shorter decimal floors. Every proof here
-      uses its own Lean certificate.
   - title: A repeated pair with a common limit term
     type: other
     location: >-
@@ -50,41 +39,31 @@ sources:
     relationship: adapts
     note: >-
       We use the repeated pair and eleven prescribed ranks for C₃.
-  - title: Capset payment with residual binary products and projected flags
+  - title: A capset lower bound using odd and even supports
     type: other
     location: >-
-      Research notes in enaslund/lower-bounds-shannon-capacity, revision
-      ea9f5d599bebcd3d5b30e626cf9d8084618bd43f,
-      data/constructions/2026-12-27-cap-combined/heptad.md and
-      data/constructions/2026-12-27-cap-geometry/shadow.md.
+      enaslund/lower-bounds-shannon-capacity, branch recursion-web-master,
+      revision d7ae2fe91190982944378d74d54c4e38a75e7c6b.
+      Under data/constructions, see 2026-12-28-cap-analytic/parity.md and
+      flowprice.md, 2026-12-28-cap-newgeometry/weighted_pair.md and
+      2026-12-28-cap-tilts/README.md and wave_rank.md.
     relationship: adapts
     note: >-
-      The Lean proof uses the residual binary products and the free ternary
-      coordinate.
-  - title: Joint lower bound for capsets
+      The proof uses ordered limits on the two parity classes and a
+      weighted pair of translated supports. It derives supporting planes
+      for the weighted ternary line from the rank inequalities.
+  - title: A capset lower bound from translated pairs and affine sections
     type: other
     location: >-
-      enaslund/lower-bounds-shannon-capacity at 71e7e74970b852ef3c86d0dce22f73665be3143b,
-      docs/synthesis-verification.md, Extra capset digits from the audited margin,
-      data/constructions/2026-12-28-cap-joint/README.md and
-      data/certificates/2026-12-28-capset-independent-audit/WEIGHTED.md.
+      enaslund/lower-bounds-shannon-capacity at d7ae2fe91190982944378d74d54c4e38a75e7c6b,
+      findings/2026-12-29-cap-pairs.md, lines 78–89, and
+      data/constructions/2026-12-29-cap-pairs/{slice4,THREE,sunline}.md.
     relationship: adapts
     note: >-
-      We use the translation and signed product methods and give a
-      different estimate for a weighted ternary coordinate. A smaller
-      system of finite contact inequalities proves the stronger strict
-      bound 2.244232 before passing to the stated decimal.
-  - title: Ternary factors in a signed schedule
-    type: other
-    location: >-
-      Unpublished working note, data/constructions/2026-12-28-cap-analytic/trit.md
-      in the research working tree, SHA-256
-      93711b8e2b0a3094d528e96e1863084cc453f48a92134d70f256e478a133311f.
-    relationship: adapts
-    note: >-
-      We use a ternary factor in the signed recursion. The proof in
-      Shannon/Polar.lean prices it by a change of coordinates and a
-      count on the translated arms. The note is outside the pinned revision.
+      The finding lists the decimal threshold under Further numerical
+      candidate. We use the four-coordinate sections, a three-position
+      comparison for the even class and the ternary square. Lean checks
+      a separate, smaller certificate for this threshold.
   - title: A sunflower certificate with two six-site restrictions
     type: other
     location: >-
@@ -97,6 +76,20 @@ sources:
       The two restrictions, their products with additional binary factors
       and the signed comparisons inform the Lean proof. Its prices and
       payments are fitted independently for a smaller set of contacts.
+  - title: Two six-site sources in the sunflower payment
+    type: other
+    location: >-
+      enaslund/lower-bounds-shannon-capacity at 4ae4d0abd5432d1a8e5f1c054a8dab527896ba11,
+      findings/2026-12-28-zen.md, lines 4–10,
+      data/constructions/2026-12-28-dawn/README.md,
+      data/constructions/2026-12-28-zen/README.md and
+      data/certificates/2026-12-28-zen-sunflower-independent-audit/REPORT.md,
+      lines 1–8.
+    relationship: adapts
+    note: >-
+      The first seven decimal places of the audited bound give the
+      statement here. The proof uses products with two six-site inputs
+      and interleaves them with ordered positions.
   - title: Sharing parity classes in a signed product
     type: other
     location: >-
@@ -120,6 +113,18 @@ sources:
       We use parity classes, one marked letter, product trees and
       finite Taylor estimates. The frequencies, reference values and
       integer payments are specialized to the Lean checker.
+  - title: Signed products, pivots and an ordered one-mark bound
+    type: other
+    location: >-
+      enaslund/lower-bounds-shannon-capacity at e622b2949aff8425082b479850f78ae4f82f2fa6,
+      findings/2026-12-28-a2-products.md and
+      data/certificates/2026-12-28-a2-marks-independent-audit/REPORT.md,
+      lines 1–7, with the constructions in PULSES.md in that directory.
+    relationship: adapts
+    note: >-
+      We adapt the signed products and ordered pivots. The integrated
+      step can act on a subproduct, with all charges shared through the
+      same valuation.
   - title: Binary masks, signed schedules and capset ranks
     type: other
     location: >-
@@ -152,19 +157,18 @@ sources:
     relationship: background
     note: Reports the lower bound from the construction of Deuber et al.
 related_formalizations:
-  - id: enaslund/shannon-capacity-of-hypergraphs@d3f7dfb86a50b1de1098c8a0350f5e9639b7f662
+  - id: enaslund/shannon-capacity-of-hypergraphs@4344fd3be0864659dd5051e07f599bc5c80b0a8c
     relationship: builds-on
     note: >-
       This repository already contained the common valuation, transfer
       theorem, equality for k ≥ 3 and proofs of weaker numerical bounds.
       We extend its constructions and replace all three certificates.
-  - id: enaslund/lower-bounds-shannon-capacity@71e7e74970b852ef3c86d0dce22f73665be3143b
+  - id: enaslund/lower-bounds-shannon-capacity@e622b2949aff8425082b479850f78ae4f82f2fa6
     relationship: adapts
     note: >-
-      The research repository also contains Lean proofs of earlier
-      bounds in lean/Shannon. The present development shares that
-      background, including the parity method, and proves the three
-      stronger thresholds from the December synthesis.
+      The developments share valuation theory and earlier bounds.
+      The ordered pivot and ordered mark proofs in lean/Shannon/AdmPivot.lean
+      and lean/Shannon/AdmOrderedMark.lean are reused in the A₂ proof.
   - id: enaslund/lower-bounds-shannon-capacity@f05b243cba71e2877bc71f5792b1ff28fbe9f0cb
     relationship: adapts
     note: >-
@@ -196,9 +200,10 @@ fidelity:
     capacity with the limit of the best rates. Shannon.sunflower_rate_tendsto
     proves the same limit for ordinary sunflower-free families by uniform
     layers. The Aₖ equality is unweighted. The decimal statements are
-    exact rationals. The proofs use alternate finite certificates for
-    the same conclusions. They do not verify the
-    external search programs, the full research packets or their optimality.
+    exact rationals. The alternative certificates give the stronger bounds
+    Θ(C₃) > 2.245377 and Θ(S₂) > 1.586054912365. The stated inequalities
+    follow by rational comparison. We do not verify the external search
+    programs, the full research packets or their optimality.
 review:
   status: self-assessed
   notes: >-
@@ -211,26 +216,26 @@ review:
 alignment:
   namespace: Shannon
   statements:
-    - source: Research README lines 11–14 and the sunrise sunflower audit
+    - source: Zen sunflower audit, lines 1–8, rounded down to seven places
       lean: Shannon.sunflower_record
       module: Solution
       status: proved
-      note: Θ(S₂) > 1.5854705059680133164284897691985347436064.
-    - source: Research README lines 15–16 and the capset margin in docs/synthesis-verification.md
+      note: Θ(S₂) > 1.5860541.
+    - source: Capset finding of 2026-12-29, Further numerical candidate, lines 78–89
       lean: Shannon.capset_record
       module: Solution
       status: proved
-      note: Θ(C₃) > 2.2442315364859011928714343900240141106912.
+      note: Θ(C₃) > 2.2453769.
     - source: Derived from the draft’s Lemmas 80 and 87 and equations (14.2)–(14.3)
       lean: Shannon.capset_transfer
       module: Solution
       status: proved
       note: Θ(C₃)⁷ ≥ 192r − 32 + 6/(r − 1) at r = Θ(S₂).
-    - source: Research README lines 11–14 and the one-mark admissible audit
+    - source: Independent verification of the signed product bound for A2, lines 1–7
       lean: Shannon.admissible_two_record
       module: Solution
       status: proved
-      note: Θ(A₂) > 1.928068742663274760795450236140.
+      note: Θ(A₂) > 1.929389206059749833994664655182.
     - source: Draft §9, Theorem 74 and Corollary 76, unweighted conclusion
       lean: Shannon.admissible
       module: Solution

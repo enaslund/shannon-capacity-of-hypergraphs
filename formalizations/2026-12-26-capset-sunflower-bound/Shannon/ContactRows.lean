@@ -1,91 +1,19 @@
 module
 
-public import Shannon.AxialRows
+public import Shannon.LinePrice
 
 @[expose] public section
 
 /-!
 # Rows from supporting lines
 
-In a signed row, the difference of the two arm coefficients is a
-rational number. Track its numerator and denominator exactly, using
-logarithmic prices only for the positive center coefficient.
+All ordinary contacts have unit price. We use these equations directly,
+after averaging two of the three letters, and on a product of two
+ternary lines projected to the difference of their letters.
 -/
 
 namespace Shannon.Axial
 open Tensor Target Tangent
-
-namespace Tilt
-
-structure State where
-  num : ℕ
-  den : ℕ
-  price : Price
-
-def gap (i : ℕ) :=
-  if 2*tick i ≤ 1000000000 then 1000000000-2*tick i else 2*tick i-1000000000
-
-variable (b : Book)
-
-def initial (i : ℕ) : State :=
-  ⟨gap i,1000000000,rest i * ratio b i⟩
-
-def step (s : State) (i : ℕ) : State :=
-  ⟨gap i*s.num,1000000000*s.den,Y b i*s.price +
-    rest i * ratio b i * Price.fixed (s.den+s.num) (2*s.den)⟩
-
-def row (i : ℕ) (is : List ℕ) :=
-  (is.foldl (step b) (initial b i)).price * Price.inverse (ref b) 1
-
-variable (M : Market)
-
-private lemma gap_value (i : ℕ) : (gap i:ℝ)/1000000000 = |1-2*(M.t i).p| := by
-  rw [M.chosen,Grid.freq,← show tick i = Grid.tick grid i from rfl]
-  unfold gap
-  split
-  next h =>
-    have a : (2:ℝ)*tick i ≤ 1000000000 := by exact_mod_cast h
-    rw [Nat.cast_sub h,abs_of_nonneg (by linarith)]
-    push_cast
-    ring
-  next h =>
-    have a : (1000000000:ℝ) ≤ 2*tick i := by exact_mod_cast le_of_not_ge h
-    rw [Nat.cast_sub (le_of_not_ge h),abs_of_nonpos (by linarith)]
-    push_cast
-    ring
-
-def Correct (w : State) :=
-  0 < w.den ∧ ∃ d, Line M.V d (w.num/w.den) ∧ M.Valid b w.price d
-
-private theorem first (i : ℕ) : Correct b M (initial b i) := by
-  refine ⟨show 0 < 1000000000 by decide,_,?_,(M.other b i).mul (M.vratio b i)⟩
-  simp only [initial,Nat.cast_ofNat,gap_value M]
-  simpa using (Line.start M.V).step (M.t i)
-
-private theorem next {w : State} (h : Correct b M w) (i : ℕ) :
-    Correct b M (step b w i) := by
-  obtain ⟨hd,d,line,valid⟩ := h
-  have hd' : (0:ℝ) < w.den := by exact_mod_cast hd
-  have f := M.fixed b (by omega : 0 < w.den+w.num) (by omega : 0 < 2*w.den)
-  rw [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,
-    show ((w.den:ℝ)+w.num)/(2*w.den) = (1+w.num/w.den)/2 by field_simp] at f
-  refine ⟨show 0 < 1000000000*w.den by positivity,_,?_,
-    ((M.y b i).mul valid).add (((M.other b i).mul (M.vratio b i)).mul f)⟩
-  simp only [step,Nat.cast_mul,Nat.cast_ofNat,← div_mul_div_comm,gap_value M]
-  exact line.step (M.t i)
-
-theorem valid (i : ℕ) (is : List ℕ) : M.Valid b (row b i is) 1 := by
-  have run (w : State) (h : Correct b M w) : Correct b M (is.foldl (step b) w) := by
-    induction is generalizing w with
-    | nil => exact h
-    | cons j js ih => exact ih _ (next b M h j)
-  obtain ⟨_,d,line,u⟩ := run _ (first b M i)
-  have r : M.Valid b (Price.inverse (ref b) 1) (rate M.V)⁻¹ := M.inverse b 1
-  apply (u.mul r).mono
-  rw [← div_eq_mul_inv,div_le_one (M.coeff b).pos]
-  exact line.le_rate
-
-end Tilt
 
 /-- Local constraints and comparisons between two contacts. -/
 inductive LocalRow where
@@ -96,6 +24,12 @@ inductive LocalRow where
   | tail (i : ℕ)
   | point (i : ℕ)
   | contact (i j : ℕ)
+  | slope (i : ℕ)
+  | pair (i : ℕ)
+  | uniform (j : ℕ)
+  | trit (i j : ℕ)
+  | mixed (i j : ℕ)
+  | square (i j k l : ℕ)
 
 namespace LocalRow
 
@@ -110,6 +44,25 @@ def price : LocalRow → Price
   | .point i => support b i (N 1) (Price.direct (ref b) 0) *
       Price.inverse (ref b) 0 * Price.fixed 1 2
   | .contact i j => support b j (X b i) (Y b i)
+  | .slope i => line b 2 (X b i) (Y b i)
+  | .pair i => half (Grid.rest tritGrid i * IA b i)
+  | .uniform j => triple b j (Price.inverse (ref b) 3) (Price.inverse (ref b) 3)
+  | .trit i j => triple b j (TA b i) (TB b i)
+  | .mixed i j => triple b j (half (TA b i + TB b i)) (TA b i)
+  | .square i j k l =>
+    let a := TA b i
+    let c := TB b i
+    let x := triple b j (a*c) (a*a)
+    let y := triple b k (a*a) (c*c)
+    triple b l x y
+
+private lemma projection (M : Market) {a c : ℝ} (ha : 0 < a) (hc : 0 < c) :
+    K M.V (K M.V (a*c) (a*c) (a*a)) (K M.V (a*c) (a*c) (a*a))
+      (K M.V (a*a) (a*a) (c*c)) ≤ K M.V a a c * K M.V a a c := by
+  have h := Trit.mixed M.V ha ha hc ha hc
+  rw [mul_comm c a,Trit.swap M.V (mul_pos ha ha) (mul_pos ha hc),
+    Trit.rotate M.V (mul_pos ha hc) (mul_pos ha hc) (mul_pos ha ha)] at h
+  exact h
 
 theorem valid (M : Market) (r : LocalRow) : M.Valid b (price b r) 1 := by
   cases r with
@@ -139,6 +92,34 @@ theorem valid (M : Market) (r : LocalRow) : M.Valid b (price b r) 1 := by
     rw [← div_eq_mul_inv]
     linarith only [(div_le_iff₀ (M.pointCost b).pos).mpr M.bound]
   | contact i j => exact ((M.x b i).support (M.y b i) j).mono (M.t i).unit.le
+  | slope i => exact (line_ok b M 2 (M.x b i) (M.y b i)).mono (M.t i).unit.le
+  | pair i =>
+    apply (half_ok b M ((M.trOther b i).mul (M.ia b i))).mono
+    rw [← div_eq_mul_inv,div_le_iff₀ (by norm_num : (0:ℝ) < 2),one_mul,
+      div_le_iff₀ (M.tr i).ap]
+    exact (M.tr i).pa
+  | uniform j =>
+    apply (triple_ok b M j (M.gammaInv b) (M.gammaInv b)).mono
+    have h := Trit.scale M.V (M.gammaInv b).pos.le 1 1 1
+    have e : K M.V 1 1 1 = capacity C3 :=
+      (ternary.eq M.V ⟨0,one_pos⟩).trans (exact_cap M.V)
+    rw [mul_one,e,inv_mul_cancel₀ (M.gamma b).pos.ne'] at h
+    exact h.le
+  | trit i j => exact (triple_ok b M j (M.trA b i) (M.trB b i)).mono (M.tr i).unit.le
+  | mixed i j =>
+    have a := M.trA b i
+    have c := M.trB b i
+    apply (triple_ok b M j (half_ok b M (a.add c)) a).mono
+    apply (balance M.V a.pos.le c.pos.le a.pos).trans
+    rw [Trit.rotate M.V a.pos a.pos c.pos,(M.tr i).unit]
+  | square i j k l =>
+    have a := M.trA b i
+    have c := M.trB b i
+    have x := triple_ok b M j (a.mul c) (a.mul a)
+    have y := triple_ok b M k (a.mul a) (c.mul c)
+    apply (triple_ok b M l x y).mono
+    apply (projection M a.pos c.pos).trans
+    rw [(M.tr i).unit,one_mul]
 
 end LocalRow
 end Shannon.Axial

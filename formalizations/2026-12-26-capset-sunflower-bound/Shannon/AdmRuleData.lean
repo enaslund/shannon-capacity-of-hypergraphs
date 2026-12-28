@@ -56,12 +56,6 @@ def double_25 : Rule :=
     (by decide +kernel)
 
 def double_26 : Rule :=
-  .double (.tri 4 (.leaf 65) (.tri 3 (.leaf 64) (.tri 2 (.pair false 0 (.leaf 0) (.pair false 0
-    (.leaf 1) (.leaf 67))) (.tri 1 (.pair false 0 (.leaf 3) (.leaf 128)) (.tri 0 (.leaf 129) (.leaf
-    130) (.leaf 256)) (.leaf 256)) (.leaf 256)) (.pair false 0 (.leaf 3) (.leaf 66))) (.leaf 3))
-    (by decide +kernel)
-
-def double_27 : Rule :=
   .double (.tri 2 (.tri 1 (.leaf 0) (.pair false 0 (.leaf 129) (.leaf 192)) (.tri 0 (.pair false 0
     (.leaf 1) (.leaf 128)) (.leaf 193) (.pair false 0 (.leaf 2) (.leaf 129)))) (.leaf 131) (.leaf
     256))
@@ -73,22 +67,10 @@ def double_28 : Rule :=
     (.tri 0 (.leaf 129) (.leaf 130) (.leaf 256)) (.leaf 256)) (.leaf 256)))
     (by decide +kernel)
 
-def double_30 : Rule :=
-  .double (.tri 5 (.leaf 1) (.tri 1 (.leaf 193) (.tri 0 (.pair false 0 (.leaf 3) (.leaf 128)) (.leaf
-    195) (.leaf 130)) (.leaf 256)) (.tri 4 (.pair false 0 (.tri 2 (.leaf 0) (.leaf 2) (.leaf 256))
-    (.leaf 129)) (.tri 3 (.leaf 192) (.leaf 194) (.leaf 256)) (.leaf 131)))
-    (by decide +kernel)
-
-def double_31 : Rule :=
-  .double (.tri 5 (.leaf 0) (.tri 4 (.leaf 1) (.tri 1 (.leaf 256) (.tri 0 (.pair false 0 (.leaf 3)
-    (.leaf 128)) (.leaf 195) (.leaf 130)) (.leaf 256)) (.tri 3 (.pair false 0 (.leaf 2) (.leaf 129))
-    (.tri 2 (.leaf 192) (.leaf 194) (.leaf 256)) (.leaf 131))) (.leaf 256))
-    (by decide +kernel)
-
-def even_18 : Rule :=
-  .even (.pair true 5 (.pair true 1 (.pair true 0 (.leaf 197) (.leaf 196)) (.leaf 193)) (.pair true
-    4 (.pair true 2 (.pair false 0 (.leaf 69) (.leaf 5)) (.pair false 0 (.leaf 65) (.pair false 0
-    (.leaf 4) (.leaf 128)))) (.pair false 0 (.pair true 3 (.leaf 68) (.leaf 64)) (.leaf 1))))
+def double_29 : Rule :=
+  .double (.tri 4 (.tri 2 (.pair false 0 (.leaf 64) (.leaf 1)) (.tri 1 (.pair false 0 (.leaf 0)
+    (.tri 0 (.leaf 65) (.leaf 66) (.leaf 256))) (.pair false 0 (.leaf 128) (.leaf 2)) (.leaf 256))
+    (.leaf 256)) (.tri 3 (.leaf 193) (.leaf 194) (.leaf 256)) (.leaf 256))
     (by decide +kernel)
 
 def even_20 : Rule :=
@@ -175,11 +157,11 @@ def evenSmall_29 : Rule :=
   .evenSmall (.pair true 1 (.tri 0 (.leaf 67) (.leaf 131) (.leaf 195)) (.leaf 3))
     (by decide +kernel)
 
-def evenSmall_35 : Rule :=
+def evenSmall_34 : Rule :=
   .evenSmall (.pair true 1 (.leaf 193) (.quad 0 (.leaf 3) (.leaf 67) (.leaf 128) (.leaf 256)))
     (by decide +kernel)
 
-def mixed_29 : Rule :=
+def mixed_27 : Rule :=
   .mixed (.tri 4 (.pair false 0 (.leaf 0) (.leaf 1)) (.tri 3 (.pair false 0 (.pair false 0 (.leaf 3)
     (.leaf 112)) (.leaf 113)) (.tri 2 (.pair false 0 (.pair false 0 (.leaf 16) (.leaf 17)) (.leaf
     115)) (.tri 1 (.pair false 0 (.leaf 19) (.leaf 176)) (.tri 0 (.leaf 177) (.leaf 178) (.leaf
@@ -228,10 +210,6 @@ def slope_3 : Rule :=
     (.leaf 5) (.leaf 9) (.leaf 14)) (.quad 1 (.leaf 2) (.leaf 6) (.leaf 10) (.leaf 13)))
     (by decide +kernel)
 
-def slope_10 : Rule :=
-  .slope (.tri 3 (.quad 0 (.leaf 3) (.leaf 7) (.leaf 8) (.leaf 16)) (.leaf 16) (.leaf 13))
-    (by decide +kernel)
-
 def slope_100 : Rule :=
   .slope (.tri 0 (.leaf 0) (.quad 1 (.leaf 1) (.tri 2 (.leaf 4) (.leaf 6) (.leaf 5)) (.leaf 9)
     (.leaf 13)) (.quad 2 (.pair false 0 (.leaf 6) (.leaf 2)) (.leaf 12) (.leaf 14) (.leaf 16)))
@@ -244,15 +222,15 @@ def slope_101 : Rule :=
     (by decide +kernel)
 
 def slope_102 : Rule :=
-  .slope (.tri 0 (.tri 3 (.leaf 0) (.tri 2 (.leaf 4) (.leaf 12) (.leaf 8)) (.leaf 16)) (.tri 7
-    (.leaf 1) (.tri 6 (.leaf 5) (.leaf 13) (.leaf 9)) (.leaf 16)) (.tri 11 (.leaf 2) (.tri 10 (.leaf
-    6) (.leaf 14) (.leaf 10)) (.leaf 16)))
-    (by decide +kernel)
-
-def slope_103 : Rule :=
   .slope (.tri 0 (.leaf 0) (.tri 1 (.pair false 0 (.pair false 0 (.leaf 1) (.leaf 12)) (.leaf 5))
     (.leaf 16) (.leaf 14)) (.quad 2 (.leaf 2) (.tri 4 (.leaf 4) (.pair false 0 (.leaf 8) (.leaf 5))
     (.leaf 16)) (.leaf 10) (.leaf 13)))
+    (by decide +kernel)
+
+def slope_103 : Rule :=
+  .slope (.tri 0 (.tri 3 (.leaf 0) (.tri 2 (.leaf 4) (.leaf 8) (.leaf 16)) (.leaf 16)) (.tri 7
+    (.leaf 1) (.tri 6 (.leaf 5) (.leaf 9) (.leaf 16)) (.leaf 16)) (.tri 11 (.leaf 2) (.tri 10 (.leaf
+    6) (.leaf 10) (.leaf 16)) (.leaf 16)))
     (by decide +kernel)
 
 def slope_104 : Rule :=
@@ -262,37 +240,15 @@ def slope_104 : Rule :=
     (by decide +kernel)
 
 def slope_105 : Rule :=
-  .slope (.tri 0 (.tri 3 (.leaf 0) (.tri 2 (.leaf 4) (.leaf 8) (.leaf 16)) (.leaf 16)) (.tri 7
-    (.leaf 1) (.tri 6 (.leaf 5) (.leaf 9) (.leaf 16)) (.leaf 16)) (.tri 11 (.leaf 2) (.tri 10 (.leaf
-    6) (.leaf 10) (.leaf 16)) (.leaf 16)))
-    (by decide +kernel)
-
-def slope_106 : Rule :=
-  .slope (.tri 0 (.leaf 0) (.quad 2 (.leaf 1) (.tri 2 (.leaf 4) (.leaf 12) (.leaf 8)) (.leaf 13)
-    (.tri 4 (.leaf 6) (.leaf 10) (.leaf 16))) (.quad 3 (.leaf 2) (.leaf 5) (.leaf 9) (.leaf 14)))
-    (by decide +kernel)
-
-def slope_107 : Rule :=
   .slope (.tri 0 (.tri 3 (.leaf 0) (.leaf 12) (.tri 2 (.leaf 4) (.leaf 8) (.leaf 16))) (.tri 7
     (.leaf 1) (.leaf 13) (.tri 6 (.leaf 5) (.leaf 9) (.leaf 16))) (.tri 11 (.leaf 2) (.leaf 14)
     (.tri 10 (.leaf 6) (.leaf 10) (.leaf 16))))
     (by decide +kernel)
 
-def slope_108 : Rule :=
-  .slope (.tri 0 (.leaf 0) (.quad 1 (.leaf 1) (.leaf 4) (.tri 2 (.leaf 5) (.leaf 9) (.leaf 16))
-    (.leaf 13)) (.quad 3 (.leaf 2) (.leaf 4) (.tri 6 (.leaf 6) (.leaf 10) (.leaf 16)) (.leaf 14)))
-    (by decide +kernel)
-
-def slope_109 : Rule :=
-  .slope (.tri 0 (.leaf 0) (.tri 5 (.pair false 0 (.tri 2 (.leaf 4) (.leaf 8) (.leaf 16)) (.leaf 1))
-    (.leaf 13) (.tri 4 (.leaf 6) (.leaf 10) (.leaf 16))) (.quad 4 (.leaf 2) (.leaf 12) (.leaf 14)
-    (.tri 8 (.leaf 5) (.leaf 9) (.leaf 16))))
-    (by decide +kernel)
-
-def slope_110 : Rule :=
-  .slope (.tri 0 (.leaf 0) (.quad 2 (.leaf 1) (.tri 2 (.leaf 4) (.leaf 8) (.leaf 16)) (.tri 4 (.leaf
-    5) (.leaf 9) (.leaf 16)) (.leaf 14)) (.tri 9 (.pair false 0 (.leaf 12) (.leaf 2)) (.leaf 13)
-    (.tri 8 (.leaf 6) (.leaf 10) (.leaf 16))))
+def slope_106 : Rule :=
+  .slope (.tri 0 (.tri 3 (.leaf 0) (.tri 2 (.leaf 4) (.leaf 12) (.leaf 8)) (.leaf 16)) (.tri 7
+    (.leaf 1) (.tri 6 (.leaf 5) (.leaf 13) (.leaf 9)) (.leaf 16)) (.tri 11 (.leaf 2) (.tri 10 (.leaf
+    6) (.leaf 14) (.leaf 10)) (.leaf 16)))
     (by decide +kernel)
 
 def triple_33 : Rule :=
@@ -304,31 +260,60 @@ def triple_33 : Rule :=
     (.quad 6 (.leaf 211) (.leaf 199) (.leaf 215) (.leaf 235)) (.leaf 256))
     (by decide +kernel)
 
-def triple_34 : Rule :=
-  .triple (.tri 9 (.leaf 64) (.tri 7 (.leaf 0) (.tri 5 (.tri 3 (.pair false 0 (.quad 0 (.leaf 16)
+def triple_35 : Rule :=
+  .triple (.tri 6 (.tri 4 (.pair false 0 (.leaf 128) (.pair false 0 (.leaf 4) (.leaf 65))) (.tri 2
+    (.pair false 0 (.tri 0 (.pair false 0 (.leaf 16) (.leaf 2)) (.pair false 0 (.leaf 20) (.leaf 6))
+    (.leaf 256)) (.leaf 81)) (.tri 1 (.pair false 0 (.pair false 0 (.leaf 84) (.pair false 0 (.leaf
+    144) (.leaf 17))) (.pair false 0 (.leaf 70) (.leaf 130))) (.pair false 0 (.leaf 21) (.leaf 85))
+    (.leaf 256)) (.leaf 256)) (.quad 3 (.leaf 5) (.leaf 18) (.leaf 22) (.leaf 256))) (.quad 5 (.pair
+    false 0 (.leaf 212) (.leaf 198)) (.leaf 209) (.leaf 213) (.leaf 256)) (.leaf 256))
+    (by decide +kernel)
+
+def triple_36 : Rule :=
+  .triple (.tri 6 (.tri 4 (.pair false 0 (.leaf 68) (.pair false 0 (.leaf 4) (.leaf 65))) (.tri 2
+    (.pair false 0 (.tri 0 (.pair false 0 (.leaf 16) (.leaf 2)) (.pair false 0 (.leaf 20) (.leaf 6))
+    (.leaf 256)) (.leaf 81)) (.tri 1 (.pair false 0 (.pair false 0 (.leaf 144) (.pair false 0 (.leaf
+    84) (.leaf 17))) (.pair false 0 (.leaf 70) (.leaf 130))) (.pair false 0 (.leaf 21) (.leaf 85))
+    (.leaf 256)) (.leaf 256)) (.quad 3 (.leaf 5) (.leaf 18) (.leaf 22) (.leaf 256))) (.quad 5 (.leaf
+    199) (.leaf 209) (.leaf 215) (.leaf 256)) (.leaf 256))
+    (by decide +kernel)
+
+def triple_37 : Rule :=
+  .triple (.tri 9 (.leaf 0) (.tri 7 (.leaf 64) (.tri 5 (.tri 3 (.pair false 0 (.quad 0 (.leaf 16)
     (.leaf 4) (.leaf 20) (.leaf 40)) (.leaf 65)) (.tri 2 (.pair false 0 (.leaf 13) (.leaf 83)) (.tri
     1 (.pair false 0 (.pair false 0 (.leaf 17) (.leaf 71)) (.leaf 131)) (.pair false 0 (.leaf 25)
     (.leaf 103)) (.pair false 0 (.leaf 21) (.leaf 87))) (.pair false 0 (.leaf 45) (.leaf 91)))
     (.pair false 0 (.leaf 75) (.leaf 99))) (.quad 4 (.leaf 211) (.leaf 199) (.leaf 215) (.leaf 235))
-    (.leaf 256)) (.pair false 0 (.quad 6 (.leaf 83) (.leaf 71) (.leaf 87) (.leaf 107)) (.leaf 195)))
-    (.quad 8 (.leaf 16) (.leaf 4) (.leaf 20) (.leaf 40)))
+    (.leaf 256)) (.pair false 0 (.quad 6 (.leaf 16) (.leaf 4) (.leaf 20) (.leaf 40)) (.leaf 195)))
+    (.pair false 0 (.quad 8 (.leaf 83) (.leaf 71) (.leaf 87) (.leaf 107)) (.leaf 62)))
+    (by decide +kernel)
+
+def triple_38 : Rule :=
+  .triple (.tri 9 (.leaf 64) (.tri 7 (.tri 5 (.leaf 0) (.tri 3 (.pair false 0 (.quad 0 (.leaf 16)
+    (.leaf 4) (.leaf 20) (.leaf 40)) (.leaf 65)) (.tri 2 (.pair false 0 (.leaf 13) (.leaf 83)) (.tri
+    1 (.pair false 0 (.pair false 0 (.leaf 17) (.leaf 71)) (.leaf 131)) (.pair false 0 (.leaf 25)
+    (.leaf 103)) (.pair false 0 (.leaf 21) (.leaf 87))) (.pair false 0 (.leaf 45) (.leaf 91)))
+    (.pair false 0 (.leaf 75) (.leaf 99))) (.pair false 0 (.quad 4 (.leaf 83) (.leaf 71) (.leaf 87)
+    (.leaf 107)) (.leaf 62))) (.quad 6 (.leaf 211) (.leaf 199) (.leaf 215) (.leaf 235)) (.leaf 256))
+    (.pair false 0 (.quad 8 (.leaf 16) (.leaf 4) (.leaf 20) (.leaf 40)) (.leaf 195)))
     (by decide +kernel)
 
 def rules : List Rule :=
-  [double_6, double_14, double_15, double_23, double_24, double_25, double_26, double_27,
-   double_28, double_30, double_31, even_18, even_20, even_21, even_31, even_32, evenSmall_0,
-   evenSmall_1, evenSmall_2, evenSmall_3, evenSmall_8, evenSmall_9, evenSmall_12, evenSmall_13,
-   evenSmall_16, evenSmall_25, evenSmall_29, evenSmall_35, mixed_29, signed_A083_1, signed_NC_1,
-   signedSmall_PS_0, signedSmall_ST_0, signedSmall_ST_1, slope_2, slope_3, slope_10, slope_100,
-   slope_101, slope_102, slope_103, slope_104, slope_105, slope_106, slope_107, slope_108,
-   slope_109, slope_110, triple_33, triple_34]
+  [double_6, double_14, double_15, double_23, double_24, double_25, double_26, double_28,
+   double_29, even_20, even_21, even_31, even_32, evenSmall_0, evenSmall_1, evenSmall_2,
+   evenSmall_3, evenSmall_8, evenSmall_9, evenSmall_12, evenSmall_13, evenSmall_16, evenSmall_25,
+   evenSmall_29, evenSmall_34, mixed_27, signed_A083_1, signed_NC_1, signedSmall_PS_0,
+   signedSmall_ST_0, signedSmall_ST_1, slope_2, slope_3, slope_100, slope_101, slope_102,
+   slope_103, slope_104, slope_105, slope_106, triple_33, triple_35, triple_36, triple_37,
+   triple_38]
 
-def merges : List (ℕ × Tree) :=
-  [(0, (.leaf 0)), (1, (.pair true 0 (.leaf 12) (.pair false 0 (.leaf 1) (.leaf 5)))),
-   (1, (.tri 0 (.leaf 5) (.leaf 16) (.leaf 12))),
-   (2, (.tri 0 (.pair false 0 (.leaf 2) (.leaf 10)) (.leaf 7) (.leaf 11))),
-   (3, (.tri 0 (.leaf 15) (.leaf 16) (.leaf 12))),
-   (2, (.tri 0 (.leaf 10) (.pair true 1 (.leaf 11) (.leaf 2)) (.leaf 17))),
-   (1, (.quad 0 (.leaf 5) (.leaf 1) (.leaf 6) (.leaf 12)))]
+def merges : List MergeRule :=
+  [⟨0, (.leaf 0), by decide +kernel⟩,
+   ⟨1, (.pair true 0 (.leaf 12) (.pair false 0 (.leaf 1) (.leaf 5))), by decide +kernel⟩,
+   ⟨1, (.tri 0 (.leaf 5) (.leaf 16) (.leaf 12)), by decide +kernel⟩,
+   ⟨2, (.tri 0 (.pair false 0 (.leaf 2) (.leaf 10)) (.leaf 7) (.leaf 11)), by decide +kernel⟩,
+   ⟨3, (.tri 0 (.leaf 15) (.leaf 16) (.leaf 12)), by decide +kernel⟩,
+   ⟨2, (.tri 0 (.leaf 10) (.pair true 1 (.leaf 11) (.leaf 2)) (.leaf 17)), by decide +kernel⟩,
+   ⟨1, (.quad 0 (.leaf 5) (.leaf 1) (.leaf 6) (.leaf 12)), by decide +kernel⟩]
 
 end Shannon.Adm.Partition.Certificate

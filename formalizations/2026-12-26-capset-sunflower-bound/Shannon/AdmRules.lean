@@ -37,7 +37,7 @@ inductive Rule where
 structure Catalog where
   contacts : EvenTable
   rules : List Rule
-  merge : List (ℕ × Tree)
+  merge : List MergeRule
 
 def Table.slopes (t : Table) (g : ℕ → ℕ) : SlopeBank Term :=
   ⟨t.sign ∘ g,fun i => (t.get (g i)).slope⟩

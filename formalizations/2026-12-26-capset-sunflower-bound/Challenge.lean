@@ -53,16 +53,16 @@ def Ak (k : ℕ) : Weak (Fin (k+1)) := fun a b c =>
   (a = 0 ∧ b = c) ∨ (b = 0 ∧ a = c) ∨ (c = 0 ∧ a = b)
 
 /-- Strict lower bound for sunflower capacity. -/
-theorem sunflower_record : 1.5854705059680133164284897691985347436064 < Θ S2 := sorry
+theorem sunflower_record : 1.5860541 < Θ S2 := sorry
 
 /-- Strict lower bound for capset capacity. -/
-theorem capset_record : 2.2442315364859011928714343900240141106912 < Θ C3 := sorry
+theorem capset_record : 2.2453769 < Θ C3 := sorry
 
 /-- The seven-coordinate construction relates capset and sunflower capacities. -/
 theorem capset_transfer : 192 * Θ S2 - 32 + 6 / (Θ S2 - 1) ≤ Θ C3 ^ 7 := sorry
 
 /-- Strict lower bound for two-arm admissible sets. -/
-theorem admissible_two_record : 1.928068742663274760795450236140 < Θ (Ak 2) := sorry
+theorem admissible_two_record : 1.929389206059749833994664655182 < Θ (Ak 2) := sorry
 
 /-- The capacity with at least three arms is exactly two. -/
 theorem admissible (n : ℕ) (hn : 3 ≤ n) : Θ (Ak n) = 2 := sorry

@@ -44,7 +44,7 @@ lemma evenFiber {p : Four Term} (hp : EvenUnit V y p) :
     fin_cases j <;> decide
 
 def EvenTable.admits (t : EvenTable) (r : EvenRef) : Prop :=
-  0 < total r.p ∧ ∀ i, r.p.vec i = 0 ∨ lookup t.keys (r.index.vec i) = some (r.p,i)
+  0 < total r.p ∧ ∀ i, r.p.vec i = 0 ∨ t.key (r.index.vec i) = some (r.p,i)
 
 instance (t : EvenTable) (r : EvenRef) : Decidable (t.admits r) := by
   unfold EvenTable.admits
@@ -52,7 +52,7 @@ instance (t : EvenTable) (r : EvenRef) : Decidable (t.admits r) := by
 
 def Book.evenPair (s : Book) (r : EvenRef) (i : Corner) : Term × Term :=
   if r.p.vec i = 0 then (zero,zero) else
-  let j := s.keys.length + 3 + r.index.vec i
+  let j := s.size + 3 + r.index.vec i
   (atVar s.hints j,prod (frac (r.p.vec i) (total r.p)) (atInv s.hints j))
 
 def fourOf {τ : Type} (f : Corner → τ) : Four τ := ⟨f 0,f 1,f 2,f 3⟩
@@ -60,7 +60,7 @@ def fourOf {τ : Type} (f : Corner → τ) : Four τ := ⟨f 0,f 1,f 2,f 3⟩
 def pickEven {τ : Type} (a : Four τ) (i : ℕ) := if i%2 = 1 then a.flip else a
 
 def Book.four (s : Book) (t : EvenTable) (i : ℕ) : Four Term × Four Term :=
-  let r := (lookup t.quads (i/2)).getD ⟨⟨0,0,0,0⟩,⟨0,0,0,0⟩⟩
+  let r := t.quads (i/2)
   if t.admits r then
     (pickEven (fourOf fun j => (s.evenPair r j).1) i,
      pickEven (fourOf fun j => (s.evenPair r j).2) i)
@@ -89,7 +89,7 @@ lemma Live.evenPair (h : Live V s y f) (c : h.Corners t g)
     {r : EvenRef} (hr : t.admits r) (i : Corner) :
     OK y (s.evenPair r i).1 (g r.p i) ∧
     OK y (s.evenPair r i).2 (prob r.p i / g r.p i) := by
-  simp only [EvenTable.admits,lookup_eq] at hr
+  simp only [EvenTable.admits] at hr
   unfold Book.evenPair
   split
   next he =>
@@ -107,7 +107,7 @@ lemma Live.even (h : Live V s y f) (c : h.Corners t g) (i : ℕ) :
   dsimp only
   split
   next hr =>
-    let r : EvenRef := (lookup t.quads (i/2)).getD ⟨⟨0,0,0,0⟩,⟨0,0,0,0⟩⟩
+    let r : EvenRef := t.quads (i/2)
     obtain ⟨a,e⟩ := h.evenPair c hr 0
     obtain ⟨b,k⟩ := h.evenPair c hr 1
     obtain ⟨c₀,l⟩ := h.evenPair c hr 2

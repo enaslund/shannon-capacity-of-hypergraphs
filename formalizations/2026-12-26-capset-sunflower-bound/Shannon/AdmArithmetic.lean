@@ -2,8 +2,7 @@ module
 
 public import Shannon.AdmFaces
 public import Shannon.AdmWeights
-public import Shannon.LogTangent
-public import Shannon.A2Lookup
+public import Shannon.ReverseIssue
 
 @[expose] public section
 
@@ -12,14 +11,14 @@ public import Shannon.A2Lookup
 
 A zero reference discards that summand. In particular a coordinate
 missing from a face need never occur in a logarithm. Positive references
-use the same packed tangent estimates as the binary calculation.
+pass integer multiplicities through the operation, using ReversePrice.
 -/
 
 namespace Shannon.Adm.Partition
-open Tensor Tangent AdmCircuit
+open Tensor Reverse AdmCircuit
 
-abbrev Term := Tangent.Price
-abbrev Hint := List ℕ
+abbrev Term := Reverse.Price
+abbrev Hint := ℕ → ℕ
 abbrev Box := Bounded
 
 def OK (y : ℕ → ℝ) (p : Term) (u : ℝ) :=
@@ -30,8 +29,8 @@ def prod := Price.mul
 def add (a b : Term) :=
   if a.ref == 0 then b else if b.ref == 0 then a else Price.add a b
 
-def atVar (r : Hint) := Price.direct (fun i => (lookup r i).getD scale)
-def atInv (r : Hint) := Price.inverse (fun i => (lookup r i).getD scale)
+def atVar (r : Hint) := Price.direct r
+def atInv (r : Hint) := Price.inverse r
 
 variable {y : ℕ → ℝ} {p q : Term} {u v : ℝ}
 
@@ -48,7 +47,7 @@ lemma OK.prod (h : OK y p u) (k : OK y q v) : OK y (prod p q) (u*v) := by
     simp [Partition.prod,Price.mul,a] at e)
   exact (h.2 hp).mul (k.2 hq)
 
-lemma OK.add (hy : Box y) (h : OK y p u) (k : OK y q v) :
+lemma OK.add (_hy : Box y) (h : OK y p u) (k : OK y q v) :
     OK y (add p q) (u+v) := by
   unfold Partition.add
   split
@@ -58,7 +57,7 @@ lemma OK.add (hy : Box y) (h : OK y p u) (k : OK y q v) :
     · exact h.weaken (le_add_of_nonneg_right k.1)
     next hq =>
       simp only [beq_iff_eq] at hp hq
-      exact ⟨add_nonneg h.1 k.1,fun _ => Price.Valid.add hy
+      exact ⟨add_nonneg h.1 k.1,fun _ => Price.Valid.add
         (h.2 (Nat.pos_of_ne_zero hp)) (k.2 (Nat.pos_of_ne_zero hq))⟩
 
 lemma frac_ok {m n : ℕ} (hn : 0 < n) : OK y (frac m n) ((m:ℝ)/n) := by

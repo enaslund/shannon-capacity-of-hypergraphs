@@ -89,19 +89,19 @@ private def frame (hv : 0 < v) : Frame Site where
 
 private def offset : Fin 5 → Shift := ![0,(1,0),(2,0),(0,1),(0,2)]
 
-private def ordinary (j : ℕ) (extra : Bool) : List ℕ :=
+def ordinary (j : ℕ) (extra : Bool) : List ℕ :=
   [j,j+1,j+20,j+21,j+22,j+23] ++ (if extra then [j+24] else []) ++
     [j+10,j+11,j+12,j+13,j+14]
 
-private def marked (j : ℕ) := [j,j+1,j+10,j+11,j+12,j+13,j+14]
+def marked (j : ℕ) := [j,j+1,j+10,j+11,j+12,j+13,j+14]
 
-private def nested := [1200,1201,1210,1211,1220,1221,1222,1223,1224,
+def nested := [1200,1201,1210,1211,1220,1221,1222,1223,1224,
     1212,1213,1230,1231,1232,1233,1234,1214,1215]
 
-private def plain (j : ℕ) := [j,j+1,j+20,j+21,j+22,j+23,j+10,j+11,j+12,j+13]
-private def reverse (j : ℕ) := [j,j+1,j+20,j+21,j+22,j+23,j+24,j+10,j+11,j+12,j+13]
+def plain (j : ℕ) := [j,j+1,j+20,j+21,j+22,j+23,j+10,j+11,j+12,j+13]
+def reverse (j : ℕ) := [j,j+1,j+20,j+21,j+22,j+23,j+24,j+10,j+11,j+12,j+13]
 
-private def labels (fold : Bool) (i : Role) (a : Fin 5) : List ℕ :=
+def labels (fold : Bool) (i : Role) (a : Fin 5) : List ℕ :=
   if fold then
     ![[2*a.val,2*a.val+1],
       plain 1000 ++ nested,
@@ -144,10 +144,10 @@ private lemma relocate {a b c d e f : Shift} {x y z : Fin 6 → Trit}
 set_option maxRecDepth 5000
 set_option maxHeartbeats 8000000
 
-private def bend (fold : Bool) (a : Shift) : Shift :=
+def bend (fold : Bool) (a : Shift) : Shift :=
   if fold then (a.1+a.2,0) else a
 
-private def member (fold : Bool) (i : Role) (a : Shift) (x : Letter) :=
+def member (fold : Bool) (i : Role) (a : Shift) (x : Letter) :=
   ∃ l ∈ labels fold i 0, ∃ w, Listed l w ∧ x = (bit l, move (bend fold a) (point w))
 
 private lemma center : ∀ r ∈ leaves, r.1 ∈ labels false 0 0 → ∀ w ∈ r.2,
@@ -173,7 +173,7 @@ private theorem exclusions : ∀ fold i j k d, allow i j k d = false → ¬(i=0 
   simp only [Prod.forall]
   decide +kernel
 
-private def initial (fold : Bool) (v : ℝ) : Supports (graph v) where
+def initial (fold : Bool) (v : ℝ) : Supports (graph v) where
   part := member fold
   test := by
     rintro i j k a b c _ _ _ ⟨l,hl,x,hx,rfl⟩ ⟨m,hm,y,hy,rfl⟩ ⟨n,hn,z,hz,rfl⟩ h

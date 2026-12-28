@@ -6,10 +6,10 @@ All names below are in the namespace `Shannon`.
 
 | Theorem | Conclusion |
 |---|---|
-| `sunflower_record` | $\Theta(S_2)>1.5854705059680133164284897691985347436064$ |
-| `capset_record` | $\Theta(C_3)>2.2442315364859011928714343900240141106912$ |
+| `sunflower_record` | $\Theta(S_2)>1.5860541$ |
+| `capset_record` | $\Theta(C_3)>2.2453769$ |
 | `capset_transfer` | $\Theta(C_3)^7\ge 192r-32+6/(r-1)$ at $r=\Theta(S_2)$ |
-| `admissible_two_record` | $\Theta(A_2)>1.928068742663274760795450236140$ |
+| `admissible_two_record` | $\Theta(A_2)>1.929389206059749833994664655182$ |
 | `admissible` | $\Theta(A_k)=2$ for every integer $k\ge 3$ |
 
 ## Verification
@@ -113,68 +113,65 @@ The same contacts serve every occurrence of the corresponding price.
 
 For each target we suppose that its capacity $\Gamma$ is at most a
 rational threshold. We then combine inequalities for the same valuation
-to obtain a contradiction. For capsets we take the slightly larger
-threshold $2.244232$ ([`Axial.certificate_bound`](Shannon/AxialCertificate.lean)).
-The comparison counts omit the extra row for the assumed upper bound.
+to obtain a contradiction. The comparison counts omit the assumption
+on the capacity. The input counts include the common scalar prices.
 
-| Target and certificate | Contacts | Log coordinate slots | Comparisons |
+| Target and certificate | Contacts | Log inputs | Comparisons |
 |---|---:|---:|---:|
-| [Capsets](Shannon/AxialCertificate.lean) | 187 | 379 | 341 |
-| [Sunflowers](Shannon/SunCertificate.lean) | 247 + 33 | 598 | 562 |
-| [Admissible sets](Shannon/AdmCertificate.lean) | 347 + 114 | 1,412 | 641 |
+| [Capsets](Shannon/AxialCertificate.lean) | 309 + 117 | 858 | 738 |
+| [Sunflowers](Shannon/SunCertificate.lean) | 497 | 1,268 | 1,263 |
+| [Admissible sets](Shannon/AdmCertificate.lean) | 707 + 151 | 2,589 | 1,059 |
+
+The certificates prove two slightly stronger inequalities.
+[`Axial.certificate_bound`](Shannon/AxialCertificate.lean) gives
+$\Theta(C_3)>2.245377$ and [`Flower.certificate_bound`](Shannon/SunCertificate.lean)
+gives $\Theta(S_2)>1.586054912365$. The public statements follow by
+comparison of rationals.
 
 ### Capsets
 
 Choose a [point fraction](Shannon/Point.lean) $q$ with $S(1,q)\le 2q$
 and a [coefficient](Shannon/SignedLine.lean) $\rho$ with
-$A(a,b,b)\ge b+\rho a$ for positive weights. Set $Z=A(1,2+q,2+q)$.
-Averaging [subspace tests](Shannon/ActiveLayer.lean) and evaluating
-[eleven ranks](Shannon/AxialRank.lean) gives, for $a,b\ge 0$,
-$h=a+b>0$, $c>0$ and integral $n\ge 1$,
+$A(a,b,b)\ge b+\rho a$ for positive weights. The
+[four-position orders](Shannon/WaveFour.lean) bound $\rho$.
+The [two-row selection](Shannon/WaveSelector.lean) separates two arms
+of an active subspace test. At the first two ranks we use their signed
+prices, starting with $A(1,2+q,2+q)$. At the remaining ranks we use a
+common contact of frequency $0.82$. This gives an explicit fraction
+$\eta$ [after eleven ranks](Shannon/WaveRank.lean). For the ternary
+line $K$, $a,b\ge 0$, $h=a+b>0$, $c>0$ and integral $n\ge 1$ we get
 
 $$
-K(a,b,c)^n\ge h^{n-1}(\Gamma/3)S(\eta n c,h),\qquad
-\eta=0.007850106+0.029199776\rho+0.091805006Z.
+K(a,b,c)^n\ge h^{n-1}(\Gamma/3)S(\eta n c,h).
 $$
 
-[Integer power tests](Shannon/TerminalPrice.lean) bound the roots needed
-at the leaves of a [six-trit construction](Shannon/AxialWords.lean) with
-one extra binary coordinate. Its 674 labelled entries use 431 distinct
-trit strings. [Two translations](Shannon/AxialStep.lean) extend the
-arms with pairs of binary positions in opposite orders. After seven pairs,
-an [infimum](Shannon/AxialIteration.lean) bounds the remaining cost per
-unit of center weight. When both translations use the same coordinate,
-[an extra block](Shannon/Shadow.lean) uses suffixes outside all translated
-arms and leaves one ternary coordinate free.
+[Two linear estimates](Shannon/TritSlope.lean) follow by varying $n$.
+The [certificate](Shannon/RankPrice.lean) combines them with weights
+$0.68$ and $0.32$. It also uses a [ternary square](Shannon/WaveSquare.lean)
+and [four-coordinate sections](Shannon/WaveQuad.lean).
 
-A second construction [partitions 108 binary words](Shannon/Residual.lean)
-of length seven into the center and two arms of sizes 49 and 58.
-The first arm or $Z$ starts a [signed product](Shannon/SignedSeed.lean).
-[Three additional positions](Shannon/ThreeBits.lean) price each of the
-two largest blocks of the second arm, which enters the last extension.
-A [subset program](Shannon/SignedOrders.lean) allows the arms to add
-positions in different orders. It checks freshness and agreement on
-each subset and requires the final mask to be full.
+A [six-trit construction](Shannon/AxialWords.lean) with one extra
+binary coordinate has 674 labelled entries using 431 distinct trit
+strings. [Two translations](Shannon/AxialStep.lean) extend the arms
+with pairs of binary positions in opposite orders. An
+[infimum](Shannon/AxialIteration.lean) bounds the remaining cost per
+unit of center weight. For a second initial estimate, restore a trit
+$z$ in place of the binary coordinate. With $d=x_2-x_3-x_4+x_5$, give
+weight $t$ for each zero among $z+d,z-d$. These are two coordinates
+in a [new basis](Shannon/BasisHost.lean), so the
+[weighted construction](Shannon/BasisPrice.lean) costs $K(1,1,t)^2\Gamma^5$.
 
-The new [weighted comparison](Shannon/Polar.lean) joins these constructions.
-A doubled binary letter can represent two trits. Write $z$ for the
-restored trit and $x_0,\ldots,x_5$ for the other six. Give weight $b$
-to the class $z+x_2+x_3+x_4+x_5=0$ and weight $a$ elsewhere. This sum
-is invariant under both translations. An affine change of coordinates
-preserves zero sums and makes this weight depend on just one coordinate.
-After the tips are removed, the distinguished class contains none of the
-12 center entries, 52 of 192 ordinary entries and 28 of 160 marked entries
-in each arm. Writing $\tau$ for the continuation cost, we get
-
-$$
-S(140a+52b,132a+28b)+12a\tau\le K(a,a,b)\Gamma^6.
-$$
-
-A [ternary position](Shannon/TritOrders.lean) in the signed product can
-now use this estimate and costs $\Gamma$ at unit weights.
-[AxialDual](Shannon/AxialDual.lean) checks 315 local comparisons, one
-tilt, seven translation rows, two rows with an extra block, five binary
-products and eleven products with a ternary position.
+The [parity construction](Shannon/ParityHost.lean) partitions words by
+their sets of present letters. The empty set forms the center. Odd
+and nonempty even sets give two arms that can add positions in
+different orders. A [limit of ordered positions](Shannon/ParityLimit.lean)
+gives a block with discount $u$. After $l$ blocks, lower estimates $X,Y$
+on the two arms give a [signed price](Shannon/ParityClaim.lean)
+$A(u^l,X,Y)$, hence a lower bound $\rho u^l+(X+Y)/2$.
+A [three-position comparison](Shannon/ParityTriple.lean) can join two
+disjoint sets of positions on the even side. The
+[program](Shannon/ParityProgram.lean) checks each reference, mask and
+block count. There are 18 such products with 17,156 instructions.
 
 ### Sunflowers
 
@@ -195,40 +192,29 @@ $$
 H(6,1,10,10)\le P,\qquad S(5U,B)\le Q,\qquad A(1,P,Q)\le\Gamma^6.
 $$
 
-The same $P,Q,B$ work with extra binary weights. For example, putting
-$F(t)=S(t,1)$ we have
-
-$$
-X=S(tP,Q+t),\qquad Y=S(S(5tU,B),1+S(tB,5U)),\qquad
-A(1,X,Y)\le\Gamma^6 F(t).
-$$
-
-The [other inequalities](Shannon/FlowerGeomSpec.lean) include two
-orders for appending factors and estimates of $B$ by extending a
-four-position block. All added factors appear in the cost.
+On four positions write $G$ for the odd masks' price and $W$ for
+the nonempty even masks' price. Then $B\ge S(G,W)$. The
+[additional estimates](Shannon/FlowerRates.lean) include signed products
+on $G$, [comparisons on $W$](Shannon/FlowerGeomPairs.lean) and
+[crossed orders](Shannon/FlowerGeometry.lean) on eight positions.
 A [seven-position quotient](Shannon/FlowerGeomNest.lean) also allows
 unequal weights, using symmetry to average the last two roles of $H$.
 
-All seven groups of comparisons use [the same table](Shannon/SunShort.lean)
-of 247 binary and 33 signed contacts. The first five slots hold
-$P,Q,U,\Gamma,B$. Each signed contact has three slots and each binary
-contact has two. Equal arm frequencies share a coordinate.
+All 15 subtotals use [the same table](Shannon/SunShort.lean) of 270
+binary, 162 signed, 59 four-corner, three shell and three segment
+contacts. A shell is the four-role quotient on six positions.
 
-* [446 short comparisons](Shannon/FlowerSimple.lean) include support
-  inequalities and products starting from the six-position construction.
-* [68 signed products](Shannon/FlowerStar.lean) group words by parity.
-  [The program](Shannon/AdmValProgram.lean) checks which positions each
-  class uses, allowing one additional factor of type $H$ paid for by $P$.
-* [44 orders of binary positions](Shannon/FlowerPaths.lean) let the two
-  arms add positions in different orders. Each [extension](Shannon/FlowerRoute.lean)
-  must use a fresh position and two arms on the same smaller set.
-* [Four nested comparisons](Shannon/FlowerNest.lean) apply these
-  extensions inside the weighted seven-position quotient.
-
-For each group, Lean's `eval%` supplies a candidate subtotal. The
-[proof of agreement](Shannon/FlowerLedger.lean) requires `decide +kernel`
-to recompute the credit, debit and all coefficients. Only the seven
-checked subtotals enter the final sum.
+* [949 short comparisons](Shannon/FlowerBasic.lean) include supporting
+  forms, bounds on individual prices and comparisons on faces.
+* [122 small products](Shannon/FlowerMoves.lean) use 19 quotient trees.
+  Each [projection check](Shannon/FlowerBoxes.lean) permits unrestricted
+  positions and accounts for their cost.
+* [123 larger products](Shannon/FlowerRelay.lean) interleave binary
+  positions with distinguished factors. Thirteen use two shells. A
+  [joint step](Shannon/FlowerTagged.lean) combines a shell, an ordinary
+  digit and the remaining arms.
+* [69 further comparisons](Shannon/SunLayouts.lean) comprise nine
+  layer estimates, 57 singleton layouts and three nested products.
 
 ### Two-arm admissible sets
 
@@ -258,19 +244,24 @@ Repeated small steps of the signed square give a further lower bound.
 Passing to a limit in a [finite Taylor sum](Shannon/AdmEuler.lean)
 preserves the inequality. [Downward rounding](Shannon/AdmDiscount.lean)
 through 48 squarings bounds the exponential discount from below.
-The [interpreter](Shannon/AdmProgram.lean) runs 2,291 instructions
-using [50 rules and seven merge choices](Shannon/AdmRuleData.lean).
-At each node of a rule the [projection check](Shannon/AdmCompatibility.lean)
-records the possible third letters for every pair. It suffices to test
-nondecreasing triples of labels because the source and target relations
-are symmetric. The [data](Shannon/AdmData.lean) include 347 signed and directional
-contacts and 114 four-letter contacts. [AdmBalance](Shannon/AdmBalance.lean)
-checks 641 comparisons, including eight bounds on individual coordinates.
+The proof allows an [ordered pivot](Shannon/AdmPivot.lean) and an
+[ordered mark](Shannon/AdmOrderedMark.lean). An
+[integrated binary step](Shannon/AdmPulse.lean) uses a common finite
+string of factors inside a product. One length suffices for every
+use of the product, including disjoint pieces of the same class.
+
+The [interpreter](Shannon/AdmProgram.lean) runs 32,064 instructions
+and shares 4,052 intermediate estimates. At each node of a
+[rule](Shannon/AdmRuleData.lean) the [projection check](Shannon/AdmCompatibility.lean)
+records the possible third letters for every pair. The
+[data](Shannon/AdmData.lean) include 703 signed, four directional
+and 151 four-letter contacts. The 1,059 comparisons include three
+bounds on individual coordinates.
 
 ## The common integer check
 
 The search supplies reference values and nonnegative integer multipliers.
-It need not certify optimality or accuracy. Put $M=10^{20}$. For a positive
+Put $M=10^{20}$. For the capset and sunflower proofs, given a positive
 row $u\le 1$ with reference $a/M>0$, [LogTangent](Shannon/LogTangent.lean)
 constructs a linear form $z$ in log displacements and an error allowance
 $E$ such that
@@ -282,7 +273,7 @@ $$
 Products add the lower bounds. Sums use a tangent to log-sum-exp.
 [Packing](Shannon/Packed.lean) stores the two signs separately, with
 176 bits per digit and mixing weights of denominator $2^{88}$.
-An addition incurs at most $3\cdot30\cdot1412=127080$ extra units of
+An addition incurs at most $3\cdot30\cdot2589=233010$ extra units of
 error. The proof checks the digit sizes before extracting a weighted
 sum and when computing the final residual.
 
@@ -291,8 +282,24 @@ sum. The constant terms give the credit on the left and debit on the
 right. A zero reference contributes nothing. Each log displacement has
 absolute value at most 30. If $R$ is the sum of absolute coefficients
 of the combined linear form, the credit cannot exceed the debit plus
-$30R$. All three certificates give a strictly positive surplus, a
-contradiction. The following optional check proves all three surpluses.
+$30R$. The capset rows may use different reference points. A
+[rational bound on the logarithm](Shannon/LogOffset.lean) pays for the
+[change to a common point](Shannon/BillChange.lean). For these two
+certificates, Lean's `eval%` supplies candidate subtotals. The
+[proof of agreement](Shannon/Subtotal.lean) requires the kernel to
+recompute the credit, debit and every coefficient.
+
+For admissible sets we [propagate the integer weights backwards](Shannon/ReversePrice.lean).
+Products pass the weight to both inputs. At sums the smaller input's
+share rounds down and the remainder goes to the other input. This
+costs at most two units per sum. The [39 parts](Shannon/AdmCertificate.lean)
+account for every use of a shared estimate. The
+[final comparison](Shannon/AdmStatement.lean) checks exact cancellation
+on the intermediate estimates and charges the residual on the inputs.
+
+All three certificates give a strictly positive surplus, a contradiction.
+The following optional check proves the surpluses at the exact
+thresholds used by the certificates.
 
 ```sh
 lake env lean --stdin <<'LEAN'
@@ -300,13 +307,21 @@ import Solution
 open Shannon Tangent
 def surplus (b : Bill) : ℕ := b.credit - (b.debit + radius * residue b.terms)
 set_option maxHeartbeats 128000000
-example : surplus Axial.Certificate.result = 21869183816567685726494646801715 := by decide +kernel
+set_option maxRecDepth 16384
+open Axial Axial.Certificate in
+example : surplus (withTarget origin (10^18) 2245377 (10^6) combined) =
+    380836241180348135701817418357 := by decide +kernel
 open Flower.Wide Flower.Wide.Certificate in
-example : surplus (withTarget samples (10^18) 15854705059680133164284897691985347436064
-    (10^40) combined) = 12601287119817753640740379362642 := by decide +kernel
+example : surplus (withTarget samples (10^18) 1586054912365 (10^12) combined) =
+    44504236690138811505755743 := by decide +kernel
 open Adm.Partition Adm.Partition.Certificate
-example : surplus (balance samples catalog rows tests) =
-    6812776694395018051481305481231 := by decide +kernel
+def invoices : List Invoice :=
+  [bill0,bill1,bill2,bill3,bill4,bill5,bill6,bill7,bill8,bill9,bill10,bill11,bill12,
+   bill13,bill14,bill15,bill16,bill17,bill18,bill19,bill20,bill21,bill22,bill23,bill24,bill25,
+   bill26,bill27,bill28,bill29,bill30,bill31,bill32,bill33,bill34,bill35,bill36,bill37,bill38]
+def total := invoices.foldl (fun p b => p.combine b.demand) Report.blank
+example : total.credit - (total.debit + radius * total.fee (2^12)) =
+    2596614302 := by decide +kernel
 LEAN
 ```
 
@@ -354,9 +369,9 @@ model (§2, §7), square constructions (§9, §12.1), valuation and endpoint
 estimates (§10) and nested quotient (§13, §14.1). The transfer formula is
 a deduction from these estimates. The three numerical proofs adapt the
 December 2026 research notes and data in the `recursion-web-master`
-branch of `enaslund/lower-bounds-shannon-capacity`. For the same
-thresholds we use alternative certificates with fewer comparisons
-and integer arithmetic suited to kernel reduction. The search programs
+branch of `enaslund/lower-bounds-shannon-capacity`. The proofs use
+smaller certificates fitted to the stated thresholds and integer
+arithmetic suited to kernel reduction. The search programs
 and their optimality lie outside the formalization. The notes and draft
 may be unavailable to readers. All arguments used here are included.
 

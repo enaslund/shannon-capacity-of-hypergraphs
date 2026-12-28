@@ -1,121 +1,83 @@
 module
 
-public import Shannon.FlowerGeomBlocks
-public import Shannon.FlowerGeomTags
+public import Shannon.FlowerGeomPairs
 
 @[expose] public section
 
 /-!
-# Keeping the full mask in the four-position graph
+# The 42- and 50-cell estimates on the four-position even block
 
-The cycle edges 12, 48, 36, 24 carry the same extra positions.
-The other two edges, 20 and 40, occur alongside the full mask 60.
-Two quotient trees use 25 and 42 masks respectively.
+Edges 20 and 40 are the low matching. The larger layout defers both
+of its untagged entries. These are attached to cycle edges 48 and 36
+respectively, in the two middle steps of the final ordered chain.
 -/
 
 noncomputable section
-namespace Shannon.Flower.Mask
+namespace Shannon.Flower.Mask.Pairs
 open Tensor Target
-open Shannon.Flower.Mask.Tree (ord add one)
 set_option maxRecDepth 5000
-set_option maxHeartbeats 5000000
+set_option maxHeartbeats 4000000
 
-private def extra (x : ℕ) := ord (ord (one (x+192)) (one (x+64))) (one (x+128))
+variable {T : Graph} {V : Global T} {t w u z r : ℝ}
 
-private def two :=
-  let high := add (add (extra 12) (extra 48)) (add (extra 36) (extra 24))
-  let low := ord (ord (.row [212,232]) (.row [84,168,60])) (add (one 104) (ord (one 148) (one 20)))
-  ord (ord (ord high low) (.row [12,36])) (ord (.row [40,48]) (one 24))
+private lemma full (t w : ℝ) (hu : 0 < u) (hz : 0 < z)
+    (hs : S V u z = 1) (x : ℕ) (hx : x ∈ [12,20,24,36,48,60]) :
+    Pay V (lanes t w u z) (both x) 1 := by
+  apply together hu hz hs one_pos
+  all_goals simp only [List.mem_cons,List.not_mem_nil,or_false] at hx
+  all_goals rcases hx with rfl|rfl|rfl|rfl|rfl|rfl <;> simp +decide [lanes,tagged]
 
-private def both (x : ℕ) := ord (one (x+256)) (one x)
+private lemma matching (ht : 0 < t) (hw : 0 < w) (hu : 0 < u) (hz : 0 < z)
+    (hs : S V u z = 1) : Pay V (lanes t w u z) bottom (Wide.bridge V t w u) := by
+  have i := together (t := t) (w := w) (x := 212) hu hz hs (mul_pos ht hw)
+    (by simp +decide [lanes,tagged]) (by simp +decide [lanes,tagged])
+  have j := together (t := t) (w := w) (x := 148) hu hz hs hw
+    (by simp +decide [lanes,tagged]) (by simp +decide [lanes,tagged])
+  have k := together (t := t) (w := w) (x := 84) hu hz hs ht
+    (by simp +decide [lanes,tagged]) (by simp +decide [lanes,tagged])
+  have x := i.sum (point V (x := 488) (mul_pos (mul_pos ht hw) hu)
+    (by simp +decide [lanes,tagged])) (by decide +kernel)
+  have y := (j.sum (full t w hu hz hs 60 (by decide)) (by decide +kernel)).sum
+    (point V (x := 360) (mul_pos ht hu) (by simp +decide [lanes,tagged])) (by decide +kernel)
+  have z' := k.sum ((point V (x := 424) (mul_pos hw hu)
+    (by simp +decide [lanes,tagged])).ord
+    (point V (x := 296) hu (by simp +decide [lanes,tagged])) (by decide)) (by decide +kernel)
+  have p := (x.ord y (by decide +kernel)).ord z' (by decide +kernel)
+  have e : S V (w*u) u = u*S V w 1 := by rw [← S_mul V hu.le,mul_one,mul_comm]
+  rw [e,show t*w+t*w*u = t*w*(1+u) by ring] at p
+  exact p
 
-private def repeated (x : ℕ) := ord (extra (x+256)) (extra x)
+private lemma low (hz : 0 < z) (u : ℝ) (h : Pay V (tagged t w 1) beam r) :
+    Pay V (lanes t w u z) (level 40) (z*r) := by
+  apply lift _ h hz (by decide)
+  simp only [beam,List.mem_cons,List.not_mem_nil,or_false]
+  rintro _ (rfl|rfl|rfl) <;> simp +decide [lanes,tagged] <;> ring
 
-private def three :=
-  let high := add (add (repeated 12) (repeated 48)) (add (repeated 36) (repeated 24))
-  let i := add (both 212) (one 488)
-  let j := add (add (both 148) (both 60)) (one 360)
-  let k := add (both 84) (ord (one 424) (one 296))
-  let l := add (both 20) (extra 40)
-  ord high (ord (ord (ord (ord i j) k) l) (one 40))
+theorem narrow (ht : 0 < t) (hw : 0 < w) (hu : 0 < u) (hz : 0 < z)
+    (hs : S V u z = 1) : Wide.thin V t w u z ≤ W V * S V t 1 * S V w 1 := by
+  have h := Corner.beam_plain V ht hw
+  have x := (full t w hu hz hs 20 (by decide)).sum (low hz u h) (by decide +kernel)
+  have p := (matching ht hw hu hz hs).ord x (by decide +kernel)
+  have q := p.ord (point V (x := 40) hz (by simp +decide [lanes,tagged])) (by decide +kernel)
+  have r := (cycle hu hz hs h).ord q (by decide +kernel)
+  exact budget ht hw hu hz hs r (by decide +kernel)
 
-variable {T : Graph} (V : Global T) {t w v : ℝ}
+theorem wide {a b c d : ℝ} (ht : 0 < t) (hw : 0 < w) (hu : 0 < u) (hz : 0 < z)
+    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d)
+    (hs : S V u z = 1) (hK : Adm.K V a b c d = 1) :
+    Wide.late V t w u z a b c d ≤ W V * S V t 1 * S V w 1 := by
+  have h := Corner.beam_tagged V ht hw ha hb hc hd hK
+  have x := (point V (x := 276) hu (by simp +decide [lanes,tagged])).sum
+    (low hz u h) (by decide +kernel)
+  have p := (matching ht hw hu hz hs).ord x (by decide +kernel)
+  have q := (cycle hu hz hs h).ord p (by decide +kernel)
+  have s := (full t w hu hz hs 48 (by decide)).sum
+    (point V (x := 20) hz (by simp +decide [lanes,tagged])) (by decide +kernel)
+  have r := (full t w hu hz hs 36 (by decide)).sum
+    (point V (x := 40) hz (by simp +decide [lanes,tagged])) (by decide +kernel)
+  have v := q.ord (full t w hu hz hs 24 (by decide)) (by decide +kernel)
+  have g := (v.ord s (by decide +kernel)).ord r (by decide +kernel)
+  have e := g.ord (full t w hu hz hs 12 (by decide)) (by decide +kernel)
+  exact budget ht hw hu hz hs e (by decide +kernel)
 
-private lemma value_two : two.eval V (tagged t w 1) = W2 V t w := by
-  simp only [two,extra,one,Tree.eval,List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,add_zero]
-  simp +decide only [tagged, ↓reduceIte, mul_one, one_mul]
-  change S V (S V (S V (tagPair V t w + tagPair V t w + (tagPair V t w + tagPair V t w))
-    (S V (S V (t*w + t*w) (t+(w+1))) (t + S V w 1))) (1+1)) (S V (1+1) 1) = _
-  unfold W2
-  ring_nf
-
-private lemma value_three (ht : 0 < t) (hw : 0 < w) (hv : 0 < v) :
-    three.eval V (tagged t w v) = W3 V t w v := by
-  have full {a : ℝ} (ha : 0 ≤ a) : S V (a*v) a = a*S V v 1 := by
-    simpa only [mul_one] using S_mul V ha v 1
-  have extraV : S V (S V (t*w*v) (t*v)) (w*v) = v*tagPair V t w := by
-    unfold tagPair
-    rw [← S_mul V hv.le,← S_mul V hv.le]
-    ring_nf
-  have cycle : S V (v*tagPair V t w) (tagPair V t w) = tagPair V t w*S V v 1 := by
-    rw [mul_comm,full (show 0 ≤ tagPair V t w from ordered.nonneg V _)]
-  have low : S V (w*v) v = v*S V w 1 := by
-    rw [← S_mul V hv.le,mul_one,mul_comm]
-  simp only [three,repeated,both,extra,one,Tree.eval,List.map_cons,List.map_nil,
-    List.sum_cons,List.sum_nil,add_zero]
-  simp +decide only [tagged, ↓reduceIte, mul_one, one_mul]
-  simp only [extraV,← tagPair.eq_def,cycle,full (mul_pos ht hw).le,full hw.le,full ht.le,low]
-  unfold W3
-  ring_nf
-
-private lemma price_two (ht : 0 < t) (hw : 0 < w) :
-    W2 V t w ≤ W V * (S V t 1 * S V w 1) := by
-  have h := two.sound V (pos_tagged ht hw one_pos) (by decide +kernel)
-  rw [value_two] at h
-  have e := h.product (b := four) (by decide) 6 8 (tags t w 1)
-    (pos_tags ht hw one_pos) (by decide +kernel) (by
-      intro x _
-      rw [digit_succ (n := 7) (by decide),digit_succ (n := 6) (by decide)]
-      simp [tagged,tags,digits])
-  rw [cost_succ V (n := 7) (by decide),cost_succ V (n := 6) (by decide),
-    show cost V (tags t w 1) 6 6 = 1 from by simp [cost],one_mul] at e
-  exact e
-
-private lemma price_three (ht : 0 < t) (hw : 0 < w) (hv : 0 < v) :
-    W3 V t w v ≤ W V * (S V t 1 * S V w 1 * S V v 1) := by
-  have h := three.sound V (pos_tagged ht hw hv) (by decide +kernel)
-  rw [value_three V ht hw hv] at h
-  have e := h.product (b := four) (by decide) 6 9 (tags t w v)
-    (pos_tags ht hw hv) (by decide +kernel) (by
-      intro x _
-      rw [digit_succ (n := 8) (by decide),digit_succ (n := 7) (by decide),
-        digit_succ (n := 6) (by decide)]
-      simp [tagged,tags,digits])
-  rw [cost_succ V (n := 8) (by decide),cost_succ V (n := 7) (by decide),
-    cost_succ V (n := 6) (by decide),
-    show cost V (tags t w v) 6 6 = 1 from by simp [cost],one_mul] at e
-  exact e
-
-private lemma price_le {x : ℝ} (hx : x ≤ W V) : S V (G V) x ≤ B V := by
-  refine le_trans (ordered.mono V (u := ![G V,W V]) ?_ ?_) (p_five V)
-  · intro i
-    fin_cases i
-    · exact ordered.nonneg V _
-    · exact (V.pos _).le
-  · intro i
-    fin_cases i
-    · exact le_rfl
-    · exact hx
-
-private lemma pos (a : ℝ) : 0 < S V a 1 := one_pos.trans_le (ordered.lower V ![a,1] 1)
-
-lemma b_two (ht : 0 < t) (hw : 0 < w) :
-    S V (G V) (W2 V t w / (S V t 1 * S V w 1)) ≤ B V :=
-  price_le V ((div_le_iff₀ (mul_pos (pos V _) (pos V _))).mpr (price_two V ht hw))
-
-lemma b_three (ht : 0 < t) (hw : 0 < w) (hv : 0 < v) :
-    S V (G V) (W3 V t w v / (S V t 1 * S V w 1 * S V v 1)) ≤ B V :=
-  price_le V ((div_le_iff₀ (mul_pos (mul_pos (pos V _) (pos V _)) (pos V _))).mpr
-    (price_three V ht hw hv))
-
-end Shannon.Flower.Mask
+end Shannon.Flower.Mask.Pairs

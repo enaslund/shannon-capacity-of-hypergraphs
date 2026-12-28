@@ -58,15 +58,10 @@ lemma Edge.major {r : Tr Term} (h : Edge V y r) :
   obtain ⟨s,⟨u,v,w⟩,e⟩ := h
   exact ⟨_,⟨one_ok,u,v,w⟩,e.minor⟩
 
-def mul (t u : Term) : Term :=
-  if t.ref = 0 ∨ u.ref = 0 then zero else prod t u
+def mul := prod
 
 lemma mul_ok {t u : Term} {r s : ℝ} (h : OK y t r) (g : OK y u s) :
-    OK y (mul t u) (r*s) := by
-  unfold mul
-  split
-  · exact zero_ok.weaken (mul_nonneg h.1 g.1)
-  · exact h.prod g
+    OK y (mul t u) (r*s) := h.prod g
 
 def sum4 (p q : Four Term) : Four Term :=
   ⟨add p.a q.a,add p.b q.b,add p.c q.c,add p.d q.d⟩

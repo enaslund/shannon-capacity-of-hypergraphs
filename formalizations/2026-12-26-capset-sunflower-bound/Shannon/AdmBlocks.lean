@@ -14,6 +14,13 @@ pieces of its even class together.
 namespace Shannon.Adm.Partition
 open Tensor
 
+structure MergeRule where
+  index : ℕ
+  tree : Tree
+  correct : classCheck index tree = true
+
+def baseRule : MergeRule := ⟨0,.leaf 0,by decide +kernel⟩
+
 namespace Table
 
 variable (t : Table) (r : ℕ → ℕ)
@@ -21,11 +28,11 @@ variable (t : Table) (r : ℕ → ℕ)
 def mask (j : ℕ) := (t.get (r j)).mask
 def group (j : ℕ) (k : ℕ) := (t.get (r (j+k))).read (t.mask r j) k
 
-def join (i : ℕ) (u : Tree) :=
+def join (u : MergeRule) :=
   let s := t.mask r 0
   let p := t.mask r 5
-  if Disjoint s p ∧ classCheck i u = true then
-    Entry.part (s ∪ p) i (rectangleSum (t.bank fun j => r (10+j)) (t.group r 0) (t.group r 5) u)
+  if s.Separate p then
+    Entry.part (s.combine p) u.index (rectangleSum s (t.bank fun j => r (10+j)) (t.group r 0) (t.group r 5) u.tree)
   else empty
 
 def close : Entry :=
@@ -34,7 +41,7 @@ def close : Entry :=
     .form (mainForm (t.sign (r 4)) (t.group r 0 0) (t.group r 0 1) (t.group r 0 2))
   else empty
 
-def pieces (s : Mask) :=
+def pieces (s : Layout) :=
   let p := (t.get (r 5)).pair s
   if r 6 = 0 then p else p.swap
 
@@ -47,10 +54,10 @@ def cutData : CutData Linear :=
 def cut (extra : Bool) : Entry :=
   let s := t.mask r 0
   let p := t.mask r 3
-  if Disjoint s p then
-    let eval := (t.cutData r).run (t.bank fun i => r (7+i))
-    if extra then .part (s ∪ p) 3 (eval (cutR 0 1))
-    else .split (s ∪ p) (eval (cutU 0)) (eval (cutW 1))
+  if s.Separate p then
+    let eval := (t.cutData r).run s (t.bank fun i => r (7+i))
+    if extra then .part (s.combine p) 3 (eval (cutR 0 1))
+    else .split (s.combine p) (eval (cutU 0)) (eval (cutW 1))
   else empty
 
 variable {t} {V : Global adm} {y : ℕ → ℝ} {w : World} {b : Book}
@@ -58,11 +65,11 @@ variable {t} {V : Global adm} {y : ℕ → ℝ} {w : World} {b : Book}
 lemma Safe.group (h : Safe V y w t) (j i) :
     Paid V y w (t.mask r j) i (t.group r j i) := (h.get _).read _ _
 
-lemma Safe.join (hy : Box y) (h : Safe V y w t) (i u) :
-    Right V y w (t.join r i u) := by
+lemma Safe.join (hy : Box y) (h : Safe V y w t) (u) :
+    Right V y w (t.join r u) := by
   simp only [Table.join]
   split
-  next e => exact merge_ok hy (h.bank _) (h.group r 0) (h.group r 5) e.1 e.2
+  next e => exact merge_ok hy (h.bank _) (h.group r 0) (h.group r 5) e u.correct
   · exact empty_ok
 
 lemma Safe.close (hy : Box y) (h : Safe V y w t) (hw : MatchWorld V b y w) :
@@ -95,10 +102,10 @@ end Table
 
 def start (b : Book) (i j : ℕ) : Entry :=
   let a := Fin.ofNat 3 j
-  .part {i} a.val (vec (stencil b i) a)
+  .part (Layout.slot i) a.val (vec (stencil b i) a)
 
 def startPair (b : Book) (z : Tr Term) (i : ℕ) : Entry :=
-  .part {i} 3 (paired z (stencil b i) 1)
+  .part (Layout.slot i) 3 (paired z (stencil b i) 1)
 
 variable {V : Global adm} {y : ℕ → ℝ} {w : World} {s : Book}
 

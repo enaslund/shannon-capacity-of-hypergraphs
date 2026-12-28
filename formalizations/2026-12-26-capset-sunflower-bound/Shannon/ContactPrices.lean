@@ -1,6 +1,6 @@
 module
 
-public import Shannon.Contacts
+public import Shannon.TritContact
 public import Shannon.LogTangent
 
 @[expose] public section
@@ -8,9 +8,9 @@ public import Shannon.LogTangent
 /-!
 # Tangent prices for binary comparisons and products
 
-Each frequency picks a supporting point on the same ordered valuation.
-The price list starts with five application-specific values, followed
-by the two coordinates of each point. Clipping both the frequencies and
+The two grids pick supporting points on the ordered and ternary lines.
+After six initial entries each block holds the two coordinates of one
+contact of each kind. Clipping both the frequencies and
 the numerical references gives a uniform bound on log displacements.
 -/
 
@@ -36,12 +36,14 @@ lemma freq_bounds (i : ℕ) : 1/1000 ≤ freq s i ∧ freq s i ≤ 999/1000 := b
 end Grid
 
 /-- A common choice of witnesses, with bounds on the auxiliary variables. -/
-structure Panel (T : Graph) (s : List ℕ) where
+structure Panel (T : Graph) (s k : List ℕ) where
   V : Global T
   t : ℕ → Contact V
   chosen : ∀ i, (t i).p = Grid.freq s i
+  tr : ℕ → TritContact V
+  chosenTr : ∀ i, (tr i).p = Grid.freq k i
   aux : ℕ → ℝ
-  limits : ∀ i < 5, 1/1000 ≤ aux i ∧ aux i ≤ 128
+  limits : ∀ i < 6, 1/1000 ≤ aux i ∧ aux i ≤ 128
 
 theorem contacts {T : Graph} (V : Global T) (s : List ℕ) :
     ∃ t : ℕ → Contact V, ∀ i, (t i).p = Grid.freq s i := by
@@ -49,17 +51,29 @@ theorem contacts {T : Graph} (V : Global T) (s : List ℕ) :
     (by linarith [(Grid.freq_bounds s i).2])
   exact Classical.axiomOfChoice ex
 
+theorem tritContacts {T : Graph} (V : Global T) (s : List ℕ) :
+    ∃ t : ℕ → TritContact V, ∀ i, (t i).p = Grid.freq s i := by
+  have ex (i : ℕ) := TritContact.exists_at V (show 0 < Grid.freq s i by linarith [(Grid.freq_bounds s i).1])
+    (by linarith [(Grid.freq_bounds s i).2])
+  exact Classical.axiomOfChoice ex
+
 abbrev Book := ℕ → ℕ
 
 def ref (b : Book) (i : ℕ) := max (scale/1000) (min (b i) (128*scale))
 
-def xKey (i : ℕ) := i*2+5
-def yKey (i : ℕ) := (i*2+1)+5
+def xKey (i : ℕ) := i*4+6
+def yKey (i : ℕ) := (i*4+1)+6
+def aKey (i : ℕ) := (i*4+2)+6
+def bKey (i : ℕ) := (i*4+3)+6
 
 def X (b : Book) (i : ℕ) := Price.direct (ref b) (xKey i)
 def Y (b : Book) (i : ℕ) := Price.direct (ref b) (yKey i)
 def IX (b : Book) (i : ℕ) := Price.inverse (ref b) (xKey i)
 def IY (b : Book) (i : ℕ) := Price.inverse (ref b) (yKey i)
+def TA (b : Book) (i : ℕ) := Price.direct (ref b) (aKey i)
+def TB (b : Book) (i : ℕ) := Price.direct (ref b) (bKey i)
+def IA (b : Book) (i : ℕ) := Price.inverse (ref b) (aKey i)
+def IB (b : Book) (i : ℕ) := Price.inverse (ref b) (bKey i)
 def N (n : ℕ) := Price.fixed n 1
 scoped instance : Mul Price := ⟨Price.mul⟩
 scoped instance : Add Price := ⟨Price.add⟩
@@ -92,28 +106,38 @@ noncomputable section
 namespace Panel
 open Grid
 
-variable {T : Graph} {s : List ℕ} (M : Panel T s) (b : Book)
+variable {T : Graph} {s k : List ℕ} (M : Panel T s k) (b : Book)
 
 def value : ℕ → ℝ
-  | i+5 => if i%2 = 0 then (M.t (i/2)).x else (M.t (i/2)).y
+  | i+6 =>
+    if i%4 = 0 then (M.t (i/4)).x else
+    if i%4 = 1 then (M.t (i/4)).y else
+    if i%4 = 2 then (M.tr (i/4)).a else (M.tr (i/4)).b
   | i => M.aux i
 
 def delta (i : ℕ) := Real.log (M.value i) - Real.log (ref b i / (scale:ℝ))
 
-private theorem value_range (i : ℕ) : 1/1000 ≤ M.value i ∧ M.value i ≤ 128 := by
+private theorem value_range (i : ℕ) : 1/2000 ≤ M.value i ∧ M.value i ≤ 128 := by
   match i with
-  | 0 => exact M.limits 0 (by decide)
-  | 1 => exact M.limits 1 (by decide)
-  | 2 => exact M.limits 2 (by decide)
-  | 3 => exact M.limits 3 (by decide)
-  | 4 => exact M.limits 4 (by decide)
-  | i+5 =>
-    have h := freq_bounds s (i/2)
+  | 0 => exact M.limits 0 (by decide) |>.imp_left (fun h => le_trans (by norm_num) h)
+  | 1 => exact M.limits 1 (by decide) |>.imp_left (fun h => le_trans (by norm_num) h)
+  | 2 => exact M.limits 2 (by decide) |>.imp_left (fun h => le_trans (by norm_num) h)
+  | 3 => exact M.limits 3 (by decide) |>.imp_left (fun h => le_trans (by norm_num) h)
+  | 4 => exact M.limits 4 (by decide) |>.imp_left (fun h => le_trans (by norm_num) h)
+  | 5 => exact M.limits 5 (by decide) |>.imp_left (fun h => le_trans (by norm_num) h)
+  | i+6 =>
+    have h := freq_bounds s (i/4)
+    have g := freq_bounds k (i/4)
     rw [← M.chosen] at h
+    rw [← M.chosenTr] at g
     rw [value]
     split
-    · constructor <;> linarith [(M.t (i/2)).px,(M.t (i/2)).x_le]
-    · constructor <;> linarith [(M.t (i/2)).py,(M.t (i/2)).y_le]
+    · constructor <;> linarith [(M.t (i/4)).px,(M.t (i/4)).x_le]
+    split
+    · constructor <;> linarith [(M.t (i/4)).py,(M.t (i/4)).y_le]
+    split
+    · constructor <;> linarith [(M.tr (i/4)).pa,(M.tr (i/4)).a_le]
+    · constructor <;> linarith [(M.tr (i/4)).pb,(M.tr (i/4)).b_le]
 
 theorem bounded : Bounded (M.delta b) := by
   intro i
@@ -128,7 +152,7 @@ theorem bounded : Bounded (M.delta b) := by
   have hv' : ref b i / (scale:ℝ) ≤ 128 := by
     rw [div_le_iff₀ Price.scale_pos]
     exact_mod_cast hh
-  exact log_gap hu ⟨hv,hv'⟩ (by norm_num) (by norm_num [radius])
+  exact log_gap hu ⟨by linarith,hv'⟩ (by norm_num) (by norm_num [radius])
 
 def Valid (a : Price) (u : ℝ) := Price.Valid (M.delta b) a u
 
@@ -165,23 +189,43 @@ lemma inverse (i : ℕ) : M.Valid b (Price.inverse (ref b) i) (M.value i)⁻¹ :
 
 lemma x (i : ℕ) : M.Valid b (X b i) (M.t i).x := by
   have h := M.direct b (xKey i)
-  rw [xKey,value,ite_eq_left (by omega),show i*2/2=i by omega] at h
-  exact h
+  rw [xKey,value,show (i*4)%4=0 by omega,show (i*4)/4=i by omega] at h
+  simpa [X,xKey] using h
 
 lemma y (i : ℕ) : M.Valid b (Y b i) (M.t i).y := by
   have h := M.direct b (yKey i)
-  rw [yKey,value,ite_eq_right (by omega),show (i*2+1)/2=i by omega] at h
-  exact h
+  rw [yKey,value,show (i*4+1)%4=1 by omega,show (i*4+1)/4=i by omega] at h
+  simpa [Y,yKey] using h
+
+lemma trA (i : ℕ) : M.Valid b (TA b i) (M.tr i).a := by
+  have h := M.direct b (aKey i)
+  rw [aKey,value,show (i*4+2)%4=2 by omega,show (i*4+2)/4=i by omega] at h
+  simpa [TA,aKey] using h
+
+lemma trB (i : ℕ) : M.Valid b (TB b i) (M.tr i).b := by
+  have h := M.direct b (bKey i)
+  rw [bKey,value,show (i*4+3)%4=3 by omega,show (i*4+3)/4=i by omega] at h
+  simpa [TB,bKey] using h
 
 lemma ix (i : ℕ) : M.Valid b (IX b i) (M.t i).x⁻¹ := by
   have h := M.inverse b (xKey i)
-  rw [xKey,value,ite_eq_left (by omega),show i*2/2=i by omega] at h
-  exact h
+  rw [xKey,value,show (i*4)%4=0 by omega,show (i*4)/4=i by omega] at h
+  simpa [IX,xKey] using h
 
 lemma iy (i : ℕ) : M.Valid b (IY b i) (M.t i).y⁻¹ := by
   have h := M.inverse b (yKey i)
-  rw [yKey,value,ite_eq_right (by omega),show (i*2+1)/2=i by omega] at h
-  exact h
+  rw [yKey,value,show (i*4+1)%4=1 by omega,show (i*4+1)/4=i by omega] at h
+  simpa [IY,yKey] using h
+
+lemma ia (i : ℕ) : M.Valid b (IA b i) (M.tr i).a⁻¹ := by
+  have h := M.inverse b (aKey i)
+  rw [aKey,value,show (i*4+2)%4=2 by omega,show (i*4+2)/4=i by omega] at h
+  simpa [IA,aKey] using h
+
+lemma ib (i : ℕ) : M.Valid b (IB b i) (M.tr i).b⁻¹ := by
+  have h := M.inverse b (bKey i)
+  rw [bKey,value,show (i*4+3)%4=3 by omega,show (i*4+3)/4=i by omega] at h
+  simpa [IB,bKey] using h
 
 lemma vratio (i : ℕ) : M.Valid b (ratio b i) (M.t i).v := by
   rw [Contact.v,div_eq_mul_inv]
@@ -195,6 +239,16 @@ lemma other (i : ℕ) : M.Valid b (rest s i) (1-(M.t i).p) := by
   rw [M.chosen,freq]
   have h := M.fixed b (Nat.sub_pos_of_lt (tick_high s i)) (by decide : 0 < 1000000000)
   rw [Nat.cast_sub (tick_high s i).le,Nat.cast_ofNat,sub_div,div_self (by norm_num)] at h
+  exact h
+
+lemma trWeight (i : ℕ) : M.Valid b (share k i) (M.tr i).p := by
+  rw [M.chosenTr]
+  simpa only [share,freq,Nat.cast_ofNat] using M.fixed b (tick_pos k i) (by decide : 0 < 1000000000)
+
+lemma trOther (i : ℕ) : M.Valid b (rest k i) (1-(M.tr i).p) := by
+  rw [M.chosenTr,freq]
+  have h := M.fixed b (Nat.sub_pos_of_lt (tick_high k i)) (by decide : 0 < 1000000000)
+  rw [Nat.cast_sub (tick_high k i).le,Nat.cast_ofNat,sub_div,div_self (by norm_num)] at h
   exact h
 
 variable {M b}
@@ -224,7 +278,7 @@ lemma Valid.extend {d : Price} {w : ℝ} (ha : M.Valid b a u)
   rw [one_div,inv_mul_eq_div,div_mul_cancel₀ _ (M.t i).yp.ne'] at g
   exact g
 
-lemma two (M : Panel T s) (b : Book) : M.Valid b (N 2) 2 := by
+lemma two (M : Panel T s k) (b : Book) : M.Valid b (N 2) 2 := by
   simpa using M.num b (by decide : 0 < 2)
 
 end Panel
@@ -235,27 +289,13 @@ def batch : List (ℕ × α) → Bill
   | [] => Bill.zero
   | (n,r)::l => (Bill.pay n (price r)).plus (batch l)
 
-/-- The last comparison, paid at the scale of the stated denominator,
-is conditional on the negation of the desired conclusion. -/
-def total (l : List (ℕ × α)) (n d : ℕ) :=
-  (batch price l).plus (Bill.pay d (Price.direct (ref b) 3 * Price.fixed d n))
-
-theorem Panel.contradiction {T : Graph} {s : List ℕ} (M : Panel T s)
-    {n d : ℕ} (hn : 0 < n) (hd : 0 < d) {l : List (ℕ × α)}
-    (check : (total b price l n d).wins = true)
-    (rows : ∀ r, M.Valid b (price r) 1)
-    {u : ℝ} (γ : M.Valid b (Price.direct (ref b) 3) u) (he : u ≤ (n:ℝ)/d) : False := by
-  have sound : Bill.Sound (M.delta b) (batch price l) := by
-    clear check
-    induction l with
-    | nil => exact Bill.sound_zero
-    | cons r l ih =>
-      obtain ⟨k,r⟩ := r
-      exact (Bill.sound_pay k (rows r) le_rfl).plus ih
-  have q : u * ((d:ℝ)/n) ≤ 1 := by
-    rw [← mul_div_assoc,div_le_one (by positivity)]
-    exact (le_div_iff₀ (by positivity)).mp he
-  have g := Bill.sound_pay d (γ.mul (M.fixed b hd hn)) q
-  exact Bill.Sound.no_win (M.bounded b) (sound.plus g) check
+theorem Panel.cost {T : Graph} {s k : List ℕ} (M : Panel T s k)
+    (rows : ∀ r, M.Valid b (price r) 1) (l : List (ℕ × α)) :
+    Bill.Sound (M.delta b) (batch price l) := by
+  induction l with
+  | nil => exact Bill.sound_zero
+  | cons r l ih =>
+    obtain ⟨m,r⟩ := r
+    exact (Bill.sound_pay m (rows r) le_rfl).plus ih
 
 end Shannon.Axial

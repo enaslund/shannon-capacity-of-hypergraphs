@@ -15,7 +15,7 @@ total credit exceeds the debit and the worst possible remainder.
 
 namespace Shannon.Adm.Partition
 open Tensor AdmCircuit
-open Tangent (Bill)
+open Reverse
 
 def fourDot (p q : Four Term) :=
   add (dot (head p) (head q)) (prod p.d q.d)
@@ -28,35 +28,31 @@ select a coordinate bound and a rate comparison. The last point index
 selects the arm sum, and four-letter points start at 10000. -/
 def checkAt (s : Book) (a : EvenTable) (t : Table) (i j : ℕ) :=
   if i = 65535 then
-    if j < s.keys.length + 3 then atVar s.hints j else zero
+    if j < s.size + 3 then atVar s.hints j else zero
   else if i = 65534 then rateDot (s.select (j%256)) (s.select (j/256))
   else if j = 65535 then add (t.sign i).b (t.sign i).c
   else if 10000 ≤ j then fourDot (t.four i) (s.four a (j-10000)).1
   else dot (t.sign i) (s.aux j)
 
-def charges (s : Book) (a : EvenTable) (t : Table) : List ℕ → Bill
-  | [] => Bill.zero
-  | r::l =>
-    (Bill.pay (r >>> 32) (checkAt s a t (field r 0) (field r 1))).plus (charges s a t l)
+def charges (s : Book) (a : EvenTable) (t : Table) : List ℕ → Ledger
+  | [] => Ledger.zero
+  | r::l => Price.pay (r >>> 32) (checkAt s a t (field r 0) (field r 1)) (charges s a t l)
 
 def claim (s : Book) :=
-  Bill.pay (10^17) (prod (frac (10^30) 1928068742663274760795450236140) (atInv s.hints 2))
-
-def balance (s : Book) (c : Catalog) (l u : List ℕ) :=
-  (claim s).plus (charges s c.contacts (run s c .nil l) u)
+  Price.pay (10^17) (prod (frac (10^30) 1929389206059749833994664655182) (atInv s.hints 2))
 
 variable {V : Global adm} {s : Book} {y : ℕ → ℝ} {f : Family} {t : Table} {w : World}
   {a : EvenTable} {d : PlusFamily}
 
-lemma OK.pay {p : Term} {x : ℝ} (h : OK y p x) (ha : x ≤ 1) (n : ℕ) :
-    Bill.Sound y (Bill.pay n p) := by
+lemma OK.pay {p : Term} {x : ℝ} (h : OK y p x) (ha : x ≤ 1) (n : ℕ) {b : Ledger} :
+    (Price.pay n p b).value y ≤ b.value y := by
   by_cases e : p.ref = 0
-  · simpa [Bill.pay,e] using (Bill.sound_zero (x := y))
-  exact Bill.sound_pay n (h.2 (Nat.pos_of_ne_zero e)) ha
+  · simp [Price.pay,e]
+  exact (h.2 (Nat.pos_of_ne_zero e)).pay ha n b
 
 set_option maxRecDepth 4096 in
-lemma Live.checkAt (h : Live V s y f) (l : h.Corners a d) (g : t.Safe V y w) (i j n : ℕ) :
-    Bill.Sound y (Bill.pay n (checkAt s a t i j)) := by
+lemma Live.checkAt (h : Live V s y f) (l : h.Corners a d) (g : t.Safe V y w) (i j n : ℕ) (b : Ledger) :
+    (Price.pay n (checkAt s a t i j) b).value y ≤ b.value y := by
   unfold Partition.checkAt
   split
   · split
@@ -79,26 +75,20 @@ lemma Live.checkAt (h : Live V s y f) (l : h.Corners a d) (g : t.Safe V y w) (i 
     ((e.closed p.1 q.1 r.1 x.1 u.1 v.1).trans k.2.le) _
 
 lemma Live.charges (h : Live V s y f) (e : h.Corners a d) (g : t.Safe V y w) (l : List ℕ) :
-    Bill.Sound y (charges s a t l) := by
+    (charges s a t l).value y ≤ 0 := by
   induction l with
-  | nil => exact Bill.sound_zero
-  | cons r l ih => exact (h.checkAt e g _ _ _).plus ih
+  | nil => exact (Ledger.value_zero y).le
+  | cons r l ih => exact (h.checkAt e g _ _ _ _).trans ih
 
-theorem lower (s : Book) (c : Catalog) (l u : List ℕ)
-    (hw : (balance s c l u).wins = true) :
-    1.928068742663274760795450236140 < capacity (Ak 2) := by
-  obtain ⟨V⟩ := global_exists adm
-  obtain ⟨y,f,d,h,e⟩ := joint_live V s c.contacts
-  obtain ⟨w,m⟩ := h.world
-  have g := h.run e m l (t := .nil) trivial
-  by_contra! bad
-  have hi : (↑(10^30:ℕ):ℝ) / ↑(1928068742663274760795450236140:ℕ) *
+lemma Live.claim (h : Live V s y f)
+    (bad : capacity (Ak 2) ≤ 1.929389206059749833994664655182) (b : Ledger) :
+    (claim s b).value y ≤ b.value y := by
+  have hi : (↑(10^30:ℕ):ℝ) / ↑(1929389206059749833994664655182:ℕ) *
       (market V s f 2)⁻¹ ≤ 1 := by
     rw [market,inv_inv]
     norm_num at bad ⊢
     linarith
-  have he := ((frac_ok (by decide : 0 < 1928068742663274760795450236140)).prod
+  exact ((frac_ok (by decide : 0 < 1929389206059749833994664655182)).prod
     (h.inv 2)).pay hi (10^17)
-  exact Bill.Sound.no_win h.box (he.plus (h.charges e g u)) hw
 
 end Shannon.Adm.Partition

@@ -22,8 +22,8 @@ namespace Shannon.Tangent
 
 def scale : ℕ := 10^20
 def radius : ℕ := 30
-/-- Number of coordinates in the largest of the three certificates. -/
-@[irreducible] def slots : ℕ := 1412
+/-- Maximum number of coordinates available to each certificate. -/
+@[irreducible] def slots : ℕ := 2589
 def denom : ℕ := 2^88
 def radix : ℕ := 2^176
 

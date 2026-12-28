@@ -1,6 +1,7 @@
 module
 
-public import Shannon.FlowerGeomSpec
+public import Shannon.SeedBound
+public import Shannon.FlowerRates
 
 @[expose] public section
 

@@ -29,13 +29,21 @@ structure EvenRef where
   index : Four ℕ
 
 structure EvenTable where
-  slots : List EvenSlot
-  quads : List EvenRef
+  slots : ℕ → EvenSlot
+  quads : ℕ → EvenRef
 
 /-- A relative mass of at least 10⁻⁹ keeps the new log displacement within
 the radius 30, even at the extreme anchors. -/
-def EvenTable.keys (t : EvenTable) := t.slots.filter fun r =>
-  decide (0 < total r.1 ∧ total r.1 ≤ 10^9 * r.1.vec r.2)
+def EvenTable.key (t : EvenTable) (k : ℕ) : Option EvenSlot :=
+  let r := t.slots k
+  if 0 < total r.1 ∧ total r.1 ≤ 10^9 * r.1.vec r.2 then some r else none
+
+lemma EvenTable.safe {t : EvenTable} {k : ℕ} {r : EvenSlot} (h : t.key k = some r) :
+    0 < total r.1 ∧ total r.1 ≤ 10^9 * r.1.vec r.2 := by
+  simp only [key] at h
+  split at h
+  next e => exact (Option.some.inj h : t.slots k = r) ▸ e
+  · contradiction
 
 abbrev PlusFamily := Quad → Corner → ℝ
 
@@ -67,11 +75,11 @@ variable {V : Global adm} {s : Book} {y : ℕ → ℝ} {f : Family} {g : PlusFam
     {t : EvenTable}
 
 def EvenTable.values (t : EvenTable) (s : Book) (g : PlusFamily) (i : ℕ) :=
-  (t.keys[i-(s.keys.length+3)]?.map fun r => g r.1 r.2).getD 1
+  ((t.key (i-(s.size+3))).map fun r => g r.1 r.2).getD 1
 
-lemma EvenTable.range (hg : Fixed V g) {p : Quad} {i : Corner} (hr : (p,i) ∈ t.keys) :
+lemma EvenTable.range (hg : Fixed V g) {p : Quad} {i : Corner} {k : ℕ} (hr : t.key k = some (p,i)) :
     g p i ∈ Set.Icc (1/10^9:ℝ) 1 ∧ (p.vec i:ℝ) / total p ≤ g p i := by
-  obtain ⟨ht,hi⟩ := of_decide_eq_true (List.mem_filter.mp hr).2
+  obtain ⟨ht,hi⟩ := EvenTable.safe hr
   have hx := hg p ht
   have hp : (1:ℝ) / 10^9 ≤ prob p i := by
     rw [prob,div_le_div_iff₀ (by norm_num) (Nat.cast_pos.mpr ht),one_mul,mul_comm]
@@ -81,34 +89,39 @@ lemma EvenTable.range (hg : Fixed V g) {p : Quad} {i : Corner} (hr : (p,i) ∈ t
 lemma EvenTable.limits (hg : Fixed V g) (t : EvenTable) (s : Book) (i : ℕ) :
     t.values s g i ∈ Set.Icc (1/10^9:ℝ) 1 := by
   unfold EvenTable.values
-  cases he : t.keys[i-(s.keys.length+3)]? with
+  cases he : (t.key (i-(s.size+3))) with
   | none => norm_num
-  | some r => exact (EvenTable.range hg (List.mem_of_getElem? he)).1
+  | some r => exact (EvenTable.range hg he).1
 
 /-- Additional values occupy only the tail. Signed and directional
 comparisons therefore continue to use the very same bounded vector. -/
 structure Live.Corners (_h : Live V s y f) (t : EvenTable) (g : PlusFamily) : Prop where
   hg : Fixed V g
-  eq : ∀ k, y (s.keys.length+3+k) = offset s (t.values s g) (s.keys.length+3+k)
+  eq : ∀ k, y (2*(s.size+3+k)) = offset s (t.values s g) (s.size+3+k)
+
+lemma Live.Corners.change {z : ℕ → ℝ} {h : Live V s y f} (c : h.Corners t g)
+    (e : Reverse.Agrees y z) : (h.change e).Corners t g :=
+  ⟨c.hg,fun k => (e _).trans (c.eq k)⟩
 
 theorem joint_live (V : Global adm) (s : Book) (t : EvenTable) :
-    ∃ y f g, ∃ h : Live V s y f, h.Corners t g := by
+    ∃ y f g, ∃ h : Live V s y f, h.Corners t g ∧ ∀ i k, Reverse.row y i k = 0 := by
   obtain ⟨f,hf⟩ := contact_family V
   obtain ⟨g,hg⟩ := even_family V
-  have hz : Box (offset s (t.values s g)) := by
+  have hz : Tangent.Bounded (offset s (t.values s g)) := by
     intro i
     exact Tangent.log_gap (EvenTable.limits hg t s i) (reference s i) (by norm_num)
       (by norm_num [Tangent.radius])
-  refine ⟨_,f,g,Live.extend s hf hz,hg,fun k => ?_⟩
+  refine ⟨_,f,g,Live.extend s hf hz,⟨hg,fun k => ?_⟩,interleave_zero _⟩
+  rw [interleave_even]
   exact ite_eq_right (by omega)
 
 lemma Live.evenSlot (h : Live V s y f) (c : h.Corners t g)
-    {k : ℕ} {p : Quad} {i : Corner} (hs : t.keys[k]? = some (p,i)) :
-    OK y (atVar s.hints (s.keys.length+3+k)) (g p i) ∧
-    OK y (atInv s.hints (s.keys.length+3+k)) (g p i)⁻¹ := by
-  have he : t.values s g (s.keys.length+3+k) = g p i := by
+    {k : ℕ} {p : Quad} {i : Corner} (hs : t.key k = some (p,i)) :
+    OK y (atVar s.hints (s.size+3+k)) (g p i) ∧
+    OK y (atInv s.hints (s.size+3+k)) (g p i)⁻¹ := by
+  have he : t.values s g (s.size+3+k) = g p i := by
     simp [EvenTable.values,hs]
-  have hp : 0 < t.values s g (s.keys.length+3+k) :=
+  have hp : 0 < t.values s g (s.size+3+k) :=
     lt_of_lt_of_le (by norm_num) (EvenTable.limits c.hg t s _).1
   rw [← he]
   exact s.input _ hp (c.eq k)

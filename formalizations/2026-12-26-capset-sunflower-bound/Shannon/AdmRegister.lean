@@ -20,8 +20,8 @@ inductive Entry where
   | form (z : Tr Term)
   | even (z : Four Term)
   | edge (z : Tr Term)
-  | part (s : Mask) (i : ℕ) (p : Linear)
-  | split (s : Mask) (p q : Linear)
+  | part (s : Layout) (i : ℕ) (p : Linear)
+  | split (s : Layout) (p q : Linear)
 
 def Right (V : Global adm) (y : ℕ → ℝ) (w : World) : Entry → Prop
   | .form z => Supports V y z
@@ -31,7 +31,7 @@ def Right (V : Global adm) (y : ℕ → ℝ) (w : World) : Entry → Prop
   | .split s p q => PaidSplit V y w s p q
 
 def axis : Tr Term := ⟨zero,one,zero⟩
-def empty : Entry := .part ∅ 0 0
+def empty : Entry := .part (Layout.plain 0) 0 0
 
 namespace Entry
 def sign : Entry → Tr Term
@@ -46,16 +46,16 @@ def slope : Entry → Tr Term
   | .edge z => z
   | _ => ⟨zero,zero,zero⟩
 
-def mask : Entry → Mask
+def mask : Entry → Layout
   | .part s .. | .split s .. => s
-  | _ => ∅
+  | _ => (Layout.plain 0)
 
-def read (s : Mask) (j : ℕ) : Entry → Linear
+def read (s : Layout) (j : ℕ) : Entry → Linear
   | .part t i a => if t = s ∧ i = j then a else 0
   | .split t a _ => if t = s ∧ j = 1 then a else 0
   | _ => 0
 
-def pair (s : Mask) (e : Entry) : Linear × Linear :=
+def pair (s : Layout) (e : Entry) : Linear × Linear :=
   match e with
   | .split t a b => if s = t then (a,b) else (0,0)
   | other => (other.read s 1,0)
@@ -95,7 +95,7 @@ lemma Right.read (h : Right V y w e) (s j) : Paid V y w s j (e.read s j) := by
     next he => obtain ⟨rfl,rfl⟩ := he; exact PaidSplit.forget h
     · exact Paid.zero
 
-lemma Right.pair (h : Right V y w e) (s : Mask) :
+lemma Right.pair (h : Right V y w e) (s : Layout) :
     PaidSplit V y w s (e.pair s).1 (e.pair s).2 := by
   cases e <;> try exact (h.read s 1).start
   simp only [Entry.pair]
@@ -104,59 +104,51 @@ lemma Right.pair (h : Right V y w e) (s : Mask) :
   · exact Paid.zero.start
 
 /-- A binary table keeps the cost of an individual reference logarithmic. -/
-inductive Table where
-  | nil
-  | leaf (e : Entry)
-  | fork (l r : Table)
+structure Table where
+  entries : Reverse.Trie Entry
 
 namespace Table
+open Reverse
 
-def left : Table → Table
-  | fork l _ => l
-  | _ => nil
+def nil : Table := ⟨.nil⟩
 
-def right : Table → Table
-  | fork _ r => r
-  | _ => nil
+def get (t : Table) (i : ℕ) : Entry := t.entries.read empty (i%1024) 10
 
-def get : Table → ℕ → Entry
-  | nil, _ => empty
-  | leaf e, _ => e
-  | fork l r, i => if i%2 = 0 then l.get (i/2) else r.get (i/2)
+def set (t : Table) (i : ℕ) (e : Entry) : Table :=
+  ⟨t.entries.modify empty i (fun _ => e) 10⟩
 
-def set (t : Table) (i : ℕ) (e : Entry) : ℕ → Table
-  | 0 => leaf e
-  | n+1 => if i%2 = 0 then fork (t.left.set (i/2) e n) t.right
-           else fork t.left (t.right.set (i/2) e n)
+def Safe (V : Global adm) (y : ℕ → ℝ) (w : World) (t : Table) :=
+  ∀ i, i < 2^10 → Right V y w (t.entries.read empty i 10)
 
-def Safe (V : Global adm) (y : ℕ → ℝ) (w : World) : Table → Prop
-  | nil => True
-  | leaf e => Right V y w e
-  | fork l r => Safe V y w l ∧ Safe V y w r
+/-- Each stored reference depends on the temporary values at its own row. -/
+def Stable (V : Global adm) (y : ℕ → ℝ) (w : World) (t : Table) :=
+  ∀ i, i < 2^10 → ∀ z, AgreesAt i y z → Right V z w (t.entries.read empty i 10)
 
 variable {t : Table}
 
-lemma Safe.get (h : Safe V y w t) (i : ℕ) : Right V y w (t.get i) := by
-  induction t generalizing i with
-  | nil => exact empty_ok
-  | leaf => exact h
-  | fork l r u v =>
-    rw [Table.get]
-    split
-    · exact u h.1 _
-    · exact v h.2 _
+lemma stable_nil : Stable V y w .nil := by
+  intro i _ z _
+  rw [nil,Trie.read_nil]
+  exact empty_ok
 
-lemma Safe.set (h : Safe V y w t) (he : Right V y w e) (i n : ℕ) :
-    Safe V y w (t.set i e n) := by
-  induction n generalizing i t with
-  | zero => exact he
-  | succ n ih =>
-    have k : Safe V y w t.left ∧ Safe V y w t.right := by
-      cases t <;> first | exact h | exact ⟨trivial,trivial⟩
-    rw [Table.set]
-    split
-    · exact ⟨ih k.1 _,k.2⟩
-    · exact ⟨k.1,ih k.2 _⟩
+lemma Stable.safe (h : Stable V y w t) : Safe V y w t :=
+  fun i hi => h i hi y (fun _ _ => rfl)
+
+lemma Safe.get (h : Safe V y w t) (i : ℕ) : Right V y w (t.get i) :=
+  h _ (Nat.mod_lt i (by decide : 0 < 1024))
+
+lemma Stable.set {i : ℕ} {z : ℕ → ℝ} (h : Stable V y w t) (hi : i < 2^10)
+    (same : ∀ j, j ≠ i → AgreesAt j z y)
+    (fresh : ∀ u, AgreesAt i z u → Right V u w e) :
+    Stable V z w (t.set i e) := by
+  intro j hj u he
+  simp only [Table.set]
+  by_cases k : i = j
+  · subst j
+    rw [Trie.read_modify]
+    exact fresh u he
+  · rw [Trie.read_other empty t.entries (fun _ => e) hi hj k]
+    exact h j hj u fun l hl => (he l hl).trans (same j (Ne.symm k) l hl).symm
 
 def sign (t : Table) (j : ℕ) := choose (t.get (j/2)).sign j
 def four (t : Table) (j : ℕ) :=
