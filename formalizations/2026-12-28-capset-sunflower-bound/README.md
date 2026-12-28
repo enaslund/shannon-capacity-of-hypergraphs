@@ -20,7 +20,7 @@ Lean `v4.35.0-rc3` and all [Lake dependencies](lake-manifest.json).
 The cache download saves time compiling Mathlib.
 
 ```sh
-cd formalizations/2026-12-26-capset-sunflower-bound
+cd formalizations/2026-12-28-capset-sunflower-bound
 if [ -f "$HOME/.elan/env" ]; then . "$HOME/.elan/env"; fi
 lake exe cache get
 lake build
@@ -32,9 +32,9 @@ are relative to the repository root.
 
 | Field | Path |
 |---|---|
-| Project | `formalizations/2026-12-26-capset-sunflower-bound` |
-| [Comparator](comparator.json) | `formalizations/2026-12-26-capset-sunflower-bound/comparator.json` |
-| [Metadata](formalization.yaml) | `formalizations/2026-12-26-capset-sunflower-bound/formalization.yaml` |
+| Project | `formalizations/2026-12-28-capset-sunflower-bound` |
+| [Comparator](comparator.json) | `formalizations/2026-12-28-capset-sunflower-bound/comparator.json` |
+| [Metadata](formalization.yaml) | `formalizations/2026-12-28-capset-sunflower-bound/formalization.yaml` |
 
 The five `sorry` warnings belong to the independent statement template.
 `Solution` imports only [Shannon](Shannon.lean) and its dependencies.

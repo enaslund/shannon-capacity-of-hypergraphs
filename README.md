@@ -48,7 +48,7 @@ In this repository we prove new lower bounds for various capacity problems using
 Quotient recursion groups words into blocks and records which triples of
 blocks can contain a forbidden configuration. We can then use a construction
 for one hypergraph inside a construction for another. For example, our
-[seven-coordinate construction](formalizations/2026-12-26-capset-sunflower-bound/Shannon/LowerBounds.lean#L68-L87)
+[seven-coordinate construction](formalizations/2026-12-28-capset-sunflower-bound/Shannon/LowerBounds.lean#L68-L87)
 turns **any** lower bound $3/2 \le r \le \Theta(S_2)$ into a capset bound
 
 $$
@@ -60,15 +60,15 @@ above uses further inequalities and the numerical certificates.
 
 ## Lean formalization
 
-All five [theorems](formalizations/2026-12-26-capset-sunflower-bound/Solution.lean) are proved in Lean 4.
+All five [theorems](formalizations/2026-12-28-capset-sunflower-bound/Solution.lean) are proved in Lean 4.
 The Lean kernel checks the numerical certificates for
-[capsets](formalizations/2026-12-26-capset-sunflower-bound/Shannon/AxialCertificate.lean),
-[sunflowers](formalizations/2026-12-26-capset-sunflower-bound/Shannon/SunCertificate.lean) and
-[admissible sets with two nonzero symbols](formalizations/2026-12-26-capset-sunflower-bound/Shannon/AdmCertificate.lean).
+[capsets](formalizations/2026-12-28-capset-sunflower-bound/Shannon/AxialCertificate.lean),
+[sunflowers](formalizations/2026-12-28-capset-sunflower-bound/Shannon/SunCertificate.lean) and
+[admissible sets with two nonzero symbols](formalizations/2026-12-28-capset-sunflower-bound/Shannon/AdmCertificate.lean).
 The three decimal bounds are exact rationals in Lean.
 
-The [proof guide](formalizations/2026-12-26-capset-sunflower-bound/README.md) explains
+The [proof guide](formalizations/2026-12-28-capset-sunflower-bound/README.md) explains
 the definitions, the five kernel-checked theorems, and how to reproduce
 the numerical calculations. All Lean sources and certificate data are included.
 
-[Eric Naslund](https://github.com/enaslund) · [Lean proofs and certificates](formalizations/2026-12-26-capset-sunflower-bound/) · [Apache-2.0](LICENSE)
+[Eric Naslund](https://github.com/enaslund) · [Lean proofs and certificates](formalizations/2026-12-28-capset-sunflower-bound/) · [Apache-2.0](LICENSE)
