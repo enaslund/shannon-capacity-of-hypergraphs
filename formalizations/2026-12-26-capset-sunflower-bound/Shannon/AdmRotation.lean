@@ -45,14 +45,16 @@ theorem rotate_rel (x y z : Sign × Sign) (h : column x y z) :
     exact .inr (.inr (.inr (.inr ⟨hz,congrArg _ (Prod.ext (eq₃ _ _ h.1) (eq₃ _ _ h.2))⟩)))
   exact .inr (.inl ⟨hx,hy,hz⟩)
 
-structure Block {α : Type} (V : Global adm) (D : Host α) (π : α → Sign) (x : Tr ℝ) : Prop where
+variable {Ω : Graph}
+
+structure Block {α : Type} (V : Global Ω) (D : Host α) (π : α → Sign) (x : Tr ℝ) : Prop where
   rel : Projects D (Ak 2) π
   cover (i : Sign) : Covers V D π [i] (vec x i)
 
 variable {α β : Type} {D : Host α} {E : Host β} {π : α → Sign} {ρ : β → Sign}
-    {V : Global adm} {x y : Tr ℝ}
+    {V : Global Ω} {x y : Tr ℝ}
 
-lemma block_ground (V : Global adm) (hx : Nonneg (vec x)) :
+lemma block_ground (V : Global Ω) (hx : Nonneg (vec x)) :
     Block V (ground Target.signed (vec x)) id x :=
   ⟨ground_project _ _,fun i => singleton V _ hx i⟩
 
@@ -65,7 +67,7 @@ lemma Block.single (h : Block V D π x) (k : Block V E ρ y) (i j : Sign) :
 
 def nextColour (π : α → Sign) (ρ : β → Sign) := rotate ∘ Prod.map π ρ
 
-noncomputable def rotated (V : Global adm) (x y : Tr ℝ) : Tr ℝ :=
+noncomputable def rotated (V : Global Ω) (x y : Tr ℝ) : Tr ℝ :=
   ⟨x.a*y.a,A V (x.b*y.a+x.a*y.b) (x.b*y.c) (x.c*y.b),
     K V (x.c*y.a) (x.a*y.c) (x.c*y.c) (x.b*y.b)⟩
 

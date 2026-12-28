@@ -8,7 +8,7 @@ public import Shannon.AdmTrees
 # Products with a unit auxiliary
 
 The two signed auxiliaries have value one.
-Labels may represent entire fibers at their full unit value. Leaf 64
+Labels may represent entire fibers at their full unit value. Leaf 256
 and above stand for empty branches.
 -/
 namespace Shannon.Adm.Partition
@@ -48,14 +48,14 @@ lemma signedFiber {p q : Tr Term} (hp : Duo V y p) (hq : Duo V y q) :
   refine cross_can (choice_cover e _) (choice_cover f _) ?_
   exact fun j k hj hk => List.mem_flatMap.mpr ⟨_,hj,List.mem_map.mpr ⟨_,hk,rfl⟩⟩
 
-def front (n : ℕ) [NeZero n] (i : ℕ) := Fin.ofNat n (i/16)
+def front (n : ℕ) [NeZero n] (i : ℕ) := Fin.ofNat n (i/64)
 
 def rectangles (n : ℕ) [NeZero n] (L : ℕ → List ι) (i : ℕ) : List (Fin n × ι) :=
-  if i < 64 then (L (i%16)).map fun j => (front n i,j) else []
+  if i < 256 then (L (i%64)).map fun j => (front n i,j) else []
 
 def layers {n : ℕ} [NeZero n] {τ : Type} [Zero τ] [Mul τ]
     (w : Fin n → τ) (v : ℕ → τ) (i : ℕ) : τ :=
-  if i < 64 then w (front n i) * v (i%16) else 0
+  if i < 256 then w (front n i) * v (i%64) else 0
 
 variable {L : ℕ → List ι} {v : ℕ → Linear} {n : ℕ} [NeZero n] {R : Weak (Fin n)}
     [∀ a b c, Decidable (R a b c)] [∀ a b c, Decidable (H a b c)]
@@ -71,7 +71,7 @@ lemma Fiber.bound (hy : Box y) (G : Good V y B) (h : Fiber V y H L v)
   have hl : ∀ i, Represents y (layers q v i) (fun x => layers (w x) u i) := by
     intro i
     unfold layers
-    by_cases hi : i < 64
+    by_cases hi : i < 256
     · simp only [ite_eq_left hi]
       exact (k _).times hy (hu _).2
     · simp only [ite_eq_right hi]
@@ -111,7 +111,8 @@ def evenGate (B : Bank Term) (v : ℕ → Linear) (t : Tree) : Four Term :=
 lemma Fiber.signed (hy : Box y) (G : Good V y B) (h : Fiber V y H L v)
     {t : Tree} (hc : t.check (rectangles 3 L) (together (Ak 2) H) = true) :
     Supports V y (signedGate B v t) :=
-  (h.bound (R := Ak 2) hy G Target.signed rfl hc (w := fun x => vec (head x)) (q := vec (head basic))
+  (h.bound (R := Ak 2) hy G Target.signed rfl hc (w := fun x => vec (head x))
+    (q := vec (head basic))
     (fun _ hx => hx.head.vec) (basis_ok.head.vec)).supports (fun _ _ _ _ _ _ => le_rfl)
 
 lemma N4.vec {x : Four ℝ} (h : N4 x) : Nonneg x.vec := by

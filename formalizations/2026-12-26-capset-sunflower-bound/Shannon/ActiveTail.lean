@@ -15,11 +15,12 @@ The discounted lower bound then persists at every larger dimension.
 noncomputable section
 namespace Shannon.Layer.Active
 open Tensor Target Flags
+variable {T : Graph}
 open scoped Classical BigOperators
 set_option backward.isDefEq.respectTransparency false
 
 variable {E : Type} [AddCommGroup E] [Module F E] [Finite E]
-    {V : Global cap} {d : ℕ} {v η : ℝ}
+    {V : Global T} {d : ℕ} {v η : ℝ}
 
 lemma Valued.unrestricted {γ : Type} [Fintype γ] [Nonempty γ] {χ : γ → Space E → Prop}
     (h : Valued V d χ v) {β : Type} {G : Model β} {L : β → Flag E} {s : Finset β}
@@ -34,7 +35,7 @@ lemma Valued.weaken {γ : Type} [Fintype γ] {χ : γ → Space E → Prop}
   intro β G L s w hs hw
   exact (mul_le_mul_of_nonneg_right he (Finset.sum_nonneg fun i _ => hw i)).trans (h hs hw)
 
-lemma signed_half (V : Global cap) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+lemma signed_half (V : Global T) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     b + a/2 ≤ A V a b b := by
   have L := endpointLaws V
   have hl := L.slope_lower
@@ -42,7 +43,7 @@ lemma signed_half (V : Global cap) {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
   refine le_trans (add_le_add_left ?_ b) (L.signed_estimate _ _ ha hb)
   exact div_le_div_of_nonneg_left ha (by linarith) (by linarith [L.slope_upper])
 
-private lemma extend_eta (V : Global cap) {x g : ℝ}
+private lemma extend_eta (V : Global T) {x g : ℝ}
     (hx : 0 ≤ x) (hx' : x ≤ 1/4) (he : η ≤ 1/2) (h : η ≤ (1-x)*g) (hg : 0 ≤ g) :
     let t := (1-x)*(1+x/2)*g
     η ≤ (1-x/2)*(A V ((1-x)*x^2/2) t t + x^3/2) := by

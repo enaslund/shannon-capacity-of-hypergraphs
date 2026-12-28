@@ -135,7 +135,7 @@ private lemma binary_value (a : Fin 3) :
 /-- A uniform estimate on the equal-rank systems, independent of how
 it was obtained. This lets a different rank calculation feed the same
 residue and product arguments. -/
-def RankBound (V : Global cap) (η : ℝ) : Prop :=
+def RankBound {T : Graph} (V : Global T) (η : ℝ) : Prop :=
   ∀ ⦃ι β : Type⦄ [Fintype ι] [DecidableEq ι] [Fintype β]
     (G : Model β) (w : β → ℝ), (∀ i, 0 ≤ w i) →
     ∀ (x : β → ι → Fin 3) (a : β → ι) (r : ℕ), Function.Injective x →

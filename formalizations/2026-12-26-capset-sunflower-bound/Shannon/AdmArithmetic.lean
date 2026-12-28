@@ -3,6 +3,7 @@ module
 public import Shannon.AdmFaces
 public import Shannon.AdmWeights
 public import Shannon.LogTangent
+public import Shannon.A2Lookup
 
 @[expose] public section
 
@@ -18,7 +19,7 @@ namespace Shannon.Adm.Partition
 open Tensor Tangent AdmCircuit
 
 abbrev Term := Tangent.Price
-abbrev Hint := Array ℕ
+abbrev Hint := List ℕ
 abbrev Box := Bounded
 
 def OK (y : ℕ → ℝ) (p : Term) (u : ℝ) :=
@@ -29,8 +30,8 @@ def prod := Price.mul
 def add (a b : Term) :=
   if a.ref == 0 then b else if b.ref == 0 then a else Price.add a b
 
-def atVar (r : Hint) := Price.direct (fun i => r[i]?.getD scale)
-def atInv (r : Hint) := Price.inverse (fun i => r[i]?.getD scale)
+def atVar (r : Hint) := Price.direct (fun i => (lookup r i).getD scale)
+def atInv (r : Hint) := Price.inverse (fun i => (lookup r i).getD scale)
 
 variable {y : ℕ → ℝ} {p q : Term} {u v : ℝ}
 

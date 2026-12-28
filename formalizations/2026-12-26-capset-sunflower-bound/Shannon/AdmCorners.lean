@@ -30,11 +30,11 @@ instance (i j k : Corner) : Decidable (evenRel i j k) := by
 def evenModel : Model Corner := ⟨evenRel,fun _ => ⟨Ak_diag 2 _, Ak_diag 2 _⟩⟩
 
 noncomputable section
-variable {V : Global adm} {p : Tr ℝ}
+variable {Ω : Graph}
 
-def K (V : Global adm) (a b c d : ℝ) := evenModel.price V ![a,b,c,d]
+def K (V : Global Ω) (a b c d : ℝ) := evenModel.price V ![a,b,c,d]
 
-theorem K_swap (V : Global adm) (a b c d : ℝ) : K V a b c d = K V b a c d := by
+theorem K_swap (V : Global Ω) (a b c d : ℝ) : K V a b c d = K V b a c d := by
   let s : Corner → Corner := ![1,0,2,3]
   have aux (a b : ℝ) : K V a b c d ≤ K V b a c d := by
     have he : ∀ i, ![b,a,c,d] (s i) = ![a,b,c,d] i := by
@@ -53,7 +53,7 @@ theorem K_swap (V : Global adm) (a b c d : ℝ) : K V a b c d = K V b a c d := b
       exact evenModel.nonneg V _
   exact le_antisymm (aux a b) (aux b a)
 
-lemma K_face (V : Global adm) {a b c : ℝ} (ha : 0 < a) :
+lemma K_face (V : Global Ω) {a b c : ℝ} (ha : 0 < a) :
     K V a 0 b c ≤ A V a b c := by
   let s : Corner → Sign := ![0,0,1,2]
   have e : ∀ i j k, i ≠ 1 → j ≠ 1 → k ≠ 1 →
@@ -74,7 +74,7 @@ lemma K_face (V : Global adm) {a b c : ℝ} (ha : 0 < a) :
   change i ≠ 1 at h
   fin_cases i <;> first | rfl | exact (h rfl).elim
 
-lemma A_binary (V : Global adm) {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
+lemma A_binary (V : Global Ω) {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     A V y x 0 ≤ S V x y := by
   by_cases hw : ∃ i, 0 < ![x,y] i
   · let s : Sign → Fin 2 := ![1,0,0]
@@ -103,6 +103,8 @@ lemma A_binary (V : Global adm) {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
   · simp [Fin.sum_univ_succ]
   · intro i
     fin_cases i <;> norm_num
+
+variable {V : Global adm} {p : Tr ℝ}
 
 lemma Lower.closed (h : Lower V p) (ha : 0 ≤ p.a) (hb : 0 ≤ p.b) (hc : 0 ≤ p.c)
     {a b c : ℝ} (h₁ : 0 ≤ a) (h₂ : 0 ≤ b) (h₃ : 0 ≤ c) :

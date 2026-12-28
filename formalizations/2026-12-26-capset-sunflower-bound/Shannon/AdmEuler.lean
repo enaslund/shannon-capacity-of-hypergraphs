@@ -110,7 +110,8 @@ lemma cost_step (hh : 0 ≤ h) (hx : positive X) :
       simp [step,vec]
       exact le_of_eq (by ring)
     · change _ ≤ K V (X.c*1) (X.a*(h*d.u)) (X.c*(h*d.u)) (X.b*(h*d.v))
-      refine le_trans ?_ (d.edge _ _ _ _ (by positivity) (by positivity) (by positivity) (by positivity))
+      refine le_trans ?_ (d.edge _ _ _ _ (by positivity) (by positivity)
+        (by positivity) (by positivity))
       simp [step,vec]
       exact le_of_eq (by ring)
   rw [mul_comm,A_swap V 1]
@@ -135,52 +136,65 @@ lemma iter_nn (hp : nonneg p) (n : ℕ) : nonneg (d.right^[n] p) := by
   | zero => exact hp
   | succ n ih => rw [Function.iterate_succ_apply']; exact d.right_nn ih
 
-def binom (p X : Tr ℝ) (h : ℝ) (k n : ℕ) :=
-  ∑ j ∈ range (k+1), ((n.choose j : ℝ)*h^j) * pairing (d.right^[j] p) X
+/-- The finite Euler and Taylor sums depend only on the sequence of
+payoffs, so the same argument works with and without a joint class. -/
+def pascalSum (z : ℕ → ℝ) (h : ℝ) (k n : ℕ) :=
+  ∑ j ∈ range (k+1), ((n.choose j : ℝ)*h^j) * z j
 
-lemma pascal (hh : 0 ≤ h) (hp : nonneg p) (hx : positive X) (k n : ℕ) :
-    d.binom p X h k (n+1) ≤ d.binom p (d.step h X) h k n := by
-  let z (j : ℕ) := pairing (d.right^[j] p) X
+def series (z : ℕ → ℝ) (s : ℝ) (k : ℕ) :=
+  ∑ j ∈ range (k+1), (s^j / j.factorial) * z j
+
+lemma pascal_begin (z : ℕ → ℝ) (h : ℝ) (k : ℕ) : pascalSum z h k 0 = z 0 := by
+  unfold pascalSum
+  rw [sum_eq_single_of_mem 0 (by simp) (by
+    intro j _ hj
+    rw [Nat.choose_eq_zero_of_lt (Nat.pos_of_ne_zero hj)]
+    simp)]
+  simp
+
+lemma pascal_step {z z' : ℕ → ℝ} {k n : ℕ} (hh : 0 ≤ h) (hk : 0 ≤ z (k+1))
+    (shift : ∀ j, z' j = z j + h * z (j+1)) :
+    pascalSum z h k (n+1) ≤ pascalSum z' h k n := by
   let a (j : ℕ) := (n.choose j : ℝ) * h^j * z j
   let b (j : ℕ) := (n.choose j : ℝ) * h^(j+1) * z (j+1)
-  have he : d.binom p X h k (n+1) =
+  have he : pascalSum z h k (n+1) =
       (∑ j ∈ range (k+1), a j) + ∑ j ∈ range k, b j := by
-    unfold binom
+    unfold pascalSum
     rw [sum_range_succ',sum_range_succ' a,add_right_comm,← sum_add_distrib]
     congr 1
     · apply sum_congr rfl
       intro i _
-      simp only [Nat.choose_succ_succ, Nat.cast_add,a,b,z]
+      simp only [Nat.choose_succ_succ, Nat.cast_add,a,b]
       ring
-    · simp [a,z]
-  have he' : d.binom p (d.step h X) h k n =
+    · simp [a]
+  have he' : pascalSum z' h k n =
       (∑ j ∈ range (k+1), a j) + ∑ j ∈ range (k+1), b j := by
-    unfold binom
+    unfold pascalSum
     rw [← sum_add_distrib]
     apply sum_congr rfl
     intro j _
-    simp only [d.transpose,a,b,z,Function.iterate_succ_apply',pow_succ]
+    simp only [shift,a,b,pow_succ]
     ring
   rw [he,he',sum_range_succ b]
-  have hn : 0 ≤ b k := by
-    obtain ⟨h₁,h₂,h₃⟩ := d.iter_nn hp (k+1)
-    obtain ⟨ha,hb,hc⟩ := hx
-    dsimp only [b,z,pairing]
-    positivity
+  have hn : 0 ≤ b k := mul_nonneg (by positivity) hk
   exact add_le_add le_rfl (le_add_of_nonneg_right hn)
 
 lemma binom_bound (hh : 0 ≤ h) (hp : nonneg p) (hl : Lower V p) (hx : positive X)
-    (k n : ℕ) : d.binom p X h k n ≤ A V 1 (h*d.u) (h*d.v) ^ n * A V X.a X.b X.c := by
+    (k n : ℕ) : pascalSum (fun j => pairing (d.right^[j] p) X) h k n ≤
+      A V 1 (h*d.u) (h*d.v) ^ n * A V X.a X.b X.c := by
   induction n generalizing X with
   | zero =>
-    unfold binom
-    rw [sum_eq_single_of_mem 0 (by simp) (by
-      intro j _ hj
-      rw [Nat.choose_eq_zero_of_lt (Nat.pos_of_ne_zero hj)]
-      simp)]
+    rw [pascal_begin]
     simpa [pairing] using hl _ _ _ hx.1 hx.2.1 hx.2.2
   | succ n ih =>
-    refine (d.pascal hh hp hx k n).trans ((ih (d.step_pos hh hx)).trans ?_)
+    refine le_trans ?_ ((ih (d.step_pos hh hx)).trans ?_)
+    · apply pascal_step hh
+      · obtain ⟨h₁,h₂,h₃⟩ := d.iter_nn hp (k+1)
+        obtain ⟨ha,hb,hc⟩ := hx
+        unfold pairing
+        positivity
+      · intro j
+        rw [d.transpose,Function.iterate_succ_apply']
     rw [pow_succ,mul_assoc]
     have hn : 0 ≤ A V 1 (h*d.u) (h*d.v) := Target.signed.nonneg V _
     exact mul_le_mul_of_nonneg_left (d.cost_step hh hx) (pow_nonneg hn _)
@@ -188,18 +202,21 @@ lemma binom_bound (hh : 0 ≤ h) (hp : nonneg p) (hl : Lower V p) (hx : positive
 def truncation (p X : Tr ℝ) (s : ℝ) (k : ℕ) :=
   ∑ j ∈ range (k+1), (s^j / j.factorial) * pairing (d.right^[j] p) X
 
-lemma truncation_at (hp : nonneg p) (hl : Lower V p) (hx : positive X)
-    {s : ℝ} (hs : 0 ≤ s) (k : ℕ) {z : ℝ} (hz : 0 ≤ z) :
-    d.truncation p X s k ≤ Real.exp (s*(A V z d.u d.v-z)) * A V X.a X.b X.c := by
+variable {z₀ : ℕ → ℝ} {C : ℝ} {k : ℕ}
+
+lemma series_at (hC : 0 < C)
+    (h₀ : ∀ {h : ℝ}, 0 ≤ h → ∀ n, pascalSum z₀ h k n ≤ A V 1 (h*d.u) (h*d.v) ^ n * C)
+    {s : ℝ} (hs : 0 ≤ s) {z : ℝ} (hz : 0 ≤ z) :
+    series z₀ s k ≤ Real.exp (s*(A V z d.u d.v-z)) * C := by
   let t (n : ℕ) := s / n
   have ht : Tendsto (fun n : ℕ => (n:ℝ)*t n) atTop (𝓝 s) := by
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_gt_atTop 0] with n hn
     dsimp [t]
     field_simp
-  have hlim : Tendsto (fun n => d.binom p X (t n) k n)
-      atTop (𝓝 (d.truncation p X s k)) := by
-    unfold truncation
+  have hlim : Tendsto (fun n => pascalSum z₀ (t n) k n)
+      atTop (𝓝 (series z₀ s k)) := by
+    unfold series
     refine tendsto_finsetSum _ (fun j _ => Tendsto.mul_const _ ?_)
     have h : (fun n : ℕ => n.choose j * t n ^ j) ~[atTop]
         (fun n => (n * t n) ^ j / j.factorial) :=
@@ -211,8 +228,8 @@ lemma truncation_at (hp : nonneg p) (hl : Lower V p) (hx : positive X)
   have hz0 : Tendsto (fun n => t n * z) atTop (𝓝 0) := by simpa using ht0.mul_const z
   filter_upwards [hz0.eventually (gt_mem_nhds zero_lt_one), eventually_gt_atTop 0] with n hn hn'
   have htn : 0 ≤ t n := div_nonneg hs (Nat.cast_nonneg _)
-  apply (d.binom_bound htn hp hl hx k n).trans
-  apply mul_le_mul_of_nonneg_right _ (Target.signed.nonneg V _)
+  apply (h₀ htn n).trans
+  apply mul_le_mul_of_nonneg_right _ hC.le
   have e : s*(A V z d.u d.v-z) = (n:ℝ) * (t n * (A V z d.u d.v-z)) := by
     unfold t
     rw [← mul_assoc,mul_div_cancel₀ _ (Nat.cast_pos.mpr hn').ne']
@@ -222,24 +239,29 @@ lemma truncation_at (hp : nonneg p) (hl : Lower V p) (hx : positive X)
   rw [add_comm]
   exact Real.add_one_le_exp _
 
-lemma truncation_le (hp : nonneg p) (hl : Lower V p) (hx : positive X)
-    {s : ℝ} (hs : 0 ≤ s) (k : ℕ) :
-    d.truncation p X s k ≤ Real.exp s * A V X.a X.b X.c := by
+lemma series_le (hC : 0 < C)
+    (h₀ : ∀ {h : ℝ}, 0 ≤ h → ∀ n, pascalSum z₀ h k n ≤ A V 1 (h*d.u) (h*d.v) ^ n * C)
+    {s : ℝ} (hs : 0 ≤ s) : series z₀ s k ≤ Real.exp s * C := by
   rcases hs.eq_or_lt with e|hs'
-  · simpa [← e] using d.truncation_at hp hl hx hs k (z := 0) le_rfl
-  have hP : 0 < A V X.a X.b X.c :=
-    hx.1.trans_le (Target.signed.lower V ![X.a,X.b,X.c] 0)
-  by_cases hW : 0 < d.truncation p X s k
-  · have h : Real.log (d.truncation p X s k / A V X.a X.b X.c) / s ≤
+  · simpa [← e] using d.series_at hC h₀ hs (z := 0) le_rfl
+  by_cases hW : 0 < series z₀ s k
+  · have h : Real.log (series z₀ s k / C) / s ≤
         direction V ![d.u,d.v] := by
       apply le_dir
       intro z hz
-      rw [div_le_iff₀' hs',Real.log_le_iff_le_exp (div_pos hW hP),div_le_iff₀ hP]
-      exact d.truncation_at hp hl hx hs k hz
-    rw [d.unit,div_le_iff₀ hs',one_mul,Real.log_le_iff_le_exp (div_pos hW hP),
-      div_le_iff₀ hP] at h
+      rw [div_le_iff₀' hs',Real.log_le_iff_le_exp (div_pos hW hC),div_le_iff₀ hC]
+      exact d.series_at hC h₀ hs hz
+    rw [d.unit,div_le_iff₀ hs',one_mul,Real.log_le_iff_le_exp (div_pos hW hC),
+      div_le_iff₀ hC] at h
     exact h
   exact (le_of_not_gt hW).trans (by positivity)
+
+lemma truncation_le (hp : nonneg p) (hl : Lower V p) (hx : positive X)
+    {s : ℝ} (hs : 0 ≤ s) (k : ℕ) :
+    d.truncation p X s k ≤ Real.exp s * A V X.a X.b X.c :=
+  d.series_le (hx.1.trans_le (Target.signed.lower V ![X.a,X.b,X.c] 0))
+    (z₀ := fun j => pairing (d.right^[j] p) X) (k := k)
+    (fun hh => d.binom_bound hh hp hl hx k) hs
 
 end Driver
 end Shannon.AdmEvolution

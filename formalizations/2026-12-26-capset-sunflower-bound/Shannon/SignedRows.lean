@@ -114,7 +114,7 @@ theorem starts : D.input.Starts := by
 
 variable {D} {J : Finset ℕ} {a : Arms}
 
-private lemma retain {z q p v : ℝ} {V : Global cap}
+lemma retain {z q p v : ℝ} {V : Global cap}
     (hz : 0 < z) (hq : 0 < q) (hp : 0 < p) (hv : 0 < v) :
     S V (v*p) (v*z+q) ≤ Binary.s V v * A V z q p := by
   have h := signed_step V hz hq hp hv
@@ -151,7 +151,7 @@ lemma cost_pos (M : Market) (f : Plan) (n : ℕ) : 0 < costLow M f n := by
   rw [Contact.bill]
   exact one_div_pos.mpr (M.t _).yp
 
-private lemma cost_valid (M : Market) (b : Book) (f : Plan) (n : ℕ) :
+lemma cost_valid (M : Market) (b : Book) (f : Plan) (n : ℕ) :
     M.Valid b (Chains.discount b f n) (costLow M f n)⁻¹ := by
   induction n with
   | zero => simpa [costLow,Chains.discount] using M.one b

@@ -24,10 +24,12 @@ def part : ℕ → List Sign
   | 4 => [0,2]
   | _ => []
 
-def Class (V : Global adm) (w : Assignment) (s : Mask) (i : ℕ) (r : ℝ) : Prop :=
+variable {Ω : Graph}
+
+def Class (V : Global Ω) (w : Assignment) (s : Mask) (i : ℕ) (r : ℝ) : Prop :=
   Covers V (space w s) (colour s) (part i) r
 
-variable {V : Global adm} {w : Assignment} {s t : Mask} {a b c d : ℝ}
+variable {V : Global Ω} {w : Assignment} {s t : Mask} {a b c d : ℝ}
 
 lemma Class.block (ha : Class V w s 0 a) (hb : Class V w s 1 b) (hc : Class V w s 2 c) :
     Block V (space w s) (colour s) ⟨a,b,c⟩ := by
@@ -41,13 +43,13 @@ lemma colour_point (j : ℕ) (x : Word) : colour {j} x = x j := by
 
 local instance (x y z : Fin 2) : Decidable (S2 x y z) := by unfold S2; infer_instance
 
-lemma initial_point (V : Global adm) {j : ℕ} (hw : Nonneg (w j)) (i : Sign) :
+lemma initial_point (V : Global Ω) {j : ℕ} (hw : Nonneg (w j)) (i : Sign) :
     Covers V (space w {j}) (colour {j}) [i] (w j i) := by
   refine Can.point (x := fun _ => i) ?_ (hw i) ?_
   · simp [colour_point]
   · simp [space]
 
-lemma initial_pair (V : Global adm) {j : ℕ} (hw : Nonneg (w j)) (i : Sign) (hi : i ≠ 0) :
+lemma initial_pair (V : Global Ω) {j : ℕ} (hw : Nonneg (w j)) (i : Sign) (hi : i ≠ 0) :
     Covers V (space w {j}) (colour {j}) [0,i] (S V (w j i) (w j 0)) := by
   have h := sun_cover (colour_project w {j}) (s := [i]) (t := [0]) ?_
     (initial_point V hw i) (initial_point V hw 0)

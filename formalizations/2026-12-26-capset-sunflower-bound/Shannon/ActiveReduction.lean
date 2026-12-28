@@ -16,23 +16,24 @@ are drawn independently, but every vertex uses the same draws.
 noncomputable section
 namespace Shannon.Layer.Active
 open Tensor Target Flags
+variable {T : Graph}
 open scoped Classical BigOperators
 set_option backward.isDefEq.respectTransparency false
 
 variable {E : Type} [AddCommGroup E] [Module F E] [Finite E]
   {β : Type} {G : Model β} {L : β → Flag E} {s : Finset β} {w : β → ℝ}
-  {V : Global cap} {d : ℕ} {p v g : ℝ} {γ : Type} [Fintype γ] [Nonempty γ] {χ : γ → Space E → Prop}
+  {V : Global T} {d : ℕ} {p v g : ℝ} {γ : Type} [Fintype γ] [Nonempty γ] {χ : γ → Space E → Prop}
 
 def Marginal (d : ℕ) (χ : γ → Space E → Prop) (p : ℝ) : Prop :=
   ∀ T : Space E, Module.finrank F T = d+1 → 𝔼 a, ind (χ a T) = p
 
-def Valued (V : Global cap) (d : ℕ) (χ : γ → Space E → Prop) (v : ℝ) : Prop :=
+def Valued (V : Global T) (d : ℕ) (χ : γ → Space E → Prop) (v : ℝ) : Prop :=
   ∀ ⦃β : Type⦄ ⦃G : Model β⦄ ⦃L : β → Flag E⦄ ⦃s : Finset β⦄ ⦃w : β → ℝ⦄,
     System d G L s → (∀ i, 0 ≤ w i) →
       v * (∑ i ∈ s, w i) ≤ 𝔼 a, cost V G w (keep L s fun X => χ a X.2)
 
 abbrev Bound (E : Type) [AddCommGroup E] [Module F E] [Finite E]
-    (V : Global cap) (d : ℕ) (v : ℝ) : Prop := Valued (E := E) V d hit v
+    (V : Global T) (d : ℕ) (v : ℝ) : Prop := Valued (E := E) V d hit v
 
 lemma high_average (h : System (d+1) G L s) (hw : ∀ i, 0 ≤ w i) (hg : Bound E V d g) :
     (1-1/2^(d+1))*g*(∑ i ∈ s, w i) ≤ 𝔼 a, 𝔼 b, cost V G w (keep L s (High a b)) := by

@@ -16,6 +16,7 @@ expected value fraction is the point bound q itself.
 noncomputable section
 namespace Shannon.Layer.Active
 open Tensor Target Flags
+variable {T : Graph}
 open scoped Classical BigOperators
 set_option backward.isDefEq.respectTransparency false
 
@@ -56,7 +57,7 @@ lemma Edge.points {X Y Z : Flag E} (e : Edge X Y Z) (hx : Dims 0 X) (hy : Dims 0
     · rw [show a=0 from ha,zero_add]
   rw [unique hm h₁,unique hn h₂,unique ho h₃,r]
 
-lemma initial (E : Type) [AddCommGroup E] [Module F E] [Finite E] (V : Global cap) :
+lemma initial (E : Type) [AddCommGroup E] [Module F E] [Finite E] (V : Global T) :
     Bound E V 0 (1/2) := by
   intro β G L s w h hw
   have mass : (𝔼 a, ∑ i ∈ keep L s (active a), w i) = (1/2) * (∑ i ∈ s, w i) := by
@@ -79,7 +80,7 @@ lemma initial (E : Type) [AddCommGroup E] [Module F E] [Finite E] (V : Global ca
   exact no_common t (fun g => g bot_le) hx hy hz
 
 
-variable {ι : Type} [Fintype ι] {V : Global cap} {q : ℝ}
+variable {ι : Type} [Fintype ι] {V : Global T} {q : ℝ}
 
 lemma every_point (ι : Type) [Fintype ι] (hp : PointBound V q) :
     Valued (E := ι → F) (γ := Unit) V 0 (fun _ _ => True) q := by

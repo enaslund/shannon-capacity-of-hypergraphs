@@ -65,7 +65,7 @@ lemma Certified.form {d : DirectionPair} (h : Certified V y d) :
 
 def Book.directional (s : Book) (r : Ref) : Prop :=
   0 < r.p.total ∧ r.p.a = 0 ∧
-  s.keys[r.off]? = some (r.p,1) ∧ s.keys[r.off+1]? = some (r.p,2)
+  lookup s.keys r.off = some (r.p,1) ∧ lookup s.keys (r.off+1) = some (r.p,2)
 
 instance (s : Book) (r : Ref) : Decidable (s.directional r) := by
   unfold Book.directional
@@ -75,7 +75,7 @@ def Book.rate (s : Book) : ℕ → DirectionPair
   | 0 => axial s.hints
   | 1 => diagonal s.hints
   | i+2 =>
-    let r := s.dirs[i]?.getD ⟨⟨0,0,0⟩,0⟩
+    let r := (lookup s.dirs i).getD ⟨⟨0,0,0⟩,0⟩
     if s.directional r then atContact s.hints r else axial s.hints
 
 def Book.select (s : Book) (i : ℕ) : DirectionPair :=
@@ -142,6 +142,7 @@ lemma Live.directional_slot (h : Live V s y f) {p : Frequency}
 
 lemma Live.atRate (h : Live V s y f) {r : Ref} (hr : s.directional r) :
     Certified V y (atContact s.hints r) := by
+  simp only [Book.directional,lookup_eq] at hr
   obtain ⟨ht,hp,h₁,h₂⟩ := hr
   obtain ⟨hu,ha⟩ := h.directional_slot ht hp h₁
   obtain ⟨hv,hb⟩ := h.directional_slot ht hp h₂

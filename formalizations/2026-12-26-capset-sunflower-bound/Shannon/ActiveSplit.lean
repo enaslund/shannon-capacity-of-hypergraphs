@@ -16,6 +16,7 @@ can be charged separately, since no proper edge can touch it.
 noncomputable section
 namespace Shannon.Layer.Active
 open Tensor Target Flags
+variable {T : Graph}
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 
@@ -26,7 +27,7 @@ structure System (d : ℕ) (G : Model β) (L : β → Flag E) (s : Finset β) : 
   edges : ∀ ⦃i j k⦄, i ∈ s → j ∈ s → k ∈ s → G.H i j k →
     (i=j ∧ j=k) ∨ Edge (L i) (L j) (L k) ∨ Edge (L i) (L k) (L j)
 
-variable {V : Global cap} {G : Model β} {L : β → Flag E} {s t u : Finset β}
+variable {V : Global T} {G : Model β} {L : β → Flag E} {s t u : Finset β}
     {d : ℕ} {w : β → ℝ}
 
 lemma System.sub (h : System d G L s) (ht : t ⊆ s) : System d G L t :=
@@ -41,7 +42,7 @@ lemma System.after_cut (h : System (d+1) G L s) (a : Form E) (ht : t ⊆ s)
     f.imp (fun g => g.after_cut (ha hi) (ha hj) (ha hk))
       (fun g => g.after_cut (ha hi) (ha hk) (ha hj))
 
-lemma System.free (V : Global cap) (h : System d G L s) (hw : ∀ i, 0 ≤ w i)
+lemma System.free (V : Global T) (h : System d G L s) (hw : ∀ i, 0 ≤ w i)
     (no : ∀ ⦃i j k⦄, i ∈ s → j ∈ s → k ∈ s → Edge (L i) (L j) (L k) → False) :
     ∑ i ∈ s, w i ≤ cost V G w s := by
   rw [← Finset.sum_coe_sort]
@@ -52,7 +53,7 @@ lemma System.free (V : Global cap) (h : System d G L s) (hw : ∀ i, 0 ≤ w i)
   · exact (no i.property j.property k.property g).elim
   · exact (no i.property k.property j.property g).elim
 
-lemma System.split (V : Global cap) (h : System d G L s) (hw : ∀ i, 0 ≤ w i)
+lemma System.split (V : Global T) (h : System d G L s) (hw : ∀ i, 0 ≤ w i)
     (ht : t ⊆ s) (hu : u ⊆ s)
     (dis : ∀ ⦃i⦄, i ∈ t → i ∈ u → False)
     (no : ∀ ⦃i j k⦄, i ∈ t → j ∈ u → k ∈ t ∨ k ∈ u → Edge (L i) (L j) (L k) → False) :
@@ -100,7 +101,7 @@ omit [FiniteDimensional F E] in
 lemma subset (L : β → Flag E) (s : Finset β) (P : Flag E → Prop) :
     keep L s P ⊆ s := Finset.filter_subset _ _
 
-variable (V : Global cap) (G : Model β) (w : β → ℝ) (L : β → Flag E) (s : Finset β)
+variable (V : Global T) (G : Model β) (w : β → ℝ) (L : β → Flag E) (s : Finset β)
     (a b : Form E) (χ : Space E → Prop)
 
 def armPrice :=

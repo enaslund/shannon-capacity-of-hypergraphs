@@ -22,7 +22,9 @@ structure Prices (τ : Type) where
   tri : ℕ → τ → τ → τ → τ
   quad : ℕ → τ → τ → τ → τ → τ
 
-structure Honest (V : Global adm) (P : Prices ℝ) : Prop where
+variable {Ω : Graph}
+
+structure Honest (V : Global Ω) (P : Prices ℝ) : Prop where
   plus (a b : ℝ) : 0 ≤ a → 0 ≤ b → 0 ≤ P.plus a b ∧ P.plus a b ≤ a+b
   sun (j : ℕ) (a b : ℝ) : 0 ≤ a → 0 ≤ b → 0 ≤ P.sun j a b ∧ P.sun j a b ≤ S V a b
   tri (j : ℕ) (a b c : ℝ) : 0 ≤ a → 0 ≤ b → 0 ≤ c →
@@ -30,10 +32,10 @@ structure Honest (V : Global adm) (P : Prices ℝ) : Prop where
   quad (j : ℕ) (a b c d : ℝ) : 0 ≤ a → 0 ≤ b → 0 ≤ c → 0 ≤ d →
     0 ≤ P.quad j a b c d ∧ P.quad j a b c d ≤ K V a b c d
 
-noncomputable def exactPrices (V : Global adm) : Prices ℝ :=
+noncomputable def exactPrices (V : Global Ω) : Prices ℝ :=
   ⟨(· + ·),fun _ => S V,fun _ => A V,fun _ => K V⟩
 
-theorem exact_honest (V : Global adm) : Honest V (exactPrices V) :=
+theorem exact_honest (V : Global Ω) : Honest V (exactPrices V) :=
   ⟨fun _ _ h g => ⟨add_nonneg h g,le_rfl⟩,
    fun _ _ _ _ _ => ⟨Target.ordered.nonneg V _,le_rfl⟩,
    fun _ _ _ _ _ _ _ => ⟨Target.signed.nonneg V _,le_rfl⟩,
@@ -46,12 +48,12 @@ inductive Tree where
   | quad (j : ℕ) (a b c d : Tree)
   deriving Inhabited
 
-variable {α ι : Type} {D : Host α} {π : α → ι} {H : Weak ι} {V : Global adm}
+variable {α ι : Type} {D : Host α} {π : α → ι} {H : Weak ι} {V : Global Ω}
 
 def Projects (D : Host α) (H : Weak ι) (π : α → ι) : Prop :=
   ∀ x y z, D.H x y z → H (π x) (π y) (π z)
 
-def Covers (V : Global adm) (D : Host α) (π : α → ι) (s : List ι) (a : ℝ) : Prop :=
+def Covers (V : Global Ω) (D : Host α) (π : α → ι) (s : List ι) (a : ℝ) : Prop :=
   Can V D (fun x => π x ∈ s) a
 
 theorem Covers.widen {s t : List ι} {a : ℝ} (h : Covers V D π s a)

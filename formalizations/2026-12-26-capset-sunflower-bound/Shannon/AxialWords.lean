@@ -26,7 +26,7 @@ def bit (i : ℕ) : Fin 2 := if i % 2 = 1 then 0 else 1
 def twoCenters (i j k : ℕ) : Bool :=
   let d := i/2+j/2
   (i ≥ 2 && j ≥ 2) || d == 0 ||
-    (if d ≥ 3 then k == 1215 else (k/1000 != d || k%1000 == 24))
+    (if d ≥ 3 then k == 1215 else ((k%1000 == 14 && k/1000 != d) || (k%1000 == 24 && k/1000 == d)))
 
 def mixed (i j k : ℕ) : Bool := i ≥ 2 || j/1000 == k/1000
 

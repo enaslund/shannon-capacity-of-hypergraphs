@@ -16,11 +16,12 @@ supremum gives one fraction that works for all weighted point graphs.
 noncomputable section
 namespace Shannon.Layer
 open Tensor Target Flags
+variable {T : Graph}
 open scoped Classical
 attribute [scoped instance] Shannon.Flags.wordModule
 set_option backward.isDefEq.respectTransparency false
 
-variable (V : Global cap)
+variable (V : Global T)
 
 /-- Combine bounds for all outcomes of a finite experiment. -/
 theorem price_sum {γ δ : Type} [Fintype δ] [Nonempty δ]

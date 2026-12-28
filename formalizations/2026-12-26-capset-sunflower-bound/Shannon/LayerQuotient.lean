@@ -17,10 +17,11 @@ noncomputable section
 namespace Shannon.Layer
 
 open Tensor Target
+variable {T : Graph}
 open scoped Classical
 
 variable {ι β : Type} [Fintype β]
-  (V : Global cap) (G : Model ι) (w : ι → ℝ)
+  (V : Global T) (G : Model ι) (w : ι → ℝ)
 
 def block (s : Finset ι) : Model ↥s :=
   ⟨fun i j k => G.H i.val j.val k.val, fun i => G.diag i.val⟩

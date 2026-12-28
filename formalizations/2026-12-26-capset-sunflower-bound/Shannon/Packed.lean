@@ -12,20 +12,20 @@ public import Mathlib.Tactic.Positivity
 # Packing the coefficients of a linear form
 
 Two natural numbers encode the positive and negative coefficients, with
-one base-2¹⁴⁴ digit per variable. Addition and multiplication by a scalar
+one base-2¹⁷⁶ digit per variable. Addition and multiplication by a scalar
 act directly on the integers. A mixing step uses weights with denominator
-2⁷² and extracts the high half of each digit. The bound on the digits
+2⁸⁸ and extracts the high half of each digit. The bound on the digits
 is checked before each extraction, and again at the final comparison.
 -/
 
 namespace Shannon.Tangent
 
-def scale : ℕ := 10^16
-def radius : ℕ := 24
-/-- Maximum number of coordinates in a comparison. -/
-def slots : ℕ := 317
-def denom : ℕ := 2^72
-def radix : ℕ := 2^144
+def scale : ℕ := 10^20
+def radius : ℕ := 30
+/-- Number of coordinates in the largest of the three certificates. -/
+@[irreducible] def slots : ℕ := 1412
+def denom : ℕ := 2^88
+def radix : ℕ := 2^176
 
 def Bounded (x : ℕ → ℝ) := ∀ i, |x i| ≤ (radius : ℝ)
 
@@ -44,9 +44,11 @@ def mask : ℕ → ℕ
 
 def weighted (a b x y : ℕ) := denom*a/(a+b)*x + denom*b/(a+b)*y
 
+/-- For deep products the maximum of the two input bounds is too
+loose. Apply the same weighted average to their digit bounds. -/
 def combine (a b : ℕ) (p q : Terms) : Terms :=
   ⟨(weighted a b p.pos q.pos / denom) &&& mask slots,
-   (weighted a b p.neg q.neg / denom) &&& mask slots, max p.top q.top⟩
+   (weighted a b p.neg q.neg / denom) &&& mask slots, weighted a b p.top q.top / denom⟩
 
 def residueN : ℕ → ℕ → ℕ → ℕ
   | 0, _, _ => 0
@@ -233,7 +235,6 @@ def allowance := 3*radius*slots
 
 variable (hx : Bounded x)
 
-
 include hx in
 lemma Meaning.combine (hp : Meaning x p v) (hq : Meaning x q w)
     (h : max p.top q.top < denom) {a b : ℕ} (hab : 0 < a+b) :
@@ -254,8 +255,10 @@ lemma Meaning.combine (hp : Meaning x p v) (hq : Meaning x q w)
   · simp only [Tangent.combine,hg,ht]
     exact packed_average _ _ (fun i hi => (l i hi).2) (fun i hi => (r i hi).2) h
   · intro i hi
-    exact ⟨Nat.div_le_of_le_mul (weighted_le (l i hi).1 (r i hi).1),
-      Nat.div_le_of_le_mul (weighted_le (l i hi).2 (r i hi).2)⟩
+    have hmono {u v : ℕ} (hu : u ≤ p.top) (hv : v ≤ q.top) :
+        weighted a b u v / denom ≤ weighted a b p.top q.top / denom :=
+      Nat.div_le_div_right (Nat.add_le_add (Nat.mul_le_mul_left _ hu) (Nat.mul_le_mul_left _ hv))
+    exact ⟨hmono (hp' i hi).1 (hq' i hi).1,hmono (hp' i hi).2 (hq' i hi).2⟩
   · have e : (allowance:ℝ) = ∑ _ ∈ Finset.range slots, (3:ℝ)*radius := by
       simp [allowance,mul_comm]
     rw [e,dot,dot,dot,← Finset.sum_sub_distrib,Finset.mul_sum,Finset.mul_sum,Finset.mul_sum,

@@ -8,7 +8,7 @@ public import Shannon.Region
 # Repeating a pair of translated supports
 
 Role 0 denotes the center. Roles 1 to 3 are the first arm with three
-different sets of exclusions, and 4 to 5 are the opposite arm. The two
+different sets of exclusions, and 4 to 6 are the opposite arm. The two
 components of a translation act on the first two ternary coordinates.
 The supports need not be disjoint.
 
@@ -25,17 +25,18 @@ open scoped NNReal
 
 abbrev Trit := Fin 3
 
-abbrev Role := Fin 6
+abbrev Role := Fin 7
 abbrev Shift := Trit × Trit
 
 def left (i : Role) : Bool := i < 4
 
 /-- Forbidden total shifts for a reading through two centers. -/
 def banned (i : Role) (d : Shift) : Bool :=
-  if i == 0 then d.1 != 0 else
+  if i == 0 then d == (1,1) else
     ((i == 1 || i == 2) && d == (1,0)) ||
-    (i == 4 && d == (2,0)) ||
-    (i != 2 && (d == (0,1) || d == (0,2)))
+    ((i == 4 || i == 6) && d == (2,0)) ||
+    ((i == 1 || i == 3) && d == (0,2)) ||
+    ((i == 4 || i == 5) && d == (0,1))
 
 def allow (i j k : Role) (d : Shift) : Bool :=
   if i == 0 && j == 0 then !banned k d
@@ -69,8 +70,8 @@ def mask (i : Role) (x : Path) : Fin 2 × Fin 2 :=
   if left i then m else m.swap
 
 def old (i : Role) : Path → Role :=
-  if left i then ![1,5,0,4,if i = 2 then 2 else 1,0,0]
-  else ![4,2,0,3,i,0,0]
+  if left i then ![1,5,0,6,if i = 2 then 2 else 1,0,0]
+  else ![4,2,0,3,if i = 5 then 5 else 4,0,0]
 
 def shift (i : Role) : Path → Shift :=
   if left i then ![0,(0,2),(0,1),(1,0),0,(2,0),0]

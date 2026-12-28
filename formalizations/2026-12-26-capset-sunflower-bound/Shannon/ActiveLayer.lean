@@ -17,12 +17,13 @@ at which the numerical calculation ends.
 noncomputable section
 namespace Shannon.Layer
 open Tensor Target Flags
+variable {T : Graph}
 open scoped Classical BigOperators
 set_option backward.isDefEq.respectTransparency false
 
 namespace Active
 variable {ι β : Type} [Fintype ι] [DecidableEq ι]
-  {V : Global cap} {η v : ℝ} {b : ℕ}
+  {V : Global T} {η v : ℝ} {b : ℕ}
 
 def spaces (x : Word ι) (i : ι) : Flag (ι → F) :=
   (coordinate (ones x),adjoin (coordinate (ones x)) (axis i))
@@ -111,13 +112,13 @@ def One (V : Global cap) (η : ℝ) : Prop :=
     capacity C3 / 3 * S V (η * ∑ x ∈ Finset.univ.filter single, w x)
       (∑ x ∈ Finset.univ.filter binary, w x) ≤ (words ι).price V w
 
-theorem one (h : ∀ (ι : Type) [Fintype ι], Bound (ι → F) V b v)
+theorem one {V : Global cap} (h : ∀ (ι : Type) [Fintype ι], Bound (ι → F) V b v)
     (hb : 1 ≤ b) (he : 0 ≤ η) (he' : η ≤ 1/2) (hle : η ≤ (1-1/2^(b+1))*v) :
     One V η := by
   intro ι _ _ w hw
   exact weighted_of_rank V he (rank h hb he he' hle) w hw
 
-theorem mixed (h : One V η) {n : ℕ} (ρ : Fin n → ℝ) (hρ : ∀ i, 0 ≤ ρ i) :
+theorem mixed {V : Global cap} (h : One V η) {n : ℕ} (ρ : Fin n → ℝ) (hρ : ∀ i, 0 ≤ ρ i) :
     capacity C3 / 3 * S V (η * ∑ i, ρ i) 1 ≤ ∏ i, K V (1/2) (1/2) (ρ i) :=
   unequal_of_weighted V (η := η) (fun w hw => h w hw) ρ hρ
 

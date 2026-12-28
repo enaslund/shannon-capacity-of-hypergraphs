@@ -5,8 +5,15 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 /-!
 # Hypergraph Shannon capacity
 
-A code avoids nondiagonal weak triples in a power of the alphabet.
-The three indices in a triple may repeat. Write Θ for Shannon capacity.
+A code consists of words of a fixed positive length. If three words read
+a weak triple at every position, their indices must all be equal. The
+test includes triples with repeated indices. We write Θ for the supremum
+of the n-th roots of code sizes over lengths n ≥ 1.
+
+The three decimal lower bounds are strict and the decimals represent
+exact rational numbers. The transfer inequality relates the capset and
+sunflower capacities. The last theorem treats all admissible alphabets
+with at least three nonzero letters.
 -/
 noncomputable section
 namespace Shannon
@@ -29,29 +36,33 @@ def rates (H : Weak α) : Set ℝ :=
 def capacity (H : Weak α) : ℝ := sSup (rates H)
 local notation "Θ" => capacity
 
-/-- Zero-sum triples modulo three. Codes are capsets. -/
+/-- Zero-sum triples modulo three. A code contains no three distinct
+points of an affine line in a vector space over the field of three elements. -/
 def C3 : Weak (Fin 3) := fun a b c => a + b + c = 0
 
-/-- Binary triples without exactly two ones. Codes are sunflower-free antichains. -/
+/-- A weak binary triple has zero, one or three ones. For indicator words
+of three sets, weakness in every coordinate means equality of all three
+pairwise intersections. Repeated indices force the antichain condition. -/
 def S2 : Weak (Fin 2) := fun a b c => a.val + b.val + c.val ≠ 2
 
-/-- The admissible relation on zero and k positive letters. A triple is weak
-if all entries are positive or one entry is zero and the other two agree. -/
+/-- The admissible relation on zero and k positive letters. Triples of
+positive letters are weak. If an entry is zero, the triple is weak exactly
+when the other two entries agree. -/
 def Ak (k : ℕ) : Weak (Fin (k+1)) := fun a b c =>
   (a = b ∧ b = c) ∨ (a ≠ 0 ∧ b ≠ 0 ∧ c ≠ 0) ∨
   (a = 0 ∧ b = c) ∨ (b = 0 ∧ a = c) ∨ (c = 0 ∧ a = b)
 
 /-- Strict lower bound for sunflower capacity. -/
-theorem sunflower_record : 1.583327504033067762 < Θ S2 := sorry
+theorem sunflower_record : 1.5854705059680133164284897691985347436064 < Θ S2 := sorry
 
 /-- Strict lower bound for capset capacity. -/
-theorem capset_record : 2.244056151501889891 < Θ C3 := sorry
+theorem capset_record : 2.2442315364859011928714343900240141106912 < Θ C3 := sorry
 
 /-- The seven-coordinate construction relates capset and sunflower capacities. -/
 theorem capset_transfer : 192 * Θ S2 - 32 + 6 / (Θ S2 - 1) ≤ Θ C3 ^ 7 := sorry
 
 /-- Strict lower bound for two-arm admissible sets. -/
-theorem admissible_two_record : 1.92670555070096 < Θ (Ak 2) := sorry
+theorem admissible_two_record : 1.928068742663274760795450236140 < Θ (Ak 2) := sorry
 
 /-- The capacity with at least three arms is exactly two. -/
 theorem admissible (n : ℕ) (hn : 3 ≤ n) : Θ (Ak n) = 2 := sorry

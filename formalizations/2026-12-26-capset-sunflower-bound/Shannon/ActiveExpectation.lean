@@ -12,6 +12,7 @@ public import Mathlib.Algebra.Order.BigOperators.Expect
 noncomputable section
 namespace Shannon.Layer.Active
 open Tensor Target Flags
+variable {T : Graph}
 open scoped Classical BigOperators
 set_option backward.isDefEq.respectTransparency false
 
@@ -35,7 +36,7 @@ lemma mean_eq [Fintype γ] {f g : γ → ℝ} (h : ∀ i, f i = g i) :
     𝔼 i, f i = 𝔼 i, g i := Finset.expect_congr rfl fun i _ => h i
 
 lemma price_mean [Fintype γ] [Nonempty γ] [Fintype β] [Nonempty β]
-    (V : Global cap) (M : Model β) (W : γ → β → ℝ) (hW : ∀ i j, 0 ≤ W i j) :
+    (V : Global T) (M : Model β) (W : γ → β → ℝ) (hW : ∀ i j, 0 ≤ W i j) :
     M.price V (fun j => 𝔼 i, W i j) ≤ 𝔼 i, M.price V (W i) := by
   have hc : 0 < (Fintype.card γ : ℝ) := Nat.cast_pos.mpr Fintype.card_pos
   apply le_of_mul_le_mul_left _ hc
@@ -44,7 +45,7 @@ lemma price_mean [Fintype γ] [Nonempty γ] [Fintype β] [Nonempty β]
   exact price_sum _ _ _ _ hW
 
 lemma three_means {δ : Type} [Fintype δ] [Nonempty δ] [Fintype γ] [Nonempty γ] [Fintype β] [Nonempty β]
-    (V : Global cap) (M : Model β) (W : γ → γ → δ → β → ℝ)
+    (V : Global T) (M : Model β) (W : γ → γ → δ → β → ℝ)
     (hW : ∀ a b c i, 0 ≤ W a b c i) {v : β → ℝ}
     (hv : ∀ i, v i ≤ 𝔼 a, 𝔼 b, 𝔼 c, W a b c i) :
     M.price V v ≤ 𝔼 a, 𝔼 b, 𝔼 c, M.price V (W a b c) := by

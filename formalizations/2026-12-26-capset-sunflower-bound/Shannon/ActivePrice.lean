@@ -9,10 +9,11 @@ public import Shannon.Point
 noncomputable section
 namespace Shannon.Layer
 open Tensor Target
+variable {T : Graph}
 
 /-- A lower estimate for the expected value retained by a common row
 nonzero on the upper space, per unit mass before testing. -/
-def activePrice (V : Global cap) (q : ℝ) : ℕ → ℝ
+def activePrice (V : Global T) (q : ℝ) : ℕ → ℝ
   | 0 => 1/2
   | 1 => A V 12 (24+12*q) (24+12*q) / 96
   | b+2 =>

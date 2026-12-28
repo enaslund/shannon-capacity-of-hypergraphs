@@ -38,13 +38,13 @@ lemma contact_lower {V : Global adm} {p : Frequency} {z : Fin 3 → ℝ}
 
 def Book.ordinary (s : Book) (r : Ref) : Prop :=
   0 < r.p.total ∧ r.p.a ≠ 0 ∧
-  s.keys[r.off]? = some (r.p,0) ∧ s.keys[r.off+1]? = some (r.p,1) ∧
-  (r.p.c = 0 ∨ r.p.c = r.p.b ∨ s.keys[r.off+2]? = some (r.p,2))
+  lookup s.keys r.off = some (r.p,0) ∧ lookup s.keys (r.off+1) = some (r.p,1) ∧
+  (r.p.c = 0 ∨ r.p.c = r.p.b ∨ lookup s.keys (r.off+2) = some (r.p,2))
 
 instance (s : Book) (r : Ref) : Decidable (s.ordinary r) := by unfold Book.ordinary; infer_instance
 
 def Book.letter (s : Book) (i : ℕ) : Ref :=
-  s.refs[i]?.getD ⟨⟨0,0,0⟩,0⟩
+  (lookup s.refs i).getD ⟨⟨0,0,0⟩,0⟩
 
 def pole : Tr Term := ⟨one,zero,zero⟩
 
@@ -106,6 +106,7 @@ lemma Live.ordinary_slot (h : Live V s y f) {p : Frequency}
 lemma Live.ordinary_tracks (h : Live V s y f) {r : Ref} (hr : s.ordinary r) :
     Tracks y (point s.hints r) (triple (f r.p)) ∧
     Tracks y (form s.hints r) (triple (fun i => r.p.prob i / f r.p i)) := by
+  simp only [Book.ordinary,lookup_eq] at hr
   obtain ⟨ht,hp,h₁,h₂,h₃⟩ := hr
   have hc := h.hf r.p ht
   simp only [IsContact,hp,↓reduceIte] at hc

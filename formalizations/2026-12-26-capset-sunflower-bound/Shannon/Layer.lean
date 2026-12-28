@@ -121,7 +121,7 @@ private lemma binary_sum (ρ : ι → ℝ) :
   intro i _
   norm_num [digit,Fin.sum_univ_succ]
 
-private lemma single_sum (ρ : ι → ℝ) :
+lemma single_sum (ρ : ι → ℝ) :
     ∑ x ∈ Finset.univ.filter single, mass ρ x = ∑ i, ρ i := by
   let t (a : ι) := Finset.univ.filter (fun x : Word ι => ∀ i, x i = 2 ↔ i = a)
   have e : Finset.univ.filter single = Finset.univ.biUnion t := by
@@ -145,10 +145,10 @@ private lemma single_sum (ρ : ι → ℝ) :
     norm_num [digit,Fin.sum_univ_succ,hi]
 
 omit [DecidableEq ι] in
-private lemma positive_mass (ρ : ι → ℝ) : ∃ x, 0 < mass ρ x :=
+lemma positive_mass (ρ : ι → ℝ) : ∃ x, 0 < mass ρ x :=
   ⟨fun _ => 0, Finset.prod_pos fun _ _ => by norm_num [digit]⟩
 
-private lemma digit_nonneg {ρ : ℝ} (hρ : 0 ≤ ρ) (i : Fin 3) : 0 ≤ digit ρ i := by
+lemma digit_nonneg {ρ : ℝ} (hρ : 0 ≤ ρ) (i : Fin 3) : 0 ≤ digit ρ i := by
   fin_cases i <;> norm_num [digit]
   exact hρ
 

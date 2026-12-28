@@ -36,7 +36,9 @@ def colour (s : Mask) (x : Word) : Sign :=
 def combine (p : Sign × Sign) : Sign :=
   if p = (0,0) then 0 else if (p.1 = 2) ≠ (p.2 = 2) then 2 else 1
 
-variable {s t : Mask} {w : Assignment} {x y : Word} {V : Global adm}
+variable {Ω : Graph}
+
+variable {s t : Mask} {w : Assignment} {x y : Word} {V : Global Ω}
 
 lemma colour_zero : colour s x = 0 ↔ vacant s x := by
   unfold colour

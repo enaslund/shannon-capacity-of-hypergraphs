@@ -17,10 +17,12 @@ namespace Shannon.Adm.Partition
 open Tensor Region
 open scoped NNReal
 
-variable {α β γ ι κ : Type} {D : Host α} {E : Host β} {V : Global adm}
+variable {Ω : Graph}
+
+variable {α β γ ι κ : Type} {D : Host α} {E : Host β} {V : Global Ω}
   {a b : ℝ} {H : Weak ι} {J : Weak κ}
 
-def Costs (V : Global adm) (D : Host α) (r : ℝ) : Prop :=
+def Costs (V : Global Ω) (D : Host α) (r : ℝ) : Prop :=
   ∃ G : Graph, V.val G ≤ r ∧ ∃ f : α → G.val.Letter,
     (∀ x y z, G.val.H (f x) (f y) (f z) → D.H x y z) ∧
     ∀ x, (G.val.mass (f x) : ℝ) = D.w x
@@ -68,13 +70,13 @@ lemma Projects.cross {π : α → ι} {ρ : β → κ} (hd : Projects D H π)
 
 def ground (M : Model ι) (w : ι → ℝ) : Host ι := ⟨M.H,w⟩
 
-lemma ground_cost [Fintype ι] (V : Global adm) (M : Model ι) {w : ι → ℝ}
+lemma ground_cost [Fintype ι] (V : Global Ω) (M : Model ι) {w : ι → ℝ}
     (hw : ∀ i, 0 ≤ w i) (hp : ∃ i, 0 < w i) :
     Costs V (ground M w) (M.price V w) := by
   rw [M.eq V hp]
   exact ⟨M.graph w hp,le_rfl,id,fun _ _ _ h => h,fun i => Real.coe_toNNReal _ (hw i)⟩
 
-lemma ground_all [Fintype ι] (V : Global adm) (M : Model ι) {w : ι → ℝ}
+lemma ground_all [Fintype ι] (V : Global Ω) (M : Model ι) {w : ι → ℝ}
     (hw : ∀ i, 0 ≤ w i) :
     Can V (ground M w) (fun _ => True) (M.price V w) :=
   Can.gate M (P := fun i j => j = i)
@@ -86,7 +88,7 @@ lemma ground_project (M : Model ι) (w : ι → ℝ) : Projects (ground M w) M.H
 
 def Nonneg {ι : Type} (w : ι → ℝ) := ∀ i, 0 ≤ w i
 
-lemma whole (M : Model ι) [Fintype ι] (V : Global adm) {w : ι → ℝ}
+lemma whole (M : Model ι) [Fintype ι] (V : Global Ω) {w : ι → ℝ}
     (hw : Nonneg w) (hp : M.price V w = 1) :
     Costs V (ground M w) 1 ∧ Can V (ground M w) (fun _ => True) 1 := by
   have he : ∃ i, 0 < w i := by
@@ -96,7 +98,7 @@ lemma whole (M : Model ι) [Fintype ι] (V : Global adm) {w : ι → ℝ}
   rw [← hp]
   exact ⟨ground_cost V M hw he,ground_all V M hw⟩
 
-lemma singleton (V : Global adm) {w : ι → ℝ} (M : Model ι) (hw : Nonneg w) (i : ι) :
+lemma singleton (V : Global Ω) {w : ι → ℝ} (M : Model ι) (hw : Nonneg w) (i : ι) :
     Covers V (ground M w) id [i] (w i) :=
   Can.point (x := i) (List.mem_singleton_self _) (hw i) rfl
 

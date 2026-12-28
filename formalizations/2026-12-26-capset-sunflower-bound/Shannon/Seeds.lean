@@ -49,9 +49,15 @@ def H (a b c : Fin 4) : Prop :=
   let mid := a.val + b.val + c.val - lo - hi
   (a = b ∧ b = c) ∨ 100*lo + 10*mid + hi ∈ ([11,22,33,112,113,123,223,233] : List ℕ)
 
+/-- Three groups with proper patterns 001, 002 and 012. -/
+def segment (i j k : Fin 3) : Prop :=
+  (i = j ∧ j = k) ∨
+  ((i = 0 ∨ j = 0 ∨ k = 0) ∧ (i = 0 ∨ (i ≠ j ∧ i ≠ k)) ∧ (j = 0 ∨ j ≠ k))
+
 inductive Choice
   | A (i : Fin 3)
   | S (i : Fin 2)
+  | segment (i : Fin 3)
   | shell (i : Fin 4)
   | disjoint (i : Fin 2)
   deriving DecidableEq
@@ -65,6 +71,9 @@ def branch : Choice → Choice → Choice → Bool
     letI : Decidable (Ak 2 i j k) := by unfold Ak; infer_instance
     exact decide (Ak 2 i j k)
   | .S i, .S j, .S k => decide (i.val + j.val + k.val ≠ 2)
+  | .segment i, .segment j, .segment k => by
+    letI : Decidable (Seeds.segment i j k) := by unfold Seeds.segment; infer_instance
+    exact decide (Seeds.segment i j k)
   | .shell i, .shell j, .shell k => by
     letI : Decidable (H i j k) := by unfold H; infer_instance
     exact decide (H i j k)
@@ -104,6 +113,13 @@ lemma binary {i j k : Fin 2} {x y z : Entry}
     have hd : ∀ i, S2 i i i := by unfold S2; decide
     exact hd _
   simpa [compatible,prepend,descend,he,branch,S2] using h
+
+lemma segment_roles {i j k : Fin 3} {x y z : Entry}
+    (h : compatible (prepend (.segment i) x) (prepend (.segment j) y) (prepend (.segment k) z)) :
+    Seeds.segment i j k := by
+  by_cases he : i = j ∧ j = k
+  · exact .inl he
+  simpa [compatible,prepend,descend,he,branch] using h
 
 lemma four_roles {i j k : Fin 4} {x y z : Entry}
     (h : compatible (prepend (.shell i) x) (prepend (.shell j) y) (prepend (.shell k) z)) :

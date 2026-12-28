@@ -29,12 +29,12 @@ abbrev Letter := Fin 2 × (Fin 6 → Trit)
 
 def graph (v : ℝ) := Signed.product (Binary.sun v) (Seven.power 6)
 
-private def point (w : Ternary.Word) (i : Fin 6) : Trit := digit w i.castSucc
+def point (w : Ternary.Word) (i : Fin 6) : Trit := digit w i.castSucc
 private def read (s : Site) : Letter := (bit s.1, point s.2)
 
 private def tagged := leaves.map fun r => (r.1,r.2.map (Prod.mk r.1))
 
-private def Listed (l : ℕ) (x : Ternary.Word) : Prop := ∃ xs, (l,xs) ∈ leaves ∧ x ∈ xs
+def Listed (l : ℕ) (x : Ternary.Word) : Prop := ∃ xs, (l,xs) ∈ leaves ∧ x ∈ xs
 
 private lemma untag {i : ℕ} {l : List Site} {w : Site}
     (h : (i,l) ∈ tagged) (hw : w ∈ l) : w.1 = i ∧ Listed i w.2 := by
@@ -43,7 +43,7 @@ private lemma untag {i : ℕ} {l : List Site} {w : Site}
   obtain ⟨x,hx,rfl⟩ := List.mem_map.mp hw
   exact ⟨rfl,xs,hm,hx⟩
 
-private lemma checked {i j k : ℕ} {x y z : Ternary.Word}
+lemma checked {i j k : ℕ} {x y z : Ternary.Word}
     (hx : Listed i x) (hy : Listed j y) (hz : Listed k z)
     (hb : S2 (bit i) (bit j) (bit k)) (h : ∀ t, C3 (point x t) (point y t) (point z t)) :
     crossing i j k = true ∨ (i = j ∧ j = k ∧ x = y ∧ y = z) := by
@@ -98,15 +98,28 @@ private def marked (j : ℕ) := [j,j+1,j+10,j+11,j+12,j+13,j+14]
 private def nested := [1200,1201,1210,1211,1220,1221,1222,1223,1224,
     1212,1213,1230,1231,1232,1233,1234,1214,1215]
 
-private def labels (i : Role) (a : Fin 5) : List ℕ :=
+private def plain (j : ℕ) := [j,j+1,j+20,j+21,j+22,j+23,j+10,j+11,j+12,j+13]
+private def reverse (j : ℕ) := [j,j+1,j+20,j+21,j+22,j+23,j+24,j+10,j+11,j+12,j+13]
+
+private def labels (fold : Bool) (i : Role) (a : Fin 5) : List ℕ :=
+  if fold then
+    ![[2*a.val,2*a.val+1],
+      plain 1000 ++ nested,
+      ordinary 1000 false ++ nested,
+      reverse 1000 ++ nested,
+      plain 2000 ++ marked 2100,
+      reverse 2000 ++ marked 2100,
+      ordinary 2000 false ++ marked 2100] i
+  else
   ![[2*a.val,2*a.val+1],
     ordinary 1000 false ++ marked 1100,
     ordinary 1000 false ++ nested,
     ordinary 1000 true ++ marked 1100,
     ordinary 2000 false ++ marked 2100,
-    ordinary 2000 true ++ marked 2100] i
+    ordinary 2000 true ++ marked 2100,
+    ordinary 2000 false ++ marked 2100] i
 
-private def move (a : Shift) (x : Fin 6 → Trit) (k : Fin 6) :=
+def move (a : Shift) (x : Fin 6 → Trit) (k : Fin 6) :=
   x k + (if k = 0 then a.1 else if k = 1 then a.2 else 0)
 
 private lemma relocate {a b c d e f : Shift} {x y z : Fin 6 → Trit}
@@ -131,52 +144,90 @@ private lemma relocate {a b c d e f : Shift} {x y z : Fin 6 → Trit}
 set_option maxRecDepth 5000
 set_option maxHeartbeats 8000000
 
-private def member (i : Role) (a : Shift) (x : Letter) :=
-  ∃ l ∈ labels i 0, ∃ w, Listed l w ∧ x = (bit l, move a (point w))
+private def bend (fold : Bool) (a : Shift) : Shift :=
+  if fold then (a.1+a.2,0) else a
 
-private lemma center : ∀ r ∈ leaves, r.1 ∈ labels 0 0 → ∀ w ∈ r.2,
-    point w 0 = 0 ∧ ∀ a : Fin 5, ∃ s ∈ leaves, s.1 ∈ labels 0 a ∧ bit s.1 = bit r.1 ∧
+private def member (fold : Bool) (i : Role) (a : Shift) (x : Letter) :=
+  ∃ l ∈ labels fold i 0, ∃ w, Listed l w ∧ x = (bit l, move (bend fold a) (point w))
+
+private lemma center : ∀ r ∈ leaves, r.1 ∈ labels false 0 0 → ∀ w ∈ r.2,
+    point w 0 = 0 ∧ ∀ a : Fin 5, ∃ s ∈ leaves, s.1 ∈ labels false 0 a ∧ bit s.1 = bit r.1 ∧
       ∃ u ∈ s.2, ∀ k, point u k = move (offset a) (point w) k := by decide +kernel
 
-private lemma locate {i : Role} {d : Fin 5} {w : Ternary.Word} {l : ℕ}
-    (hl : l ∈ labels i 0) (hx : Listed l w) (hd : i = 0 ∨ d = 0) :
-    ∃ m ∈ labels i d, ∃ u, Listed m u ∧ bit m = bit l ∧ point u = move (offset d) (point w) := by
+private lemma locate {fold : Bool} {i : Role} {d : Fin 5} {w : Ternary.Word} {l : ℕ}
+    (hl : l ∈ labels fold i 0) (hx : Listed l w) (hd : i = 0 ∨ d = 0) :
+    ∃ m ∈ labels fold i d, ∃ u, Listed m u ∧ bit m = bit l ∧ point u = move (offset d) (point w) := by
   rcases hd with rfl|rfl
   · obtain ⟨xs,hx,hw⟩ := hx
+    have H : ∀ b : Bool, ∀ d : Fin 5, labels b 0 d = labels false 0 d := by decide
+    rw [H] at hl
     obtain ⟨⟨m,ys⟩,hm,he,eb,u,hu,eq⟩ := (center (l,xs) hx hl w hw).2 d
-    exact ⟨m,he,u,⟨ys,hm,hu⟩,eb,funext eq⟩
+    exact ⟨m,by rw [H]; exact he,u,⟨ys,hm,hu⟩,eb,funext eq⟩
   · exact ⟨l,hl,w,hx,rfl,by funext k; simp [move,offset]⟩
 
-private theorem exclusions : ∀ i j k d, allow i j k d = false → ¬(i=0 ∧ j=0 ∧ k=0) →
+private theorem exclusions : ∀ fold i j k d, allow i j k d = false → ¬(i=0 ∧ j=0 ∧ k=0) →
     ∃ a b c : Fin 5, (i=0 ∨ a=0) ∧ (j=0 ∨ b=0) ∧ (k=0 ∨ c=0) ∧
-      offset a + offset b + offset c = d ∧
-      ∀ x ∈ labels i a, ∀ y ∈ labels j b, ∀ z ∈ labels k c,
+      offset a + offset b + offset c = bend fold d ∧
+      ∀ x ∈ labels fold i a, ∀ y ∈ labels fold j b, ∀ z ∈ labels fold k c,
         crossing x y z = false ∧ ¬(x=y ∧ y=z) := by
   simp only [Prod.forall]
   decide +kernel
 
-private def initial (v : ℝ) : Supports (graph v) where
-  part := member
+private def initial (fold : Bool) (v : ℝ) : Supports (graph v) where
+  part := member fold
   test := by
     rintro i j k a b c _ _ _ ⟨l,hl,x,hx,rfl⟩ ⟨m,hm,y,hy,rfl⟩ ⟨n,hn,z,hz,rfl⟩ h
     change S2 (bit l) (bit m) (bit n) ∧
-      ∀ t, C3 (move a (point x) t) (move b (point y) t) (move c (point z) t) at h
+      ∀ t, C3 (move (bend fold a) (point x) t) (move (bend fold b) (point y) t)
+        (move (bend fold c) (point z) t) at h
+    have sum : bend fold (a+b+c) = bend fold a+bend fold b+bend fold c := by
+      cases fold <;> simp [bend]
+      abel
     by_cases ht : i=0 ∧ j=0 ∧ k=0
     · obtain ⟨rfl,rfl,rfl⟩ := ht
-      have plane {i w} (hl : i ∈ labels 0 0) (hw : Listed i w) : point w 0 = 0 := by
+      have plane {i w} (hl : i ∈ labels fold 0 0) (hw : Listed i w) : point w 0 = 0 := by
         obtain ⟨xs,hi,hx⟩ := hw
+        rw [show labels fold 0 0 = labels false 0 0 by cases fold <;> rfl] at hl
         exact (center (i,xs) hi hl w hx).1
-      simpa [allow,banned,move,C3,plane hl hx,plane hm hy,plane hn hz] using h.2 0
+      have e : (bend fold (a+b+c)).1=0 := by
+        rw [sum]
+        simpa [move,C3,plane hl hx,plane hm hy,plane hn hz] using h.2 0
+      have e' : a+b+c ≠ (1,1) := by
+        intro eq
+        rw [eq] at e
+        cases fold <;> contradiction
+      simpa [allow,banned] using e'
     by_contra! bad
-    obtain ⟨d,e,f,hd,he,hf,eq,ban⟩ := exclusions i j k (a+b+c) (by simpa using bad) ht
+    obtain ⟨d,e,f,hd,he,hf,eq,ban⟩ := exclusions fold i j k (a+b+c) (by simpa using bad) ht
     obtain ⟨u,pu,r,hr,bu,er⟩ := locate hl hx hd
     obtain ⟨w,pw,s,hs,bw,es⟩ := locate hm hy he
     obtain ⟨o,po,t,ht',bo,et⟩ := locate hn hz hf
     have hc := checked hr hs ht' (by rw [bu,bw,bo]; exact h.1)
-      (by rw [er,es,et]; exact relocate h.2 eq)
+      (by rw [er,es,et]; exact relocate h.2 (eq.trans sum))
     obtain ⟨no,ne⟩ := ban u pu w pw o po
     rw [no] at hc
     exact ne (hc.elim (by simp) (fun h => ⟨h.1,h.2.1⟩))
+
+/-- Keep both heavy colors, omitting the tips. -/
+def heavy (j : ℕ) := [j,j+1,j+10,j+11,j+12,j+13]
+def core (j : ℕ) := heavy j ++ [j+20,j+21,j+22,j+23]
+
+def bare (i : Role) :=
+  if i = 0 then [0,1]
+  else if i = 1 then core 1000 ++ heavy 1100
+  else if i = 4 then core 2000 ++ heavy 2100
+  else []
+
+def barePart (i : Role) (a : Shift) (x : Letter) :=
+  ∃ l ∈ bare i, ∃ w, Listed l w ∧ x = (bit l,move a (point w))
+
+theorem bare_test {i j k : Role} {a b c : Shift} {x y z : Letter}
+    (hx : barePart i a x) (hy : barePart j b y) (hz : barePart k c z)
+    (h : (graph 1).val.H x y z) : allow i j k (a+b+c) = true := by
+  have sub {i a x} (h : barePart i a x) : (initial false 1).part i a x := by
+    obtain ⟨l,hl,w,hw,e⟩ := h
+    exact ⟨l,(show ∀ r, ∀ t ∈ bare r, t ∈ labels false r 0 by decide +kernel) i l hl,w,hw,e⟩
+  exact (initial false 1).test (sub hx) (sub hy) (sub hz) h
 
 variable (hv : 0 < v) (V : Global cap)
 
@@ -234,12 +285,14 @@ def prices (v : ℝ) : Role → ℝ :=
   let a := 40+20*v+terminal V (12+14*v) 6
   let b := 56+32*v+terminal V (4+8*v) 2
   let c := 32+16*v+terminal V (12+8*v+terminal V (2+4*v) 1) (4+2*v)
-  ![8+2*v,S V u a,S V u c,S V w a,S V u b,S V w b]
+  ![8+2*v,S V u a,S V u c,S V w a,S V u b,S V w b,S V u b]
 
 /-- Without the extra tips the second set of endpoints adds independently. -/
 private lemma ordinary_bounds (j : ℕ) (hj : j = 1000 ∨ j = 2000) :
     Bound V (frame hv) (ordinary j false) (48+40*v+terminal V (8+12*v) 4) ∧
-    Bound V (frame hv) (ordinary j true) (32+16*v+2*terminal V (8+12*v) 4) := by
+    Bound V (frame hv) (ordinary j true) (32+16*v+2*terminal V (8+12*v) 4) ∧
+    Bound V (frame hv) (plain j) (64+64*v) ∧
+    Bound V (frame hv) (reverse j) (48+40*v+terminal V (8+12*v) 4) := by
   have s := together hv V (i := j) (j := j+1) (by decide : 0 < 32) (by decide : 0 < 16)
     (by rw [Words.sizes]; rcases hj with rfl|rfl <;> unfold Fits Seven.sumModel <;> decide +kernel)
   have x := together hv V (i := j+20) (j := j+21) (by decide : 0 < 8) (by decide : 0 < 12)
@@ -268,7 +321,21 @@ private lemma ordinary_bounds (j : ℕ) (hj : j = 1000 ∨ j = 2000) :
     (by rcases hj with rfl|rfl <;> unfold Fits Seven.sumModel <;> decide +kernel)
   rw [show 32+16*v+(8+12*v)+(8+12*v) = 48+40*v by ring] at a
   rw [add_assoc (32+16*v),← two_mul] at b
-  exact ⟨a,b⟩
+  have p := together hv V (i := j+10) (j := j+11) (by decide : 0 < 8) (by decide : 0 < 12)
+    (by rw [Words.sizes]; rcases hj with rfl|rfl <;> unfold Fits Seven.sumModel <;> decide +kernel)
+  have q := together hv V (i := j+12) (j := j+13) (by decide : 0 < 8) (by decide : 0 < 12)
+    (by rw [Words.sizes]; rcases hj with rfl|rfl <;> unfold Fits Seven.sumModel <;> decide +kernel)
+  norm_num at p q
+  have pq := add hv V p q (by positivity) (by positivity)
+    (by rcases hj with rfl|rfl <;> unfold Fits Seven.sumModel <;> decide +kernel)
+  have g := add hv V s₂ pq (by positivity) (by positivity)
+    (by rcases hj with rfl|rfl <;> unfold Fits Seven.sumModel <;> decide +kernel)
+  have h := add hv V s₃ pq (by positivity) (by positivity)
+    (by rcases hj with rfl|rfl <;> unfold Fits Seven.sumModel <;> decide +kernel)
+  rw [show 32+16*v+(8+12*v)+(8+12*v)+(8+12*v+(8+12*v)) = 64+64*v by ring] at g
+  rw [show 32+16*v+terminal V (8+12*v) 4+(8+12*v+(8+12*v)) =
+    48+40*v+terminal V (8+12*v) 4 by ring] at h
+  exact ⟨a,b,g,h⟩
 
 /-- Each of the two outer heavy colors contains its own inner terminal. -/
 private lemma nested_bound :
@@ -300,9 +367,19 @@ private lemma nested_bound :
   exact add hv V s m (by positivity) (terminal_pos V h)
     (by unfold Fits Seven.sumModel; decide +kernel)
 
-private theorem tree (i : Role) : Bound V (frame hv) (labels i 0) (prices V v i) := by
-  obtain ⟨u,w⟩ := ordinary_bounds hv V 1000 (.inl rfl)
-  obtain ⟨u',w'⟩ := ordinary_bounds hv V 2000 (.inr rfl)
+def folded (v : ℝ) : Role → ℝ :=
+  let u := 64+64*v
+  let w := 48+40*v+terminal V (8+12*v) 4
+  let b := 56+32*v+terminal V (4+8*v) 2
+  let c := 32+16*v+terminal V (12+8*v+terminal V (2+4*v) 1) (4+2*v)
+  ![8+2*v,S V u c,S V w c,S V w c,S V u b,S V w b,S V w b]
+
+def quoteAt (fold : Bool) (v : ℝ) := if fold then folded V v else prices V v
+
+private theorem tree (fold : Bool) (i : Role) :
+    Bound V (frame hv) (labels fold i 0) (quoteAt V fold v i) := by
+  obtain ⟨u,w,p,r⟩ := ordinary_bounds hv V 1000 (.inl rfl)
+  obtain ⟨u',w',p',r'⟩ := ordinary_bounds hv V 2000 (.inr rfl)
   have c := nested_bound hv V
   have d := together hv V (i := 0) (j := 1) (by decide : 0 < 8) (by decide : 0 < 2)
     (by rw [Words.sizes]; unfold Fits Seven.sumModel; decide +kernel)
@@ -324,7 +401,8 @@ private theorem tree (i : Role) : Bound V (frame hv) (labels i 0) (prices V v i)
   have hz : 0 < terminal V (8+12*v) 4 := terminal_pos V (by positivity)
   have hu : 0 < 48+40*v+terminal V (8+12*v) 4 := by positivity
   have hw : 0 < 32+16*v+2*terminal V (8+12*v) 4 := by positivity
-  fin_cases i
+  have hp : 0 < 64+64*v := by positivity
+  cases fold <;> fin_cases i
   · exact d
   · exact two_node ordered hu
       (by change Fits crossing _ _; unfold Fits ordered S2; decide +kernel) u a
@@ -336,34 +414,70 @@ private theorem tree (i : Role) : Bound V (frame hv) (labels i 0) (prices V v i)
       (by change Fits crossing _ _; unfold Fits ordered S2; decide +kernel) u' b
   · exact two_node ordered hw
       (by change Fits crossing _ _; unfold Fits ordered S2; decide +kernel) w' b
+  · exact two_node ordered hu
+      (by change Fits crossing _ _; unfold Fits ordered S2; decide +kernel) u' b
+
+  · exact d
+  · exact two_node ordered hp
+      (by change Fits crossing _ _; unfold Fits ordered S2; decide +kernel) p c
+  · exact two_node ordered hu
+      (by change Fits crossing _ _; unfold Fits ordered S2; decide +kernel) u c
+  · exact two_node ordered hu
+      (by change Fits crossing _ _; unfold Fits ordered S2; decide +kernel) r c
+  · exact two_node ordered hp
+      (by change Fits crossing _ _; unfold Fits ordered S2; decide +kernel) p' b
+  · exact two_node ordered hu
+      (by change Fits crossing _ _; unfold Fits ordered S2; decide +kernel) r' b
+  · exact two_node ordered hu
+      (by change Fits crossing _ _; unfold Fits ordered S2; decide +kernel) u' b
 
 include hv in
-theorem start : ∃ R : Supports (graph v), Priced R V (prices V v) := by
-  refine ⟨initial v,?_⟩
+private theorem initial_priced (fold : Bool) :
+    Priced (initial fold v) V (quoteAt V fold v) := by
   intro i a
-  obtain ⟨W,h⟩ := tree hv V i
-  have hpos : 0 < prices V v i := by
+  obtain ⟨W,h⟩ := tree hv V fold i
+  have hpos : 0 < quoteAt V fold v i := by
     have hx : 0 < terminal V (12+14*v) 6 := terminal_pos V (by positivity)
     have hy : 0 < terminal V (4+8*v) 2 := terminal_pos V (by positivity)
     have hi : 0 < terminal V (2+4*v) 1 := terminal_pos V (by positivity)
     have hz : 0 < terminal V (12+8*v+terminal V (2+4*v) 1) (4+2*v) :=
       terminal_pos V (by positivity)
-    fin_cases i <;> simp [prices]
+    cases fold <;> fin_cases i <;> simp [quoteAt,prices,folded]
     all_goals first | positivity | apply sp; positivity
-  refine ⟨hpos,W.graph,h,⟨fun j => (bit (W.word j).1,move a (point (W.word j).2)),
+  let t := bend fold a
+  refine ⟨hpos,W.graph,h,⟨fun j => (bit (W.word j).1,move t (point (W.word j).2)),
     ?_,?_,fun _ => rfl⟩⟩
   · intro j
     obtain ⟨xs,hxs,hw⟩ := W.listed j
     obtain ⟨e,m⟩ := untag hxs hw
     exact ⟨_,W.tags j,_,m,by rw [e]; rfl⟩
   · intro j k l he
-    have h' := relocate (a := a) (b := a) (c := a)
+    have h' := relocate (a := t) (b := t) (c := t)
       (x := point (W.word j).2) (y := point (W.word k).2) (z := point (W.word l).2) he.2
-      (show (0:Shift)+0+0 = a+a+a from (show ∀ b : Shift, 0+0+0=b+b+b by
-        simp only [Prod.forall]; decide) a)
+      (show (0:Shift)+0+0 = t+t+t from (show ∀ b : Shift, 0+0+0=b+b+b by
+        simp only [Prod.forall]; decide) t)
     refine ⟨he.1,?_⟩
     change ∀ t, C3 (point (W.word j).2 t) (point (W.word k).2 t) (point (W.word l).2 t)
     simpa only [move,Prod.fst_zero,Prod.snd_zero,ite_self,add_zero] using h'
+
+include hv in
+theorem start : ∃ R : Supports (graph v), Priced R V (prices V v) :=
+  ⟨_,initial_priced hv V false⟩
+
+/-- The folded construction leaves the first digit free. -/
+def layer (x : Letter) :=
+  ∃ r ∈ leaves, (r.1 < 2 ∨ 1000 ≤ r.1) ∧ bit r.1 = x.1 ∧
+    ∃ w ∈ r.2, ∀ i : Fin 5, digit w i.succ.castSucc = x.2 i.succ
+
+include hv in
+theorem folded_start : ∃ R : Supports (graph v), Priced R V (folded V v) ∧
+    ∀ i a x, R.part i a x → layer x := by
+  refine ⟨initial true v,initial_priced hv V true,?_⟩
+  rintro i a _ ⟨l,hl,w,⟨xs,hx,hw⟩,rfl⟩
+  refine ⟨(l,xs),hx,?_,rfl,w,hw,?_⟩
+  · exact (show ∀ j, ∀ k ∈ labels true j 0, k < 2 ∨ 1000 ≤ k by decide +kernel) i l hl
+  · intro t
+    simp [move,bend,point]
 
 theorem cost (t : Contact V) :
     V.val (graph t.v) ≤ capacity C3 ^ 6 / t.y := by

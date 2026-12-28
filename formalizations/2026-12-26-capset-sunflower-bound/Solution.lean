@@ -5,18 +5,23 @@ public import Shannon
 namespace Shannon
 local notation "Θ" => capacity
 
-theorem sunflower_record : 1.583327504033067762 < Θ S2 :=
+/-- A strict lower bound for the sunflower capacity. -/
+theorem sunflower_record : 1.5854705059680133164284897691985347436064 < Θ S2 :=
   Flower.record
 
-theorem capset_record : 2.244056151501889891 < Θ C3 :=
+/-- A strict lower bound for the capset capacity. -/
+theorem capset_record : 2.2442315364859011928714343900240141106912 < Θ C3 :=
   Axial.record
 
+/-- Apply the seven-coordinate construction at the sunflower capacity. -/
 theorem capset_transfer : 192 * Θ S2 - 32 + 6 / (Θ S2 - 1) ≤ Θ C3 ^ 7 :=
   CapFull.transfer _ Adm.sunflower_floor le_rfl
 
-theorem admissible_two_record : 1.92670555070096 < Θ (Ak 2) :=
+/-- A strict lower bound for the two-arm admissible capacity. -/
+theorem admissible_two_record : 1.928068742663274760795450236140 < Θ (Ak 2) :=
   Adm.Partition.record
 
+/-- Three or more nonzero letters suffice to attain capacity two. -/
 theorem admissible (n : ℕ) (hn : 3 ≤ n) : Θ (Ak n) = 2 :=
   capacity_Ak_eq_two n hn
 

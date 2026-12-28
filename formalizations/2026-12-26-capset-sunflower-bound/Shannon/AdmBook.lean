@@ -20,17 +20,17 @@ structure Ref where
   off : ℕ
 
 structure Book where
-  refs : Array Ref
+  refs : List Ref
   anchor : Hint
 
 def Book.hints (s : Book) : Hint :=
-  s.anchor.map fun n => min Tangent.scale (max (10^10) n)
+  s.anchor.map fun n => min Tangent.scale (max (10^11) n)
 
 def Book.dirs (s : Book) := s.refs.filter fun r => r.p.a == 0
 
 def Book.keys (s : Book) : List Slot :=
-  (s.refs.toList.flatMap fun r => r.p.slots).filter fun r =>
-    decide (usable r ∧ (fraction r).2 ≤ 10^6)
+  (s.refs.flatMap fun r => r.p.slots).filter fun r =>
+    decide (usable r ∧ (fraction r).2 ≤ 10^9)
 
 noncomputable section
 def market (V : Global adm) (s : Book) (f : Family) : ℕ → ℝ
@@ -40,11 +40,15 @@ def market (V : Global adm) (s : Book) (f : Family) : ℕ → ℝ
   | i+3 => (s.keys[i]?.map (amount f)).getD 1
 
 def offset (s : Book) (x : ℕ → ℝ) (i : ℕ) :=
-  Real.log (x i) - Real.log ((s.hints[i]?.getD Tangent.scale:ℝ) / Tangent.scale)
+  Real.log (x i) - Real.log (((lookup s.hints i).getD Tangent.scale:ℝ) / Tangent.scale)
 
+/-- Signed and directional contacts occupy the first three variables and
+one variable for every active slot. Additional contacts can use any bounded
+tail. For instance `AdmFourMarket` appends the coordinates on the even class. -/
 structure Live (V : Global adm) (s : Book) (y : ℕ → ℝ) (f : Family) : Prop where
   hf : Realized V f
-  eq : y = offset s (market V s f)
+  eq : ∀ i, i < s.keys.length + 3 → y i = offset s (market V s f) i
+  tail : ∀ i, s.keys.length + 3 ≤ i → |y i| ≤ (Tangent.radius : ℝ)
 
 variable {V : Global adm} {s : Book} {y : ℕ → ℝ} {f : Family}
 
@@ -79,17 +83,17 @@ lemma Live.range (h : Live V s y f) (r : Slot) (hr : r ∈ s.keys) :
     amount f r ∈ Set.Ioc (0:ℝ) 1 ∧ ((fraction r).1:ℝ)/(fraction r).2 ≤ amount f r :=
   signed_range h.hf r (of_decide_eq_true (List.mem_filter.mp hr).2).1
 
-lemma Live.limits (h : Live V s y f) (i) : market V s f i ∈ Set.Icc (1/10^6:ℝ) 1 := by
+lemma Live.limits (h : Live V s y f) (i) : market V s f i ∈ Set.Icc (1/10^9:ℝ) 1 := by
   have ha := (endpointLaws V).slope_lower
   match i with
-  | 0 => exact ⟨by change 1/10^6 ≤ lam V; linarith,(endpointLaws V).slope_upper⟩
+  | 0 => exact ⟨by change 1/10^9 ≤ lam V; linarith,(endpointLaws V).slope_upper⟩
   | 1 =>
-    change 1/10^6 ≤ nu V ∧ nu V ≤ 1
+    change 1/10^9 ≤ nu V ∧ nu V ≤ 1
     constructor <;> linarith [lam_le V,nu_upper V,capacity_Ak_le_two 2]
   | 2 =>
     have hc : 1 ≤ capacity (Ak 2) := by linarith [baseline]
     refine ⟨?_,inv_le_one_of_one_le₀ hc⟩
-    change 1/10^6 ≤ (capacity (Ak 2))⁻¹
+    change 1/10^9 ≤ (capacity (Ak 2))⁻¹
     rw [← one_div]
     exact one_div_le_one_div_of_le (by linarith) (by linarith [capacity_Ak_le_two 2])
   | i+3 =>
@@ -111,47 +115,62 @@ lemma Live.limits (h : Live V s y f) (i) : market V s f i ∈ Set.Icc (1/10^6:�
 
 open Tangent in
 lemma reference (s : Book) (i : ℕ) :
-    ((s.hints[i]?.getD scale:ℝ) / scale) ∈ Set.Icc (1/10^6:ℝ) 1 := by
-  simp only [Book.hints,Array.getElem?_map]
+    (((lookup s.hints i).getD scale:ℝ) / scale) ∈ Set.Icc (1/10^9:ℝ) 1 := by
+  simp only [lookup_eq,Book.hints,List.getElem?_map]
   cases h : s.anchor[i]? with
   | none => norm_num [scale]
   | some a =>
-    have lo : 10^10 ≤ min scale (max (10^10) a) :=
+    have lo : 10^11 ≤ min scale (max (10^11) a) :=
       le_min (by norm_num [scale]) (le_max_left _ _)
-    have hi : min scale (max (10^10) a) ≤ scale := min_le_left _ _
+    have hi : min scale (max (10^11) a) ≤ scale := min_le_left _ _
     simp only [Option.map_some,Option.getD_some,Set.mem_Icc]
     constructor
-    · apply (show (1:ℝ)/10^6 = (↑(10^10:ℕ) : ℝ)/scale by norm_num [scale]).le.trans
+    · apply (show (1:ℝ)/10^9 = (↑(10^11:ℕ) : ℝ)/scale by norm_num [scale]).le.trans
       exact div_le_div_of_nonneg_right (Nat.cast_le.mpr lo) (by positivity)
     · exact (div_le_one Price.scale_pos).mpr (Nat.cast_le.mpr hi)
 
+/-- A bounded extension preserves every signed and directional lookup. -/
+lemma Live.extend (s : Book) (hf : Realized V f) {z : ℕ → ℝ} (hz : Box z) :
+    Live V s (fun i => if i < s.keys.length + 3 then offset s (market V s f) i else z i) f :=
+  ⟨hf,fun _ hi => ite_eq_left hi,fun i hi => by rw [ite_eq_right (not_lt.mpr hi)]; exact hz i⟩
+
 lemma Live.box (h : Live V s y f) : Box y := by
-  rw [h.eq]
   intro i
-  exact Tangent.log_gap (h.limits i) (reference s i) (by norm_num)
-    (by norm_num [Tangent.radius])
+  rcases lt_or_ge i (s.keys.length + 3) with hi|hi
+  · rw [h.eq i hi]
+    exact Tangent.log_gap (h.limits i) (reference s i) (by norm_num)
+      (by norm_num [Tangent.radius])
+  exact h.tail i hi
 
 lemma Live.pos (h : Live V s y f) (i) : 0 < market V s f i :=
   lt_of_lt_of_le (by norm_num) (h.limits i).1
 
-lemma Live.var (h : Live V s y f) (i : ℕ) : OK y (atVar s.hints i) (market V s f i) :=
-  ⟨(h.pos i).le,fun _ => Tangent.Price.valid_direct (h.pos i) (by rw [h.eq]; rfl)⟩
-
-lemma Live.inv (h : Live V s y f) (i : ℕ) : OK y (atInv s.hints i) (market V s f i)⁻¹ := by
-  refine ⟨(inv_pos.mpr (h.pos i)).le,fun _ =>
-    Tangent.Price.valid_inverse (h.pos i) ?_ (by rw [h.eq]; rfl)⟩
-  have hp := (reference s i).1
-  have hu := (div_le_div_iff₀ (by norm_num : (0:ℝ) < 10^6) Tangent.Price.scale_pos).mp hp
+/-- Direct and inverse prices at a positive coordinate use the same anchor. -/
+lemma Book.input (s : Book) {x : ℕ → ℝ} (i : ℕ) (hp : 0 < x i) (he : y i = offset s x i) :
+    OK y (atVar s.hints i) (x i) ∧ OK y (atInv s.hints i) (x i)⁻¹ := by
+  refine ⟨⟨hp.le,fun _ => Tangent.Price.valid_direct hp (by rw [he]; rfl)⟩,
+    (inv_pos.mpr hp).le,fun _ => Tangent.Price.valid_inverse hp ?_ (by rw [he]; rfl)⟩
+  have h := (reference s i).1
+  have hu := (div_le_div_iff₀ (by norm_num : (0:ℝ) < 10^9) Tangent.Price.scale_pos).mp h
   apply Nat.pos_of_ne_zero
   intro hn
   simp only [hn,Nat.cast_zero,zero_mul,one_mul] at hu
   exact not_le.mpr Tangent.Price.scale_pos hu
 
+lemma Live.var (h : Live V s y f) (i : ℕ) (hi : i < s.keys.length + 3 := by omega) :
+    OK y (atVar s.hints i) (market V s f i) :=
+  (s.input i (h.pos i) (h.eq i hi)).1
+
+lemma Live.inv (h : Live V s y f) (i : ℕ) (hi : i < s.keys.length + 3 := by omega) :
+    OK y (atInv s.hints i) (market V s f i)⁻¹ :=
+  (s.input i (h.pos i) (h.eq i hi)).2
+
 lemma Live.slot (h : Live V s y f) {k : ℕ} {r : Slot} (hs : s.keys[k]? = some r) :
     OK y (atVar s.hints (k+3)) (amount f r) ∧ OK y (atInv s.hints (k+3)) (amount f r)⁻¹ := by
   have hd : market V s f (k+3) = amount f r := by rw [market,hs]; rfl
+  obtain ⟨hk,_⟩ := List.getElem?_eq_some_iff.mp hs
   rw [← hd]
-  exact ⟨h.var _,h.inv _⟩
+  exact s.input _ (h.pos _) (h.eq _ (Nat.add_lt_add_right hk 3))
 
 end
 end Shannon.Adm.Partition

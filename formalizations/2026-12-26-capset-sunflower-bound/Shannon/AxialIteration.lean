@@ -7,7 +7,7 @@ public import Shannon.AxialBase
 /-!
 # Iterating the two directions
 
-Keep separate prices for all five arms along a finite prefix. For the
+Keep separate prices for all six arms along a finite prefix. For the
 continuation, both directions can use the same contact. Restricting to
 the two arms with all the exclusions then gives a common residual
 estimate by adding the inequalities for the two opposite orders.
@@ -41,15 +41,16 @@ theorem Fit.step (u : Fit V h p) (x y : Contact V) :
   rw [x.bill,y.bill,one_div,one_div,← mul_assoc,← mul_inv,← div_eq_inv_mul]
   exact div_le_div_of_nonneg_right hG (mul_pos x.yp y.yp).le
 
-private def restrict : Role → Role := ![0,1,1,1,4,4]
+def restrict : Role → Role := ![0,1,1,1,4,4,4]
+
+lemma allow_restrict : ∀ i j k d, allow (restrict i) (restrict j) (restrict k) d = true →
+    allow i j k d = true := by
+  simp only [Prod.forall]
+  decide +kernel
 
 private theorem Fit.restrict_arms (u : Fit V h p) : Fit V h (p ∘ restrict) := by
   obtain ⟨G,R,hp,hG⟩ := u
-  have e : ∀ i j k d, allow (restrict i) (restrict j) (restrict k) d = true →
-      allow i j k d = true := by
-    simp only [Prod.forall]
-    decide +kernel
-  exact ⟨G,⟨fun i => R.part (restrict i),fun a b c h => e _ _ _ _ (R.test a b c h)⟩,
+  exact ⟨G,⟨fun i => R.part (restrict i),fun a b c h => allow_restrict _ _ _ _ (R.test a b c h)⟩,
     fun i => hp (restrict i),hG⟩
 
 def residuals (V : Global cap) : Set ℝ :=
