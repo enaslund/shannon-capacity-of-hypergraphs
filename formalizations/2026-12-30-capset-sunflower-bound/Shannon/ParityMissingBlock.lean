@@ -63,15 +63,15 @@ private theorem finite (s : Bool) (hw : ∀ i ∈ J, i < w) (hl : L ⊆ J) (hh :
       have t := slope_lower V (mul_nonneg (mul_pos hh hu).le ha.le) hd.le
       rwa [cancel] at t
 
-def next (V : Global T) (B : Block) (s : Bool) (c x y d : ℝ) :=
-  let stay := (1-B.q)^2/2
-  let cross := (1-B.q^2)/2
+def next (V : Global T) (q : ℝ) (s : Bool) (c x y d : ℝ) :=
+  let stay := (1-q)^2/2
+  let cross := (1-q^2)/2
   let u := y+c*width V
-  B.q*d + if s then cross*x+stay*u else stay*x+cross*u
+  q*d + if s then cross*x+stay*u else stay*x+cross*u
 
 theorem block (s : Bool) (X : Claim V D w B J 1 l x) (Y : Claim V D w B J 2 l y)
     (Z : Hole V D w B J L (side s) l d) :
-    Hole V D w B J L (side s) (l+1) (next V B s (B.q^l) x y d) := by
+    Hole V D w B J L (side s) (l+1) (next V B.q s (B.q^l) x y d) := by
   obtain ⟨f,hf,F⟩ := X.limit
   obtain ⟨g,hg,G⟩ := Y.limit
   obtain ⟨r,hr,R⟩ := Z.limit
@@ -101,5 +101,18 @@ theorem block (s : Bool) (X : Claim V D w B J 1 l x) (Y : Claim V D w B J 2 l y)
   filter_upwards [F,G,R,eventually_gt_atTop 0] with n a b c hn
   rw [Nat.succ_mul]
   exact finite s X.small Z.marked.inc (B.step_pos hn) a b c n
+
+theorem blocks (s : Bool) (X : Claim V D w B J 1 l x) (Y : Claim V D w B J 2 l y)
+    (Z : Hole V D w B J L (side s) l d) (n : ℕ) :
+    Hole V D w B J L (side s) (l+n) (next V (B.q^n) s (B.q^l) x y d) := by
+  induction n with
+  | zero =>
+    rw [pow_zero,show next V 1 s (B.q^l) x y d = d by unfold next; split <;> ring]
+    exact Z
+  | succ n ih =>
+    obtain ⟨u,v⟩ := X.blocks Y n
+    convert block s u v ih using 1
+    cases s <;> simp only [next,nextX,nextY,pow_succ,pow_add,ite_true,ite_false,
+      Bool.false_eq_true] <;> ring
 
 end Shannon.Parity.Hole

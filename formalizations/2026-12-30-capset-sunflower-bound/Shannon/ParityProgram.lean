@@ -13,12 +13,14 @@ Each instruction stores one odd and one even estimate. The last
 hex digit selects a pivot, a starting pair, a triangle on three or four
 sites, or a disjoint union. Tag 6 extends a residual block by a matching
 on three new positions. A pivot uses a 14-bit backward distance,
-a 6-bit position (32 denotes a block), and a 10-bit supporting line.
+a 6-bit position (63 denotes a block), and a 10-bit supporting line.
 The tag and odd pivot occupy the low 34 bits of the instruction.
 The even estimate starts at bit 34. A starting pair needs just two
 5-bit positions after its tag. A union uses two backward distances,
 one to three auxiliary contacts, then the supporting lines in
-evaluation order.
+evaluation order. At position 63 the supporting line field stores
+one less than the number of blocks. Tag 5 uses two fresh sites and a
+residual block, with the top bit selecting the ternary comparison.
 -/
 
 namespace Shannon.Axial.Masks
@@ -35,6 +37,8 @@ def second (u : ℕ) : ℕ → Entry
   | 3 => four b D (u%32) ((u >>> 5)%32) ((u >>> 10)%32) ((u >>> 15)%32) (u >>> 20)
   | 4 => splitEven b (a.get (u%16384)) (a.get ((u >>> 14)%16384))
       ((u >>> 28)%1024) ((u >>> 38)%1024) ((u >>> 48)%1024) (u >>> 58)
+  | 5 => pairedSites b D (a.get (u%16384)) ((u >>> 14)%32) ((u >>> 19)%32)
+      ((u >>> 24)%1024) ((u >>> 34)%1024) (u.testBit 44)
   | 6 => matching b D (a.get (u%16384)) ((u >>> 14)%32) ((u >>> 19)%32) ((u >>> 24)%32)
       ((u >>> 29)%1024) (u >>> 39)
   | 7 => double b (a.get (u%16384)) (a.get ((u >>> 14)%16384))
@@ -59,6 +63,7 @@ lemma second_ok (h : a.Safe (Safe b M D)) (u v : ℕ) :
   · exact three_ok b M D _ _ _ _
   · exact four_ok b M D _ _ _ _ _
   · exact (h.get _).splitEven (h.get _) _ _ _ _
+  · exact (h.get _).pairedSites _ _ _ _ _
   · exact (h.get _).matching _ _ _ _ _
   · exact (h.get _).double (h.get _) _ _ _ _ _ _
   · exact (h.get _).wide (h.get _) _ _ _ _ _ _ _ _ _ _

@@ -61,28 +61,31 @@ private lemma extend_eta (V : Global T) {x g : ℝ}
   have p := mul_nonneg hmul (show 0 ≤ x^3 by positivity)
   nlinarith only [q,u,p,e,mul_le_mul_of_nonneg_left h c]
 
+theorem persistent (h : Bound E V d v) (hd : 1 ≤ d)
+    (he : 0 ≤ η) (he' : η ≤ 1/2) (hle : η ≤ (1-1/2^(d+1))*v) (r : ℕ) :
+    ∃ g, Bound E V (r+d) g ∧ η ≤ (1-1/2^(r+d+1))*g := by
+  induction r with
+  | zero => simpa using (show ∃ g, Bound E V d g ∧ η ≤ (1-1/2^(d+1))*g from ⟨v,h,hle⟩)
+  | succ r ih =>
+    obtain ⟨g,hg,e⟩ := ih
+    let x : ℝ := 1/2^(r+d+1)
+    have hx : 0 ≤ x := by unfold x; positivity
+    have hx' : x ≤ 1/4 := by
+      unfold x
+      apply one_div_le_one_div_of_le (by norm_num)
+      exact (show (4:ℝ) = 2^2 by norm_num).le.trans
+        (pow_le_pow_right₀ (by norm_num) (by omega))
+    have hgn : 0 ≤ g := nonneg_of_mul_nonneg_right (he.trans e) (by change 0 < 1-x; linarith)
+    rw [Nat.succ_add]
+    refine ⟨_,ordinary hg,?_⟩
+    have t := extend_eta V hx hx' he' e hgn
+    rwa [show (1:ℝ)/2^((r+d).succ+1) = x/2 by
+      unfold x; rw [Nat.succ_eq_add_one,pow_succ _ (r+d+1),div_mul_eq_div_div]]
+
 theorem persist (h : Bound E V d v) (hd : 1 ≤ d)
     (he : 0 ≤ η) (he' : η ≤ 1/2) (hle : η ≤ (1-1/2^(d+1))*v) (r : ℕ) :
     Bound E V (r+d) η := by
-  have aux (r : ℕ) : ∃ g, Bound E V (r+d) g ∧ η ≤ (1-1/2^(r+d+1))*g := by
-    induction r with
-    | zero => simpa using (show ∃ g, Bound E V d g ∧ η ≤ (1-1/2^(d+1))*g from ⟨v,h,hle⟩)
-    | succ r ih =>
-      obtain ⟨g,hg,e⟩ := ih
-      let x : ℝ := 1/2^(r+d+1)
-      have hx : 0 ≤ x := by unfold x; positivity
-      have hx' : x ≤ 1/4 := by
-        unfold x
-        apply one_div_le_one_div_of_le (by norm_num)
-        exact (show (4:ℝ) = 2^2 by norm_num).le.trans
-          (pow_le_pow_right₀ (by norm_num) (by omega))
-      have hgn : 0 ≤ g := nonneg_of_mul_nonneg_right (he.trans e) (by change 0 < 1-x; linarith)
-      rw [Nat.succ_add]
-      refine ⟨_,ordinary hg,?_⟩
-      have t := extend_eta V hx hx' he' e hgn
-      rwa [show (1:ℝ)/2^((r+d).succ+1) = x/2 by
-        unfold x; rw [Nat.succ_eq_add_one,pow_succ _ (r+d+1),div_mul_eq_div_div]]
-  obtain ⟨g,hg,e⟩ := aux r
+  obtain ⟨g,hg,e⟩ := persistent h hd he he' hle r
   have hp : (0:ℝ) < 1-1/2^(r+d+1) := by
     rw [sub_pos]
     exact (div_lt_self (by norm_num) (one_lt_pow₀ (by norm_num) (by omega)))

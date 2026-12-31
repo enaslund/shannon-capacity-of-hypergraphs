@@ -91,14 +91,14 @@ lemma Factor.cost_ok (f : Factor) : M.Valid b (f.discount b) ((f.site M).fee M.V
 /-- The bits identify the actual occurrences, even for repeated factors. -/
 def decode (m n : ℕ) : Parity.Mask := (Finset.range n).filter (m.testBit ·)
 
-abbrev sites (m : ℕ) := decode m 32
+abbrev sites (m : ℕ) := decode m 63
 
-lemma mem {m i : ℕ} : i ∈ sites m ↔ i < 32 ∧ m.testBit i := by
+lemma mem {m i : ℕ} : i ∈ sites m ↔ i < 63 ∧ m.testBit i := by
   simp [sites,decode]
 
-lemma small (m : ℕ) : ∀ i ∈ sites m, i < 32 := fun _ h => (mem.mp h).1
+lemma small (m : ℕ) : ∀ i ∈ sites m, i < 63 := fun _ h => (mem.mp h).1
 
-lemma append {i : ℕ} (hi : i < 32) (m : ℕ) :
+lemma append {i : ℕ} (hi : i < 63) (m : ℕ) :
     sites (m ||| 2^i) = insert i (sites m) := by
   ext j
   rw [mem,Finset.mem_insert,mem,Nat.testBit_or,Nat.testBit_two_pow]

@@ -162,5 +162,109 @@ theorem normalized {w l : ℕ} {B : Block}
   simpa only [span,Finset.insert_union,pad,ite_eq_left pi,ite_eq_left pj,ite_eq_left pk]
     using step hn₁ hn₂ hn₃ hn hm
 
+/-! ## Two new positions
+
+The two incident edges can be joined either before or after the
+edge between the new positions. In the first case the three edges
+give a ternary quotient. In the second they give an ordered split. -/
+
+private structure PairTag where
+  a : Fin 2
+  b : Fin 2
+  r : Digit
+
+private def pairReads (u v w : PairTag) :=
+  S2 u.a v.a w.a ∧ S2 u.b v.b w.b ∧ Ak 2 u.r v.r w.r
+
+private instance (u v w : PairTag) : Decidable (pairReads u v w) := by
+  unfold pairReads S2 Ak
+  infer_instance
+
+private def duo (D : Board) (J : Mask) (i j : ℕ) :
+    Pattern (arena D (insert i (insert j J))) PairTag where
+  part u := lift D i u.a (lift D j u.b (part D J u.r))
+  reads u v w := decide (pairReads u v w)
+  test := by
+    intro u v w X Y Z a b c h
+    have s := clear_reads i h
+    refine decide_eq_true ⟨?_,?_,signs a.2.2.2.2 b.2.2.2.2 c.2.2.2.2 (clear_reads j s)⟩
+    · rw [← a.1,← b.1,← c.1]
+      exact projected (h i)
+    · rw [← a.2.2.1,← b.2.2.1,← c.2.2.1]
+      exact projected (s j)
+
+private lemma vertex (hi : i ∉ insert j J) (hj : j ∉ J)
+    (a b : Fin 2) {r : Digit} (h : Price V D J r x) :
+    (duo D J i j).Priced V [⟨a,b,r⟩] (mul a (D i).total (mul b (D j).total x)) := by
+  apply Pattern.leaf
+  exact site a hi (fun _ p => good_lift (fun _ q => q.1) p) (site b hj (fun _ z => z.1) h)
+
+def pairValue (V : Global T) (tr : Bool) (a b x y c : ℝ) :=
+  if tr then S V (K V (a*x) (b*x) (a*b*c)) y else S V (a*x+b*x) (y+a*b*c)
+
+private lemma pairStep (tr : Bool) (hi : i ∉ insert j J) (hj : j ∉ J)
+    (X : Price V D J 1 x) (Y : Price V D J 2 y) :
+    Price V D (insert i (insert j J)) 2 (pairValue V tr (D i).total (D j).total x y 1) := by
+  have A := vertex hi hj 0 1 X
+  have B := vertex hi hj 1 0 X
+  have C := vertex hi hj 0 0 (center V D J)
+  have E := vertex hi hj 1 1 Y
+  change (duo D J i j).Priced V _ ((D i).total*((D j).total*1)) at C
+  rw [← mul_assoc] at C
+  cases tr
+  · apply ((A.join B false rfl).join (E.join C false rfl) true rfl).weaken
+    rintro z ⟨t,ht,h⟩
+    have e : next t.a (next t.b t.r) = 2 := by
+      simp only [List.mem_append,List.mem_singleton] at ht
+      rcases ht with ((rfl|rfl)|(rfl|rfl)) <;> rfl
+    rw [← e]
+    exact part_lift hi ⟨h.1,h.2.1,part_lift hj h.2.2⟩
+  · apply ((A.line B C (refl _ _) rfl).join E true rfl).weaken
+    rintro z ⟨t,ht,h⟩
+    have e : next t.a (next t.b t.r) = 2 := by
+      simp only [List.mem_append,List.mem_singleton] at ht
+      rcases ht with (((rfl|rfl)|rfl)|rfl) <;> rfl
+    rw [← e]
+    exact part_lift hi ⟨h.1,h.2.1,part_lift hj h.2.2⟩
+
+private lemma pairLimit (tr : Bool) {a b c : ℝ} {f g : ℕ → ℝ}
+    (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hx : 0 < x) (hy : 0 < y)
+    (hf : Tendsto f atTop (𝓝 (x/c))) (hg : Tendsto g atTop (𝓝 (y/c))) :
+    Tendsto (fun n => pairValue V tr a b (f n) (g n) 1) atTop
+      (𝓝 (pairValue V tr a b x y c / c)) := by
+  cases tr <;> simp only [pairValue,ite_true,ite_false,Bool.false_eq_true,mul_one]
+  · apply scaled_S hc _ (scaled_add _ hc hg) (by positivity) (by positivity)
+    rw [add_div]
+    exact (scaled_mul a hf).add (scaled_mul b hf)
+  · have h : Tendsto (fun _ : ℕ => a*b) atTop (𝓝 (a*b*c/c)) := by
+      rw [mul_div_cancel_right₀ _ hc.ne']
+      exact tendsto_const_nhds
+    apply scaled_S hc (scaled_line hc (scaled_mul a hf) (scaled_mul b hf) h (by positivity)
+      (by positivity) (by positivity)) hg _ hy
+    exact lt_of_lt_of_le (mul_pos ha hx) (ternary.lower V ![_,_,_] 0)
+
+theorem pairNormalized {w l : ℕ} {B : Block} (tr : Bool)
+    (hi : i ∉ insert j J) (hj : j ∉ J) (pi : i < w) (pj : j < w)
+    (X : Claim V D w B J 1 l x) (Y : Claim V D w B J 2 l y) :
+    Claim V D w B (insert i (insert j J)) 2 l
+      (pairValue V tr (D i).total (D j).total x y (B.q^l)) := by
+  obtain ⟨f,hf,H⟩ := X.limit
+  obtain ⟨g,hg,G⟩ := Y.limit
+  have a := (D i).positive
+  have b := (D j).positive
+  have c := pow_pos B.pos l
+  have hy := Y.pos
+  refine ⟨by simpa [pi,pj] using X.small,?_,?_,_,pairLimit tr a b c X.pos hy hf hg,?_⟩
+  · unfold pairValue
+    split <;> apply Axial.sp <;> positivity
+  · intro e
+    rw [e,pow_zero]
+    exact pairStep tr hi hj (X.base e) (Y.base e)
+  filter_upwards [H,G] with n hn hm
+  have hn₁ : i ∉ insert j (span w J (l*n)) := by simpa [span,not_le.mpr pi] using hi
+  have hn₂ : j ∉ span w J (l*n) := by simp [span,hj,not_le.mpr pj]
+  simpa only [span,Finset.insert_union,pad,ite_eq_left pi,ite_eq_left pj]
+    using pairStep tr hn₁ hn₂ hn hm
+
 end Parity.Matching
 end Shannon

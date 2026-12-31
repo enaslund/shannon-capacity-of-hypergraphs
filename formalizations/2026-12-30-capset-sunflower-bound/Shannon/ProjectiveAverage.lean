@@ -51,7 +51,7 @@ private lemma project_vectors {x : Label (ι → F)} (hx : distinct x) (u : Labe
 
 variable [Fintype D]
 
-private lemma chance {x : Label (ι → F)} (hx : distinct x) (u : Label D) :
+lemma chance {x : Label (ι → F)} (hx : distinct x) (u : Label D) :
     (𝔼 f : (ι → F) →ₗ[F] D, ind (Prod.map f f x = u)) = 1 / (Fintype.card D : ℝ)^2 := by
   let s (f : (ι → F) →ₗ[F] D) : Label D := Prod.map f f x
   let N (y : Label D) := ∑ f : (ι → F) →ₗ[F] D, ind (s f = y)

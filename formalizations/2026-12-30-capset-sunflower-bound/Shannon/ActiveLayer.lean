@@ -28,14 +28,14 @@ variable {ι β : Type} [Fintype ι] [DecidableEq ι]
 def spaces (x : Word ι) (i : ι) : Flag (ι → F) :=
   (coordinate (ones x),adjoin (coordinate (ones x)) (axis i))
 
-private lemma dims {x : Word ι} {i : ι} {r : ℕ}
+lemma dims {x : Word ι} {i : ι} {r : ℕ}
     (hx : ∀ t, x t = 2 ↔ t = i) (hr : (ones x).card = r) : Dims r (spaces x i) := by
   refine ⟨le_sup_left,(coordinate_rank _).trans hr,?_⟩
   have absent : i ∉ ones x := by simp [ones,(hx i).mpr rfl]
   change Module.finrank F (adjoin (coordinate (ones x)) (axis i)) = _
   rw [adjoin_axis,coordinate_rank,Finset.card_insert_of_notMem absent,hr]
 
-private lemma edge {x y z : Word ι} {i j l : ι}
+lemma edge {x y z : Word ι} {i j l : ι}
     (hx : ∀ t, x t = 2 ↔ t = i) (hy : ∀ t, y t = 2 ↔ t = j)
     (hz : ∀ t, z t = 2 ↔ t = l) (line : ∀ t, C3 (x t) (y t) (z t))
     (hne : x ≠ y) (rx : (ones x).card = (ones y).card) (ry : (ones y).card = (ones z).card) :

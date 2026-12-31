@@ -95,12 +95,12 @@ private lemma union_price (x y : Contact V) (a : Shift) (i : Fin 7) {k : ℝ}
   simp only [host,Binary.sun,Weighted.sun,pos]
   split <;> simp [Real.coe_toNNReal _ hx.le]
 
-private theorem quoted (x y s : Contact V) (t : TritContact V)
+private theorem quoted (x y s : Contact V)
     (A : ∀ i, Has V (host G) (fun z => Base.slice (pieces i) (L.read z))
       (![r,b,c,4,m,4,w] i)) (a : Shift) :
     Has V (host (bitGraph x.v y.v G)) (block x.v y.v R true 3 a [4,5])
-      (value s t r (b+c) m (4*x.v) (w*x.v)) := by
-  refine restored s t _ (union L x.v y.v a) ?_ ?_ ?_
+      (value s r b c m (4*x.v) (w*x.v)) := by
+  refine restored s _ (union L x.v y.v a) ?_ ?_ ?_
   · rintro i j k _ _ _ ⟨z,hz,rfl⟩ ⟨u,hu,rfl⟩ ⟨v,hv,rfl⟩ e
     exact project hz hu hv e.1 (L.reads _ _ _ (L.weak _ _ _ _ e.2.2))
   · rintro i _ ⟨z,hz,rfl⟩
@@ -116,10 +116,10 @@ private theorem quoted (x y s : Contact V) (t : TritContact V)
 
 theorem fit (hp : Priced R V p) (hc : V.val G ≤ h)
     (A : ∀ i, Has V (host G) (fun z => Base.slice (pieces i) (L.read z))
-      (![r,b,c,4,m,4,w] i)) (x y s : Contact V) (t : TritContact V) :
+      (![r,b,c,4,m,4,w] i)) (x y s : Contact V) :
     Fit V (h/(x.y*y.y)) (Step.priceWith V x.v y.v p
-      (value s t r (b+c) m (4*x.v) (w*x.v))) := by
-  refine ⟨_,_,Step.promoted x.v y.v R x.vp y.vp hp (quoted L x y s t A),?_⟩
+      (value s r b c m (4*x.v) (w*x.v))) := by
+  refine ⟨_,_,Step.promoted x.v y.v R x.vp y.vp hp (quoted L x y s A),?_⟩
   rw [Step.bitGraph,V.multiply (Binary.sun x.v) (Signed.product (Binary.sun y.v) G) _ rfl,
     V.multiply (Binary.sun y.v) G (Signed.product (Binary.sun y.v) G) rfl]
   change Binary.s V x.v * (Binary.s V y.v * V.val G) ≤ _

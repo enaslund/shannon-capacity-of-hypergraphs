@@ -31,7 +31,7 @@ def fromPath (r : Record) (s : Path) : Axes.State :=
 
 def finishPairs (r : Record) (s : Path) (pairs : List Axes.Round) :=
   if ready r && s.readyAt r && s.even then
-    Axes.finish b (fromPath D r s) pairs * discount b D r.x.bits 32
+    Axes.finish b (fromPath D r s) pairs * discount b D r.x.bits 63
   else N 1
 
 def paired (l route : List ℕ) (pairs : List Axes.Round) :=
@@ -58,7 +58,7 @@ lemma finishPairs_ok (h : Safe b M D r) (g : s.Safe b M D) (pairs : List Axes.Ro
     rw [he] at Z
     have t := Parity.Shift.beginPairs X Z Y
     let cost := Parity.bill M.V (board M D) (sites r.x.bits)
-    have inv : M.Valid b (discount b D r.x.bits 32) cost⁻¹ := discount_ok b M D _ _
+    have inv : M.Valid b (discount b D r.x.bits 63) cost⁻¹ := discount_ok b M D _ _
     have hp : 0 < cost := inv_pos.mp inv.pos
     have p : M.Valid b (N 1) (cost / cost) := by rw [div_self hp.ne']; exact M.one b
     have H : Axes.Sound b M cost (fromPath D r s) cost

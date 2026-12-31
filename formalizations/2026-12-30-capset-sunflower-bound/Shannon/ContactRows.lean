@@ -42,7 +42,7 @@ def price : LocalRow → Price
   | .hiX i => X b i
   | .cap i => support b i (N 2) (N 1) * Price.inverse (ref b) 3
   | .tail i => rest i * ratio b i * Price.inverse (ref b) 2 + Y b i ^ 2
-  | .point i => support b i (N 1) (Price.direct (ref b) 0) *
+  | .point i => support b (pointIndex i) (N 1) (Price.direct (ref b) 0) *
       Price.inverse (ref b) 0 * Price.fixed 1 2
   | .contact i j => support b j (X b i) (Y b i)
   | .slope i => line b 2 (X b i) (Y b i)
@@ -106,9 +106,15 @@ theorem valid (M : Market) (r : LocalRow) : M.Valid b (price b r) 1 := by
     have h : M.Valid b (Price.inverse (ref b) 0) M.q⁻¹ := M.inverse b 0
     have p : M.Valid b (Price.fixed 1 2) (1/2) := by
       simpa using M.fixed b (by decide : 0 < 1) (by decide : 0 < 2)
-    apply ((((M.one b).support (M.pointCost b) i).mul h).mul p).mono
-    rw [← div_eq_mul_inv]
-    linarith only [(div_le_iff₀ (M.pointCost b).pos).mpr M.bound]
+    let j := pointIndex i
+    have e := (((M.weight b j).mul (M.ix b j)).mul (M.one b)).add
+      (((M.other b j).mul (M.iy b j)).mul (M.pointCost b))
+    apply ((e.mul h).mul p).mono
+    have r := M.bound i
+    change (M.t j).left + (M.t j).right * M.q ≤ _ at r
+    rw [Contact.left,Contact.right,div_eq_mul_inv,div_eq_mul_inv] at r
+    rw [mul_one,← div_eq_mul_inv]
+    linarith only [(div_le_iff₀ (M.pointCost b).pos).mpr r]
   | contact i j => exact ((M.x b i).support (M.y b i) j).mono (M.t i).unit.le
   | slope i => exact (line_ok b M 2 (M.x b i) (M.y b i)).mono (M.t i).unit.le
   | pair i =>

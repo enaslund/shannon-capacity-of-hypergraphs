@@ -46,6 +46,6 @@ def S2 : Weak (Fin 2) := fun a b c => a.val + b.val + c.val ≠ 2
 theorem sunflower_record : 1.58627520998283678947690703086481 < Θ S2 := sorry
 
 /-- Strict lower bound for capset capacity. -/
-theorem capset_record : 2.24539135 < Θ C3 := sorry
+theorem capset_record : 2.24540 < Θ C3 := sorry
 
 end Shannon

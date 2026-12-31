@@ -6,6 +6,7 @@ public import Shannon.ContactRows
 public import Shannon.ParityPairs
 public import Shannon.WaveRows
 public import Shannon.WaveScore
+public import Shannon.SignedSlope
 public import Shannon.BillChange
 public import Shannon.Subtotal
 
@@ -38,7 +39,8 @@ inductive Row where
   | order (i j k l : ℕ)
   | square (i j k l p q r s : ℕ)
   | quad (i j k : ℕ) (l : Option ℕ) (p r : SectionPrice) (q s t : ℕ)
-  | score (p r : Wave.Masks.Program) (s : List ℕ) (q : Wave.Masks.Program) (u v : Wave.Lift)
+  | slope (p : Wave.Masks.Program)
+  | score (p r r₂ r₃ : Wave.Masks.Program) (s : List ℕ) (q : Wave.Masks.Program) (u v : Wave.Lift)
 
 variable (b : Book)
 
@@ -55,7 +57,8 @@ def Row.price : Row → Price
   | .order i j k l => fourRow b i j k l
   | .square i j k l p q r s => squareRow b i j k l p q r s
   | .quad i j k l p r q s t => quadRow b i j k l p r q s t
-  | .score p r s q u v => Wave.scoreRow b p r s q u v
+  | .slope p => Wave.slopeRow b p
+  | .score p r r₂ r₃ s q u v => Wave.scoreRow b p r r₂ r₃ s q u v
 
 theorem Row.valid (M : Market) (r : Row) : M.Valid b (r.price b) 1 := by
   cases r with
@@ -71,7 +74,8 @@ theorem Row.valid (M : Market) (r : Row) : M.Valid b (r.price b) 1 := by
   | order i j k l => exact fourRow_ok b M i j k l
   | square i j k l p q r s => exact squareRow_ok b M i j k l p q r s
   | quad i j k l p r q s t => exact quadRow_ok b M i j k l p r q s t
-  | score p r s q u v => exact Wave.scoreRow_ok b M p r s q u v
+  | slope p => exact Wave.slopeRow_ok b M p
+  | score p r r₂ r₃ s q u v => exact Wave.scoreRow_ok b M p r r₂ r₃ s q u v
 
 def Checked (t : Bill) := ∀ M : Market, t.Sound (M.delta b)
 

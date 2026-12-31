@@ -21,7 +21,7 @@ variable (b : Book)
 def fraction :=
   Price.fixed 50022 100000000000 +
   Price.fixed 64100282 100000000000 * Price.direct (ref b) 1 +
-  Price.fixed 96575285792 100000000000 * Price.direct (ref b) 4 +
+  Price.fixed 96575285792 100000000000 * scored b +
   Price.fixed 300278 100000000000 * ratio b 274
 
 def slope := Price.direct (ref b) 3 * fraction b * Price.fixed 1000000 8154846

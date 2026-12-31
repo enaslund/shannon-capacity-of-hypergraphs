@@ -17,17 +17,17 @@ namespace Shannon.Parity
 open Tensor Filter
 open scoped Topology
 
-variable {T : Graph} (V : Global T) (B : Block)
+variable {T : Graph} (V : Global T)
 
-def nextX (c a b : ℝ) := (1+B.q^2)/2*a + (1-B.q^2)/2*(b+c*width V)
-def nextY (c a b : ℝ) :=
-  (1-B.q^2)/2*a + (1+B.q^2)/2*b + (1-B.q)^2/2*(c*width V)
+def nextX (q c a b : ℝ) := (1+q^2)/2*a + (1-q^2)/2*(b+c*width V)
+def nextY (q c a b : ℝ) :=
+  (1-q^2)/2*a + (1+q^2)/2*b + (1-q)^2/2*(c*width V)
 
-variable {V B} {D : Board} {J : Mask} {w l : ℕ} {a b : ℝ}
+variable {V} {B : Block} {D : Board} {J : Mask} {w l : ℕ} {a b : ℝ}
 
 theorem Claim.block (X : Claim V D w B J 1 l a) (Y : Claim V D w B J 2 l b) :
-    Claim V D w B J 1 (l+1) (nextX V B (B.q^l) a b) ∧
-    Claim V D w B J 2 (l+1) (nextY V B (B.q^l) a b) := by
+    Claim V D w B J 1 (l+1) (nextX V B.q (B.q^l) a b) ∧
+    Claim V D w B J 2 (l+1) (nextY V B.q (B.q^l) a b) := by
   obtain ⟨f,hf,F⟩ := X.limit
   obtain ⟨g,hg,G⟩ := Y.limit
   let t := fun n => (1+B.step n)^n
@@ -60,5 +60,19 @@ theorem Claim.block (X : Claim V D w B J 1 l a) (Y : Claim V D w B J 2 l b) :
     rw [pow_succ]
     field_simp
     ring
+
+/-- Consecutive blocks multiply the discounts. This allows different
+orders of the finite pivots at a common total number of blocks. -/
+theorem Claim.blocks (X : Claim V D w B J 1 l a) (Y : Claim V D w B J 2 l b) (n : ℕ) :
+    Claim V D w B J 1 (l+n) (nextX V (B.q^n) (B.q^l) a b) ∧
+    Claim V D w B J 2 (l+n) (nextY V (B.q^n) (B.q^l) a b) := by
+  induction n with
+  | zero =>
+    rw [pow_zero, show nextX V 1 (B.q^l) a b = a by unfold nextX; ring,
+      show nextY V 1 (B.q^l) a b = b by unfold nextY; ring]
+    exact ⟨X,Y⟩
+  | succ n ih =>
+    convert ih.1.block ih.2 using 2 <;>
+      simp only [nextX,nextY,pow_succ,pow_add] <;> ring
 
 end Shannon.Parity

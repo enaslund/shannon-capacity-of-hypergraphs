@@ -35,21 +35,33 @@ def Valued (V : Global T) (d : ℕ) (χ : γ → Space E → Prop) (v : ℝ) : P
 abbrev Bound (E : Type) [AddCommGroup E] [Module F E] [Finite E]
     (V : Global T) (d : ℕ) (v : ℝ) : Prop := Valued (E := E) V d hit v
 
-lemma high_average (h : System (d+1) G L s) (hw : ∀ i, 0 ≤ w i) (hg : Bound E V d g) :
+def LocalValue (V : Global T) (G : Model β) (L : β → Flag E) (s : Finset β)
+    (w : β → ℝ) (χ : γ → Space E → Prop) (v : ℝ) : Prop :=
+  v * (∑ i ∈ s, w i) ≤ 𝔼 a, cost V G w (keep L s fun X => χ a X.2)
+
+lemma high_average_of (h : System (d+1) G L s) (hg : ∀ a : Form E,
+    LocalValue V G (fun i => cut a (L i)) (keep L s (fun X => hit a X.1)) w hit g) :
     (1-1/2^(d+1))*g*(∑ i ∈ s, w i) ≤ 𝔼 a, 𝔼 b, cost V G w (keep L s (High a b)) := by
   let t (a : Form E) := keep L s (fun X => hit a X.1)
   have mass : 𝔼 a, ∑ i ∈ t a, w i = (1-1/2^(d+1)) * (∑ i ∈ s, w i) :=
     mass_mean w L s (fun a X => hit a X.1) (fun _ hi => prob_hit (h.dims hi).2.1)
   rw [mul_comm _ g,mul_assoc,← mass,Finset.mul_expect]
   refine mean_le fun a => ?_
-  have hs := h.after_cut a (show t a ⊆ s from subset _ _ _) (fun _ hi => (kept.mp hi).2)
-  refine (hg hs hw).trans (mean_le fun b => cost_mono _ _ _ ?_)
+  refine (hg a).trans (mean_le fun b => cost_mono _ _ _ ?_)
   intro i hi
   obtain ⟨hi,hb⟩ := kept.mp hi
   exact kept.mpr ⟨(kept.mp hi).1,(kept.mp hi).2,hb⟩
 
+lemma high_average (h : System (d+1) G L s) (hw : ∀ i, 0 ≤ w i) (hg : Bound E V d g) :
+    (1-1/2^(d+1))*g*(∑ i ∈ s, w i) ≤ 𝔼 a, 𝔼 b, cost V G w (keep L s (High a b)) := by
+  apply high_average_of h
+  intro a
+  exact hg (h.after_cut a (subset _ _ _) (fun _ hi => (kept.mp hi).2)) hw
+
 omit [Nonempty γ] in
-lemma low_average (h : System (d+1) G L s) (hw : ∀ i, 0 ≤ w i) (hv : Valued V d χ v) :
+lemma low_average_of (h : System (d+1) G L s) (hv : ∀ a b : Form E,
+    LocalValue V G (fun i => cut b (L i))
+      (keep L s (fun X => ¬hit a X.2 ∧ hit b X.1)) w χ v) :
     ((1/2^(d+1))/2)*(1-1/2^(d+1))*v*(∑ i ∈ s, w i) ≤
       𝔼 a, 𝔼 b, 𝔼 c, cost V G w (keep L s (Low a b (χ c))) := by
   let P (a b : Form E) (X : Flag E) := ¬hit a X.2 ∧ hit b X.1
@@ -67,11 +79,18 @@ lemma low_average (h : System (d+1) G L s) (hw : ∀ i, 0 ≤ w i) (hv : Valued 
   rw [mul_comm _ v,mul_assoc,← mass]
   simp_rw [Finset.mul_expect]
   refine mean_le fun a => mean_le fun b => ?_
-  have hs := h.after_cut b (show t a b ⊆ s from subset _ _ _) (fun _ hi => (kept.mp hi).2.2)
-  refine (hv hs hw).trans (mean_le fun c => cost_mono _ _ _ ?_)
+  refine (hv a b).trans (mean_le fun c => cost_mono _ _ _ ?_)
   intro i hi
   obtain ⟨hi,hc⟩ := kept.mp hi
   exact kept.mpr ⟨(kept.mp hi).1,(kept.mp hi).2.1,(kept.mp hi).2.2,hc⟩
+
+omit [Nonempty γ] in
+lemma low_average (h : System (d+1) G L s) (hw : ∀ i, 0 ≤ w i) (hv : Valued V d χ v) :
+    ((1/2^(d+1))/2)*(1-1/2^(d+1))*v*(∑ i ∈ s, w i) ≤
+      𝔼 a, 𝔼 b, 𝔼 c, cost V G w (keep L s (Low a b (χ c))) := by
+  apply low_average_of h
+  intro a b
+  exact hv (h.after_cut b (subset _ _ _) (fun _ hi => (kept.mp hi).2.2)) hw
 
 lemma arm_average (h : System (d+1) G L s) (hw : ∀ i, 0 ≤ w i)
     (hg : Bound E V d g) (hv : Valued V d χ v) :

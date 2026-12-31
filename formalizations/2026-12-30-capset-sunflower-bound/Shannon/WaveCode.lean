@@ -61,7 +61,7 @@ def step (i k : ℕ) (r : Pair) : Price × Price :=
   | .trit _ => (N 1,N 1)
 
 def ready (i : ℕ) (r : Pair) : Prop :=
-  i < 32 ∧ r.mask.testBit i = false ∧
+  i < 63 ∧ r.mask.testBit i = false ∧
     (match D.atSite i with | .trit _ => false | _ => true) = true
 
 instance (i r) : Decidable (ready D i r) := by unfold ready; infer_instance

@@ -32,7 +32,7 @@ def byRes (p : Word ι → Prop) (a : Fin 3) : Finset (Word ι) :=
 
 def role (b : Fin 2) (x : Word ι) : Prop := if b = 0 then single x else binary x
 
-private lemma no_two (a b c : Fin 3) (h : C3 a b c) (ha : a ≠ 2) (hb : b ≠ 2)
+lemma no_two (a b c : Fin 3) (h : C3 a b c) (ha : a ≠ 2) (hb : b ≠ 2)
     (hc : c ≠ 2) : a = b :=
   (show ∀ a b c : Fin 3, C3 a b c → a ≠ 2 → b ≠ 2 → c ≠ 2 → a = b by
     unfold C3; decide) _ _ _ h ha hb hc
@@ -40,11 +40,11 @@ private lemma no_two (a b c : Fin 3) (h : C3 a b c) (ha : a ≠ 2) (hb : b ≠ 2
 variable {x y z : Word ι}
 
 omit [Fintype ι] [DecidableEq ι] in
-private lemma rot (h : (words ι).H x y z) : (words ι).H y z x :=
+lemma rot (h : (words ι).H x y z) : (words ι).H y z x :=
   fun t => (show ∀ a b c : Fin 3, C3 a b c → C3 b c a by unfold C3; decide) _ _ _ (h t)
 
 omit [Fintype ι] [DecidableEq ι] in
-private lemma swap (h : (words ι).H x y z) : (words ι).H y x z :=
+lemma swap (h : (words ι).H x y z) : (words ι).H y x z :=
   fun t => (show ∀ a b c : Fin 3, C3 a b c → C3 b a c by unfold C3; decide) _ _ _ (h t)
 
 omit [DecidableEq ι] in
@@ -53,7 +53,7 @@ theorem residue_line (h : (words ι).H x y z) : C3 (res x) (res y) (res z) := by
   rw [← Finset.sum_add_distrib,← Finset.sum_add_distrib]
   exact Finset.sum_eq_zero fun t _ => h t
 
-private lemma no_mixed (hx : binary x) (hy : binary y) (hz : single z)
+lemma no_mixed (hx : binary x) (hy : binary y) (hz : single z)
     (h : (words ι).H x y z) (e : res x = res y) : False := by
   obtain ⟨i,hi⟩ := hz
   have hs : ∑ j ∈ Finset.univ.erase i, x j = ∑ j ∈ Finset.univ.erase i, y j := by
@@ -73,7 +73,7 @@ private lemma role_line {i j k : Fin 2} (hx : role i x) (hy : role j y) (hz : ro
   · exact (no_mixed hz hx hy (rot (rot h)) (e.trans e').symm).elim
   · exact (no_mixed hx hy hz h e).elim
 
-private lemma rank_residue (hx : single x) : res x = ((ones x).card : Fin 3) + 2 := by
+lemma rank_residue (hx : single x) : res x = ((ones x).card : Fin 3) + 2 := by
   obtain ⟨i,hi⟩ := hx
   have e (t) : x t = (if x t = 1 then 1 else 0) + (if t = i then 2 else 0) := by
     simp only [←hi]
@@ -102,7 +102,7 @@ private lemma rank_close (_hx : single x) (hy : single y) (hz : single z)
   exact (Finset.card_le_card sub).trans ((Finset.card_insert_le _ _).trans
     (Nat.add_le_add_right (Finset.card_insert_le _ _) _))
 
-private lemma ranks_equal (hx : single x) (hy : single y) (hz : single z)
+lemma ranks_equal (hx : single x) (hy : single y) (hz : single z)
     (h : (words ι).H x y z) (e : res x = res y) : (ones x).card = (ones y).card := by
   rw [rank_residue hx,rank_residue hy] at e
   have he := congrArg Fin.val (add_right_cancel e)

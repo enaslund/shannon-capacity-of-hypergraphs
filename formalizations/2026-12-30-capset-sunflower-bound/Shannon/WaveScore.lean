@@ -21,19 +21,20 @@ variable (b : Book) (M : Market)
 
 open Layer.Active.Projective
 
-/-- At dimension three retain the nonlinear signed estimate.
-In higher dimensions apply the common signed supporting line. -/
-def tower (r : Program) (s : List ℕ) : ℕ → Price × Price
+/-- The first three steps have individual signed programs.
+At each later step we use the common signed supporting line. -/
+def tower (r r₂ r₃ : Program) (s : List ℕ) : ℕ → Price × Price
   | 0 => (N 1,N 4)
   | n+1 =>
-    let (a,c) := tower r s n
+    let (a,c) := tower r r₂ r₃ s n
     let t := c+a
     (Axial.line b (s[n]?.getD 0) (N (2^(n+1))) a,
-      N 4 * (if n=0 then Masks.run b r t else t + Price.direct (ref b) 1))
+      N 4 * (if n < 3 then Masks.run b (if n=0 then r else if n=1 then r₂ else r₃) t
+             else t + Price.direct (ref b) 1))
 
-lemma tower_ok (r : Program) (s : List ℕ) (n : ℕ) :
-    M.Valid b (tower b r s n).1 (pt M.V n) ∧
-    M.Valid b (tower b r s n).2 (total M.V n) := by
+lemma tower_ok (r r₂ r₃ : Program) (s : List ℕ) (n : ℕ) :
+    M.Valid b (tower b r r₂ r₃ s n).1 (pt M.V n) ∧
+    M.Valid b (tower b r r₂ r₃ s n).2 (total M.V n) := by
   have four : M.Valid b (N 4) 4 := by simpa using M.num b (by decide : 0 < 4)
   induction n with
   | zero => exact ⟨M.one b,four⟩
@@ -44,45 +45,48 @@ lemma tower_ok (r : Program) (s : List ℕ) (n : ℕ) :
     refine ⟨line_ok b M _ d h.1,four.mul ?_⟩
     have t := h.2.add h.1
     split
-    · exact Masks.run_ok b M r t
+    · exact Masks.run_ok b M _ t
     · exact (t.add (M.coeff b)).mono (by
         rw [add_comm]
         simpa using rate_line M.V one_pos t.pos)
 
-def armPrice (p r : Program) (s : List ℕ) :=
+def armPrice (p r r₂ r₃ : Program) (s : List ℕ) :=
   let g := Masks.run b p (N 2 + Price.direct (ref b) 0)
-  let f := (tower b r s 15).2 * Price.fixed 1 ((2^17)^2)
+  let f := (tower b r r₂ r₃ s 15).2 * Price.fixed 1 ((2^17)^2)
   Price.fixed 3 4 * (g * Price.fixed 1 8 + f * Price.fixed 1 8)
 
-lemma arm_ok (p r : Program) (s : List ℕ) : M.Valid b (armPrice b p r s) (arm M.V M.q) := by
+lemma arm_ok (p r r₂ r₃ : Program) (s : List ℕ) : M.Valid b (armPrice b p r r₂ r₃ s) (arm M.V M.q) := by
   have g : M.Valid b _ (gateValue M.V M.q) := Masks.run_ok b M p ((M.two b).add (M.pointCost b))
   have a : M.Valid b (Price.fixed 3 4) (3/4) := by
     simpa using M.fixed b (by decide : 0 < 3) (by decide : 0 < 4)
   have d : M.Valid b (Price.fixed 1 8) (1/8) := by
     simpa using M.fixed b (by decide : 0 < 1) (by decide : 0 < 8)
-  have f := (tower_ok b M r s 15).2.mul
+  have f := (tower_ok b M r r₂ r₃ s 15).2.mul
     (M.fixed b (by decide : 0 < 1) (by decide : 0 < (2^17)^2))
   rw [Nat.cast_one,Nat.cast_pow,Nat.cast_pow,Nat.cast_ofNat,mul_one_div] at f
   have z := a.mul ((g.mul d).add (f.mul d))
   rw [mul_one_div,mul_one_div] at z
   exact z
 
-def scoreRow (p r : Program) (s : List ℕ) (q : Program) (u v : Lift) :=
-  let a := armPrice b p r s
+def scoreRow (p r r₂ r₃ : Program) (s : List ℕ) (q : Program) (u v : Lift) :=
+  let a := armPrice b p r r₂ r₃ s
   let h := follow b u 8 (a,normalized b q 1 32 a)
   let z := follow b v 16 h
-  (z.2 + Price.fixed 9 3241 * z.1) * Price.inverse (ref b) 4
+  (Price.fixed 3 4 * z.2 + Price.fixed 3020 12483 * h.2) * Price.inverse (ref b) 4
 
-lemma scoreRow_ok (p r : Program) (s : List ℕ) (q : Program) (u v : Lift) :
-    M.Valid b (scoreRow b p r s q u v) 1 := by
-  have a := arm_ok b M p r s
+lemma scoreRow_ok (p r r₂ r₃ : Program) (s : List ℕ) (q : Program) (u v : Lift) :
+    M.Valid b (scoreRow b p r r₂ r₃ s q u v) 1 := by
+  have a := arm_ok b M p r r₂ r₃ s
   have t := normalized_ok b M q (by decide : 0 < 1) (by decide : 0 < 32) a
   rw [Nat.cast_one,Nat.cast_ofNat,← second] at t
-  have h : ValidPair b M 0 (armPrice b p r s,normalized b q 1 32 (armPrice b p r s)) := ⟨a,t⟩
-  have e := follow_ok b M v (follow_ok b M u h)
-  have g : M.Valid b (Price.fixed 9 3241) (9/3241) := by
-    simpa using M.fixed b (by decide : 0 < 9) (by decide : 0 < 3241)
-  have z := e.2.add (g.mul e.1)
+  have h : ValidPair b M 0 (armPrice b p r r₂ r₃ s,normalized b q 1 32 (armPrice b p r r₂ r₃ s)) := ⟨a,t⟩
+  have c := follow_ok b M u h
+  have e := follow_ok b M v c
+  have g : M.Valid b (Price.fixed 3 4) (3/4) := by
+    simpa using M.fixed b (by decide : 0 < 3) (by decide : 0 < 4)
+  have f : M.Valid b (Price.fixed 3020 12483) (3020/12483) := by
+    simpa using M.fixed b (by decide : 0 < 3020) (by decide : 0 < 12483)
+  have z := (g.mul e.2).add (f.mul c.2)
   exact (z.mul (M.inverse b 4)).mono (mul_inv_cancel₀ z.pos.ne').le
 
 end Shannon.Axial.Wave

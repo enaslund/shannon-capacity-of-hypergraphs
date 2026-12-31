@@ -27,17 +27,17 @@ variable {b : Book} {M : Market} {D : Table} {s : Path} {r : Record}
 
 def Path.Safe (b : Book) (M : Market) (D : Table) (s : Path) :=
   s.entry.bits ≠ 0 → ∃ L d, M.Valid b s.entry.price d ∧
-    Parity.Hole M.V (board M D) 32 D.block (sites s.entry.bits)
+    Parity.Hole M.V (board M D) 63 D.block (sites s.entry.bits)
       L (Parity.Hole.side s.even) s.entry.level d
 
 lemma Path.safe_blank : Path.Safe b M D Path.blank := by simp [Path.Safe,Path.blank,Masks.blank]
 
 variable (b D)
 
-def Path.flow (s : Path) (r : Record) :=
+def Path.flow (s : Path) (r : Record) (k : ℕ) :=
   let u := r.y.price + D.price^r.x.level*Price.direct (ref b) 5
-  D.price*s.entry.price +
-    if s.even then D.cross*r.x.price + D.extra*u else D.extra*r.x.price + D.cross*u
+  D.price^(k+1)*s.entry.price +
+    if s.even then D.cross k * r.x.price + D.extra k * u else D.extra k * r.x.price + D.cross k * u
 
 def Path.readyAt (s : Path) (r : Record) :=
   s.entry.bits == r.x.bits && s.entry.level == r.x.level
@@ -48,7 +48,7 @@ def Path.unit : Factor → Bool
 
 def Path.advance (s : Path) (r : Record) (j k : ℕ) (mark : Bool) : Path :=
   if ready r then
-    if j < 32 ∧ r.x.bits.testBit j = false then
+    if j < 63 ∧ r.x.bits.testBit j = false then
       let f := D.atSite j
       let d := f.total b
       let m := r.x.bits ||| 2^j
@@ -63,14 +63,14 @@ def Path.advance (s : Path) (r : Record) (j k : ℕ) (mark : Bool) : Path :=
             else line b k (d*r.x.price) s.entry.price⟩⟩
         else ⟨false,⟨m,n,line b k (d*r.y.price) (s.entry.price+d*D.price^n)⟩⟩
       else blank
-    else if s.readyAt r then ⟨s.even,⟨r.x.bits,r.x.level+1,s.flow b D r⟩⟩ else blank
+    else if s.readyAt r then ⟨s.even,⟨r.x.bits,r.x.level+(k+1),s.flow b D r k⟩⟩ else blank
   else blank
 
 variable {b D}
 
 lemma Path.Safe.read (g : s.Safe b M D) (e : ready r) (f : s.readyAt r) :
     ∃ L d, M.Valid b s.entry.price d ∧
-    Parity.Hole M.V (board M D) 32 D.block (sites r.x.bits)
+    Parity.Hole M.V (board M D) 63 D.block (sites r.x.bits)
       L (Parity.Hole.side s.even) r.x.level d := by
   simp only [ready,Bool.and_eq_true,bne_iff_ne,beq_iff_eq] at e
   simp only [Path.readyAt,Bool.and_eq_true,beq_iff_eq] at f
@@ -82,17 +82,17 @@ private lemma Path.unit_ok {j : ℕ} (e : Path.unit (D.atSite j)) (M : Market) :
   unfold board
   cases h : D.atSite j <;> rw [h] at e <;> first | contradiction | exact ⟨rfl,rfl⟩
 
-private lemma Path.flow_ok {x y d : ℝ} (hx : M.Valid b r.x.price x)
+private lemma Path.flow_ok (k : ℕ) {x y d : ℝ} (hx : M.Valid b r.x.price x)
     (hy : M.Valid b r.y.price y) (hd : M.Valid b s.entry.price d) :
-    M.Valid b (s.flow b D r)
-      (Parity.Hole.next M.V D.block s.even (D.block.q^r.x.level) x y d) := by
+    M.Valid b (s.flow b D r k)
+      (Parity.Hole.next M.V (D.block.q^(k+1)) s.even (D.block.q^r.x.level) x y d) := by
   have t := hy.add ((center_ok b M D r.x.level).mul (M.width b))
-  have v := (M.fixed b D.bounds.1 (D.bounds.1.trans D.bounds.2)).mul hd
+  have v := (center_ok b M D (k+1)).mul hd
   unfold flow Parity.Hole.next
   dsimp only
   split
-  · exact v.add (((cross_ok b M D).mul hx).add ((extra_ok b M D).mul t))
-  · exact v.add (((extra_ok b M D).mul hx).add ((cross_ok b M D).mul t))
+  · exact v.add (((cross_ok b M D k).mul hx).add ((extra_ok b M D k).mul t))
+  · exact v.add (((extra_ok b M D k).mul hx).add ((cross_ok b M D k).mul t))
 
 theorem Path.Safe.advance (g : s.Safe b M D) (h : Masks.Safe b M D r) (j k : ℕ) (a : Bool) :
     (s.advance b D r j k a).Safe b M D := by
@@ -154,7 +154,7 @@ theorem Path.Safe.advance (g : s.Safe b M D) (h : Masks.Safe b M D r) (j k : ℕ
     · split
       next f =>
         obtain ⟨L,d,hd,Z⟩ := g.read e f
-        exact fun _ => ⟨L,_,flow_ok hx hy hd,Parity.Hole.block s.even X Y Z⟩
+        exact fun _ => ⟨L,_,flow_ok k hx hy hd,Parity.Hole.blocks s.even X Y Z _⟩
       · exact safe_blank
   · exact safe_blank
 

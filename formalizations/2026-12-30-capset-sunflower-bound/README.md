@@ -7,7 +7,7 @@ All names below are in the namespace `Shannon`.
 | Theorem | Conclusion |
 |---|---|
 | `sunflower_record` | $\Theta(S_2)>1.58627520998283678947690703086481$ |
-| `capset_record` | $\Theta(C_3)>2.24539135$ |
+| `capset_record` | $\Theta(C_3)>2.24540$ |
 
 ## Verification
 
@@ -66,11 +66,44 @@ upper bound on the capacity gives a contradiction.
   [FlowerGeomNest](Shannon/FlowerGeomNest.lean) illustrate the finite
   constructions. [FlowerLedger](Shannon/FlowerLedger.lean) combines the
   inequalities checked in [SunCertificate](Shannon/SunCertificate.lean).
-* For capsets, [ParityPairs](Shannon/ParityPairs.lean) combines two
-  translated parity classes after deleting one word.
-  [AxialDual](Shannon/AxialDual.lean) specifies the comparisons used
-  in [AxialCertificate](Shannon/AxialCertificate.lean).
+* For capsets, [AxialDual](Shannon/AxialDual.lean) proves the validity of
+  each type of comparison. [AxialCertificate](Shannon/AxialCertificate.lean)
+  combines the verified subtotals and rules out the upper bound
+  $\Theta(C_3)\le 224540/100000$.
 
-[formalization.yaml](formalization.yaml) identifies the research sources.
-The certificates in this directory use their own selections of
-comparisons and multipliers.
+## The capset certificate
+
+The starting point is the `2026-12-30-cap-binary` construction on the
+`recursion-web-master` branch of `enaslund/lower-bounds-shannon-capacity`
+at commit `814247eb`. Its report
+gives $\Theta(C_3)>2.245401157487219092293811465222$. The Lean proof uses
+its two successive binary quotients, earlier parity schedules and finite
+extensions of those schedules. We chose new comparisons and integer
+multipliers for the target $2.24540$. [formalization.yaml](formalization.yaml)
+gives the precise sources.
+
+* [TagSplit](Shannon/TagSplit.lean) proves `Layer.Tags.nested`. Splitting twice
+  preserves the common block and assigns the other three blocks shares
+  $1/2,1/4,1/4$. [TwinPool](Shannon/TwinPool.lean) and
+  [CrossBoard](Shannon/CrossBoard.lean) apply this inequality to two
+  activation tests. [ReturnRetest](Shannon/ReturnRetest.lean) shows when
+  a missed flag can be tested again.
+* [NormalGeometry](Shannon/NormalGeometry.lean) labels full projections
+  of binary flags by nonzero vectors. [NormalPrice](Shannon/NormalPrice.lean)
+  also retains a contribution when the two projected spaces coincide.
+  [NormalRate](Shannon/NormalRate.lean) iterates the bound through rank six.
+* [ParityProgram](Shannon/ParityProgram.lean) checks each step of an odd
+  and even parity construction on up to 63 sites. A repeated ordered
+  coordinate occupies a fresh site each time. [ParityPairs](Shannon/ParityPairs.lean)
+  follows the deletion of one word and combines the translated classes.
+* [LogTangent](Shannon/LogTangent.lean) converts each comparison into an
+  integer inequality with an explicit rounding allowance.
+  [BillChange](Shannon/BillChange.lean) moves the inequalities to one
+  reference point. Each subtotal is computed with `eval%` and verified
+  separately with `decide +kernel`. The last kernel check accounts for
+  every uncancelled coefficient before concluding the inequality is strict.
+
+The 1,026 comparisons use the frequencies in [AxialPrices](Shannon/AxialPrices.lean)
+and the reference values in [AxialPoints](Shannon/AxialPoints.lean). The
+66 subtotals include 61 parity constructions. The large checks build in
+sequence to limit peak memory use.

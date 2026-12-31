@@ -1,6 +1,6 @@
 module
 
-public import Shannon.ActiveBase
+public import Shannon.ShortArms
 
 @[expose] public section
 
@@ -177,10 +177,12 @@ lemma marginal (E : Type) [AddCommGroup E] [Module F E] [Finite E] (d : ℕ) :
 
 variable [Fintype γ] [Nonempty γ] {σ : γ → Space E → Prop} {v g r : ℝ}
 
-theorem selected (hg : Bound E V d g) (hv : Valued V d σ v) (hr : Bound E V (d+1) r) :
+theorem selected {V : Global cap} {o : Option ℕ} (hg : ScopedValue (E := E) o V d hit g)
+    (hv : ScopedValue o V d σ v) (hr : ScopedValue (E := E) o V (d+1) hit r) :
     let x : ℝ := 1/2^(d+1)
-    Valued (E := E) V (d+1) either (A V (x^2/4) r ((1-x)*(g+x*v/2))) := by
-  intro x β G L s w h hw
+    ScopedValue (E := E) o V (d+1) either (A V (x^2/4) r ((1-x)*(g+x*v/2))) := by
+  intro x β G L s w h p hw
+  unfold LocalValue
   let m := ∑ i ∈ s, w i
   let t := (1-x)*(g+x*v/2)
   let W (a b : Form E) (c : γ) := inputs V G w L s a b (σ c)
@@ -210,8 +212,8 @@ theorem selected (hg : Bound E V d g) (hv : Valued V d σ v) (hr : Bound E V (d+
     · change m * r ≤ 𝔼 a, 𝔼 _b : Form E, 𝔼 _c : γ, cost V G w (keep L s (active a))
       simp_rw [Fintype.expect_const]
       rw [mul_comm]
-      exact hr h hw
-    · exact arm_average h hw hg hv
+      exact hr h p hw
+    · exact hg.arm hv h p hw
   have bound := three_means V signed W zero (v := fun i => m * ![x^2/4,r,t] i) estimates
   rw [signed.scale V _ hm] at bound
   rw [mul_comm,← Finset.univ_product_univ,Finset.expect_product]

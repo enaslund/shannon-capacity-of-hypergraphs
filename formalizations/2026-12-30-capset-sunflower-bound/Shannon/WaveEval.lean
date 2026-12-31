@@ -25,7 +25,7 @@ def close (D : Table) (p : Plan) (r : Pair) :=
   let l := Axial.line b (p.pick 2) (v*t) (Axial.line b (p.pick 1) (w*r.x) r.y+v)
   let z := Axial.line b (p.pick 5) (w*Axial.line b (p.pick 3) (v*r.x) r.y)
     (Axial.line b (p.pick 4) (v*r.y) r.x+w)
-  Axial.line b (p.pick 6) (u*l) (z+u) * Y b p.i * Y b p.j * Y b p.k * discount b D r.mask 32
+  Axial.line b (p.pick 6) (u*l) (z+u) * Y b p.i * Y b p.j * Y b p.k * discount b D r.mask 63
 
 lemma close_ok {D : Table} {h : ℝ} {r : Pair} (p : Plan) (hh : 0 < h) (hr : Safe b M D h r) :
     M.Valid b (close b D p r) (A M.V 1 h h) := by
@@ -39,7 +39,7 @@ lemma close_ok {D : Table} {h : ℝ} {r : Pair} (p : Plan) (hh : 0 < h) (hr : Sa
     ((line_ok b M (p.pick 4) (v.mul hc) ha).add w)
   have a := line_ok b M (p.pick 6) (u.mul l) (z.add u)
   have y := ((a.mul (M.y b p.i)).mul (M.y b p.j)).mul (M.y b p.k)
-  exact (y.mul (Axial.Masks.discount_ok b M D r.mask 32)).mono
+  exact (y.mul (Axial.Masks.discount_ok b M D r.mask 63)).mono
     (ending (M.t p.i) (M.t p.j) (M.t p.k) hh X Z)
 
 def run (p : Program) (h : Price) :=

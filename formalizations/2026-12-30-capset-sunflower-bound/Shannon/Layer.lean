@@ -21,7 +21,7 @@ open scoped Classical
 
 variable (V : Global cap)
 
-private lemma cyclic (v : Fin 3 → ℝ) (a : Fin 3) :
+lemma cyclic (v : Fin 3 → ℝ) (a : Fin 3) :
     ternary.price V (fun i => v (i+a)) ≤ ternary.price V v := by
   by_cases h : ∃ i, 0 < v (i+a)
   · obtain ⟨i,hi⟩ := h
@@ -31,7 +31,7 @@ private lemma cyclic (v : Fin 3 → ℝ) (a : Fin 3) :
   · rw [Model.price,dite_eq_right h]
     exact ternary.nonneg _ _
 
-private lemma average (v : Fin 3 → ℝ) (hv : ∀ i, 0 ≤ v i) :
+lemma average (v : Fin 3 → ℝ) (hv : ∀ i, 0 ≤ v i) :
     capacity C3 / 3 * (∑ i, v i) ≤ ternary.price V v := by
   let r := ∑ i, v i
   have h₁ := ternary.combine V (u := v) (v := fun i => v (i+1))
@@ -110,7 +110,7 @@ private lemma restricted (ρ : ι → ℝ) (p : ι → Fin 3 → Prop) :
     obtain ⟨i,hi⟩ := h
     exact (Finset.prod_eq_zero (Finset.mem_univ i) (ite_eq_right hi)).symm
 
-private lemma binary_sum (ρ : ι → ℝ) :
+lemma binary_sum (ρ : ι → ℝ) :
     ∑ x ∈ Finset.univ.filter binary, mass ρ x = 1 := by
   unfold binary
   refine Eq.trans ?_ ((restricted ρ (fun _ j => j ≠ 2)).trans ?_)
@@ -152,7 +152,7 @@ lemma digit_nonneg {ρ : ℝ} (hρ : 0 ≤ ρ) (i : Fin 3) : 0 ≤ digit ρ i :=
   fin_cases i <;> norm_num [digit]
   exact hρ
 
-private lemma product (n : ℕ) (ρ : Fin n → ℝ) (hρ : ∀ i, 0 ≤ ρ i) :
+lemma product (n : ℕ) (ρ : Fin n → ℝ) (hρ : ∀ i, 0 ≤ ρ i) :
     (words (Fin n)).price V (mass ρ) ≤ ∏ i, K V (1/2) (1/2) (ρ i) := by
   induction n with
   | zero =>

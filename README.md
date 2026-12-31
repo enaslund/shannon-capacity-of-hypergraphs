@@ -3,14 +3,14 @@
 For the **capset hypergraph** $C_3$ and the **Erdős–Szemerédi sunflower hypergraph** $S_2$, we prove
 
 $$
-\Theta(C_3) > 2.24539135
+\Theta(C_3) > 2.24540
 \qquad\text{and}\qquad
 \Theta(S_2) > 1.58627520998283678947690703086481.
 $$
 
 For **every sufficiently large** $n$, both statements hold.
 
-- There is a **capset** in $\mathbb{F}_3^n$ with more than $(2.24539135)^n$ points.
+- There is a **capset** in $\mathbb{F}_3^n$ with more than $(2.24540)^n$ points.
   It contains no three-term arithmetic progression $x, x+d, x+2d$ with $d \ne 0$.
 - There is a **sunflower-free family** of more than $(1.58627520998283678947690703086481)^n$ subsets of $\{1,\ldots,n\}$.
   No three distinct members $A,B,C$ satisfy $A\cap B = A\cap C = B\cap C$.

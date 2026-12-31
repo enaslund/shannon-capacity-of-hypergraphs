@@ -1,5 +1,6 @@
 module
 
+public import Shannon.CrownPrice
 public import Shannon.ExtraHost
 public import Shannon.BasisRows
 
@@ -17,19 +18,17 @@ open Tensor Target Tangent Axes
 
 structure Plan where
   binary : ℕ
-  trit : ℕ
-  inner : ℕ
+  recipe : Crown.Recipe
   leaf : ℕ
   right : ℕ
   outer : ℕ
 
 variable (b : Book)
 
-def charge (l : Lines) (u : Plan) (r h m z w : Price) :=
+def charge (u : Plan) (r h m z w : Price) :=
   let x := X b u.binary
-  let a := h * Price.fixed 1 2 + z*(x*TA b u.trit)
-  let c := support b u.inner (z*(x*TB b u.trit)) (N 4*(x*TB b u.trit))
-  support b u.leaf (r + l.term b 5 a c) (m + z*Y b u.binary) + w
+  let c := Crown.bill b u.recipe h (z*x) (N 4*x)
+  support b u.leaf (r + c) (m + z*Y b u.binary) + w
 
 def insert (s : State) (r : Round) (u : Plan) (e : Price) : State :=
   let x := ratio b r.x
@@ -43,7 +42,7 @@ def plain (i : ℕ) (l : Lines) (r : Round) (u : Plan) (rs : List Round) :=
   let k := N 8+N 12*v
   let a := N 32+N 16*v+l.term b 0 k (N 4)
   let p := N 40+N 20*v+l.term b 1 (N 12+N 14*v) (N 6)
-  let e := charge b l u a (k+k) p (N 4*x) ((N 4+N 2*v)*x)
+  let e := charge b u a (k+k) p (N 4*x) ((N 4+N 2*v)*x)
   finish b (insert b (initial b i l) r u e) rs * (Y b i * Price.inverse (ref b) 3 ^ 6)
 
 def skew (i : ℕ) (l : Lines) (r : Round) (u : Plan) (rs : List Round) :=
@@ -52,23 +51,20 @@ def skew (i : ℕ) (l : Lines) (r : Round) (u : Plan) (rs : List Round) :=
   let h := N 36+N 24*t+N 4*t^2
   let a := N 32+N 24*t+N 8*t^2+Basis.termPrice b l 0 h (N 4)
   let m := N 64+N 16*t+Basis.termPrice b l 1 (N 44+N 32*t+N 4*t^2) (N 6)
-  let e := charge b l u a h m (N 4*x) (N 8*x)
+  let e := charge b u a h m (N 4*x) (N 8*x)
   finish b (insert b (Basis.initial b i l) r u e) rs * (TA b i ^ 2 * Price.inverse (ref b) 3 ^ 5)
 
 variable (M : Market)
 
-private lemma charge_ok (l : Lines) (u : Plan) {r h m z w : Price} {r' h' m' z' w' : ℝ}
-    (hr : M.Valid b r r') (hh : M.Valid b h h') (hm : M.Valid b m m')
+private lemma charge_ok (u : Plan) {r h m z w : Price} {r' a c m' z' w' : ℝ}
+    (ha : 0 < a) (hc : 0 < c)
+    (hr : M.Valid b r r') (hh : M.Valid b h (a+c)) (hm : M.Valid b m m')
     (hz : M.Valid b z z') (hw : M.Valid b w w') :
-    M.Valid b (charge b l u r h m z w) (value (M.t u.binary) (M.tr u.trit) r' h' m' z' w') := by
-  have h₂ := hh.mul (M.fixed b (by decide : 0 < 1) (by decide : 0 < 2))
-  rw [Nat.cast_one,Nat.cast_ofNat,mul_one_div] at h₂
+    M.Valid b (charge b u r h m z w) (value (M.t u.binary) r' a c m' z' w') := by
   have h₄ : M.Valid b (N 4) 4 := by simpa using M.num b (by decide : 0 < 4)
   have x := M.x b u.binary
-  have a := h₂.add (hz.mul (x.mul (M.trA b u.trit)))
-  have y := x.mul (M.trB b u.trit)
-  have c := (hz.mul y).support (h₄.mul y) u.inner
-  exact ((hr.add (l.term_ok b M 5 a c)).support (hm.add (hz.mul (M.y b u.binary))) u.leaf).add hw
+  have q := Crown.bill_ok b u.recipe M ha hc hh (hz.mul x) (h₄.mul x)
+  exact ((hr.add q).support (hm.add (hz.mul (M.y b u.binary))) u.leaf).add hw
 
 private lemma insert_ok {cost s h p} (H : Sound b M cost s h p) (r : Round) (u : Plan)
     {e : Price} {a : ℝ} (he : M.Valid b e a)
@@ -99,10 +95,10 @@ theorem plain_ok (i : ℕ) (l : Lines) (r : Round) (u : Plan) (rs : List Round) 
   have k := n8.add (n12.mul v)
   have a := (n32.add (n16.mul v)).add (l.term_ok b M 0 k n4)
   have p := (n40.add (n20.mul v)).add (l.term_ok b M 1 (n12.add (n14.mul v)) n6)
-  have e := charge_ok b M l u a (k.add k) p (n4.mul x) ((n4.add ((M.two b).mul v)).mul x)
+  have e := charge_ok b M u k.pos k.pos a (k.add k) p (n4.mul x) ((n4.add ((M.two b).mul v)).mul x)
   have h := fit (projected (M.t i).v) (Base.initial_priced v.pos M.V false)
     (Base.cost M.V (M.t i)) (Base.portions v.pos M.V) (M.t r.x) (M.t r.y)
-    (M.t u.binary) (M.tr u.trit)
+    (M.t u.binary)
   have g := begin_row b M i l (div_pos (pow_pos (M.gamma b).pos _) (M.t i).yp) (start M.V _)
   exact pay b M i (finish_ok b M rs (insert_ok b M g r u e h))
 
@@ -125,13 +121,16 @@ theorem skew_ok (i : ℕ) (l : Lines) (r : Round) (u : Plan) (rs : List Round) :
   have a := ((n32.add (n24.mul t)).add (n8.mul s)).add (Basis.term_ok b M l 0 k n4)
   have p := (n64.add (n16.mul t)).add
     (Basis.term_ok b M l 1 ((n44.add (n32.mul t)).add (n4.mul s)) n6)
-  have e := charge_ok b M l u a k p (n4.mul x) (n8.mul x)
+  let t' := (M.tr i).b*(M.tr i).a⁻¹
+  have tp : 0 < t' := t.pos
+  have first : 0 < 22+8*t'+2*t'^2 := by positivity
+  have second : 0 < 14+16*t'+2*t'^2 := by positivity
+  have e := charge_ok b M u first second a (k.mono (le_of_eq (by unfold t'; ring)))
+    p (n4.mul x) (n8.mul x)
   have c := Basis.cost M.V ((M.tr i).b*(M.tr i).a⁻¹)
   rw [Basis.unit M] at c
   have h := fit (tilted ((M.tr i).b*(M.tr i).a⁻¹)) (Basis.initial_priced M.V t.pos)
-    c (Basis.portions M.V t.pos) (M.t r.x) (M.t r.y) (M.t u.binary) (M.tr u.trit)
-  rw [show ∀ (v : ℝ), 22+8*v+2*v^2+(14+16*v+2*v^2) = Basis.active v by
-    intro v; unfold Basis.active; ring] at h
+    c (Basis.portions M.V t.pos) (M.t r.x) (M.t r.y) (M.t u.binary)
   have q := finish_ok b M rs (insert_ok b M (Basis.init_ok b M i l) r u e h)
   apply (q.mul (((M.trA b i).pow 2).mul ((M.gammaInv b).pow 5))).mono
   have hg := (M.gamma b).pos

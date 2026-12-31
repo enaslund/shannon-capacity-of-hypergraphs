@@ -5,7 +5,7 @@ project:
   description: >-
     We prove two strict lower bounds on exponential growth rates.
 
-      • Θ(C₃) > 2.24539135 for capsets in 𝔽₃ⁿ.
+      • Θ(C₃) > 2.24540 for capsets in 𝔽₃ⁿ.
       • Θ(S₂) > 1.58627520998283678947690703086481 for families of
         subsets of {1, …, n} with no three distinct sets forming a sunflower.
 
@@ -57,8 +57,32 @@ sources:
       data/constructions/2026-12-29-cap-refinement/payment.xz
     relationship: adapts
     note: >-
-      We use a smaller selection of capset constructions. Our current
-      certificate gives a weaker bound than the one in this source.
+      The parity programs use schedules from this payment. Lean checks
+      the individual pivots, mergers and translations.
+
+  - title: Two-step binary conditional quotients for capsets
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@814247eb80f630754cd4623077b58b781ae1f2ad
+      data/constructions/2026-12-30-cap-binary/README.md
+      data/constructions/2026-12-30-cap-binary/payment.xz
+      data/certificates/2026-12-30-cap-binary-independent-audit/REPORT.md
+    relationship: adapts
+    note: >-
+      The source gives Θ(C₃) > 2.245401157487219092293811465222.
+      We use two binary splits with shares 1/2, 1/4 and 1/4, and
+      adapt the comparisons for a separate certificate of Θ(C₃) > 2.24540.
+
+  - title: Finite parity extensions and joint pricing for capsets
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@624335438adb01d7063da0c36be40b1d0ac355a1
+      data/constructions/2026-12-31-cap-orchard/README.md
+      data/certificates/2026-12-31-cap-orchard-independent-audit/GEOMETRY.md
+    relationship: adapts
+    note: >-
+      We extend parity schedules by repeating an ordered coordinate.
+      Lean verifies a finite program with distinct sites for all copies.
 
 related_formalizations:
   - id: enaslund/shannon-capacity-of-hypergraphs@6e1c7b0092eb838bd6e2e02209f1ab9603ddad59
@@ -99,9 +123,9 @@ fidelity:
 review:
   status: self-assessed
   notes: >-
-    Lean built both proofs, and Con-Ron accepted both certificates in
-    verified mode. The theorems depend only on propext, Classical.choice
-    and Quot.sound.
+    Lean built both proofs. The theorems depend only on propext,
+    Classical.choice and Quot.sound. A separate integer calculation
+    reproduced all five fields of each of the 66 capset subtotals.
 
 alignment:
   namespace: Shannon
@@ -112,8 +136,8 @@ alignment:
       status: proved
       note: Θ(S₂) > 1.58627520998283678947690703086481.
 
-    - source: Lower bound from the translated pair construction
+    - source: Two-step binary conditional quotients for capsets, weakened to 2.24540
       lean: Shannon.capset_record
       module: Solution
       status: proved
-      note: Θ(C₃) > 2.24539135.
+      note: Θ(C₃) > 2.24540.
