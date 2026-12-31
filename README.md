@@ -5,7 +5,7 @@ For the **capset hypergraph** $C_3$ and the **Erdős–Szemerédi sunflower hype
 $$
 \Theta(C_3) > 2.24540
 \qquad\text{and}\qquad
-\Theta(S_2) > 1.58627520998283678947690703086481.
+\Theta(S_2) > 1.586275
 $$
 
 For **every sufficiently large** $n$, both statements hold.
@@ -23,7 +23,7 @@ They play a role in the recursion for sunflower-free sets and capsets. Let $A_n$
 denote the generalization to $n$ nonzero symbols. We prove
 
 $$
-\Theta(A_2)>1.929389206059749833994664655182
+\Theta(A_2)>1.9293892
 \qquad\text{and}\qquad
 \Theta(A_n)=2 \quad\text{for every }n\ge 3.
 $$
