@@ -42,7 +42,7 @@ On the upper side, slice rank alone cannot yield an exponential saving below $3^
 - **This project (Jan 2027):** An 8-coordinate linear-map and 21-point coloring transfer proved $\Theta(L_3)^8 \ge 189\,\Theta(C_3)^3$, reaching **`> 2.607912997`** (`> 2.607912633` from the Lean 4 capset bound; migration to this repository pending).
 
 ### Upper bounds
-- **Furstenberg–Katznelson (1991) & Polymath (2012):** The density Hales–Jewett theorem implies $r_{L_3}(n) = o(3^n)$ (every binary-difference progression contains a combinatorial line when $d$ has no coordinate equal to $2$, and quantitative DHJ gives $O(3^n / (\log^* n)^c)$).
+- **Furstenberg–Katznelson (1991) & Polymath (2012):** The density Hales–Jewett theorem implies $r_{L_3}(n) = o(3^n)$ (every ternary combinatorial line is a binary-difference progression, so every $L_3$-free set is combinatorial-line-free; quantitative DHJ gives $O(3^n / (\log^* n)^c)$).
 - **Green (*100 Open Problems*, Problem 17):** Highlighted Lev's question of whether $r_{L_3}(n) \le (3 - \varepsilon)^n$ and asked the companion counting question of whether every density-$\alpha$ subset of $\mathbb{F}_3^n$ contains $\gg_\alpha 6^n$ binary-difference 3-APs.
 - **Bhangale–Khot–Minzer (2023):** Proved effective density bounds $O_p(p^n / (\log\log\log n)^c)$ for $\{0, 1, 2\}^n$-difference 3-APs in $\mathbb{F}_p^n$ (`arXiv:2308.06600`).
 - **Conlon–Fox–Pham (May 2026):** Proved exponential slice-rank upper bounds $q^{(1 - \varepsilon_q)n}$ for $S^n$-difference 3-APs in $\mathbb{F}_q^n$ whenever $|S| > (q + 1)/2$ (`arXiv:2605.13628`), isolating $q = 3, S = \{0, 1\}$ as the minimal boundary case.
