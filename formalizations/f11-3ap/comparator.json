@@ -1,0 +1,22 @@
+{
+  "challenge_module": "F11.Challenge",
+  "solution_module": "F11.Solution",
+  "theorem_names": [
+    "Shannon.f11_record",
+    "Shannon.f11_rate_tendsto",
+    "Shannon.large_f11_three_ap_free"
+  ],
+  "definition_names": [
+    "Shannon.Weak",
+    "Shannon.IsCode",
+    "Shannon.rates",
+    "Shannon.capacity",
+    "Shannon.P11",
+    "Shannon.f11Sizes"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

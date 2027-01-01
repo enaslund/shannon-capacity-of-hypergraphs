@@ -1,0 +1,49 @@
+module
+
+public import F7.Jet
+
+/-! # Trial prices in units of 10⁻⁴⁰ -/
+
+@[expose] public section
+namespace Shannon.Seven
+
+def trials : List ℕ :=
+  [10000000000000000000000000000000000000000,
+   14940314653975464986538364284826809336352,
+   19554838199626254020051616325429260990423,
+   21979235607440363198466927029055447621305,
+   9947475183858254683394945012605131913065,
+   14920302064780472991873476769907948167505,
+   19685200413895037115501779968137034054972,
+   22010572842445711705892505041685376072092,
+   23009316220468973058354438014793388187357,
+   19378649312529112602842210012405167023663,
+   2244518890688953270346997924597606830386,
+   19332165552263142110873008181705120330984,
+   19332165552263142110873008181705169856004,
+   19378649312529112602842210012405216667765,
+   13730101402332465984442855258142553212746,
+   9842265284206671137834143413356490663048,
+   8387022847463245223070629345243065299213,
+   10000000000000000000000000000000000000000,
+   11425824722539911655981299230813510819594,
+   12589337497717804891261708417753225432638,
+   13465065629173920366063490831137860639027]
+
+def trial (i : ℕ) := trials[i]?.getD scale
+
+lemma trial_pos (i : ℕ) : 0 < trial i := by
+  by_cases h : i < 21
+  · have ok : (List.range 21).all fun j => decide (0 < trial j) := by decide +kernel
+    exact of_decide_eq_true (List.all_eq_true.mp ok i (List.mem_range.mpr h))
+  · have hi : trials.length ≤ i := by rw [show trials.length = 21 by rfl]; omega
+    simp [trial, List.getElem?_eq_none hi, scale]
+
+lemma direction_zero (M : Market) (X : ℕ → ℝ) (i : ℕ) (h : 21 ≤ i) :
+    direction trial (prices M X) i = 0 := by
+  have hi : trials.length ≤ i := by rw [show trials.length = 21 by rfl]; exact h
+  have one : prices M X i = 1 := by
+    simp [prices, show ¬ i < 15 by omega, show i ≠ 15 by omega, show ¬ i < 21 by omega]
+  simp [direction, trial, List.getElem?_eq_none hi, one, scale_pos.ne']
+
+end Shannon.Seven

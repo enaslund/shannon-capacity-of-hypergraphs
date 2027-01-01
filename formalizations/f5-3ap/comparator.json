@@ -1,0 +1,18 @@
+{
+  "challenge_module": "F5AP.Challenge",
+  "solution_module": "F5AP.Solution",
+  "theorem_names": [
+    "Shannon.f5_3ap_record",
+    "Shannon.f5_3ap_growth",
+    "Shannon.large_f5_3ap_free",
+    "Shannon.f5_singleton_bound",
+    "Shannon.f5_nonzero_record",
+    "Shannon.f5_nonzero_growth",
+    "Shannon.large_f5_nonzero_3ap_free"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

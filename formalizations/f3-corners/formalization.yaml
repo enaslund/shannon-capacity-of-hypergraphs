@@ -1,0 +1,130 @@
+version: v0.4
+
+project:
+  name: Corner-free sets over the field with three elements
+  description: >-
+    Let r(n) be the largest size of a subset of 𝔽₃ⁿ × 𝔽₃ⁿ containing no
+    three points (x,y), (x+d,y), (x,y+d) with d nonzero. We prove that
+    r(n)^(1/n) converges to a limit X greater than 7.7945842860320.
+    In every sufficiently large dimension n there is a corner-free
+    set with more than 7.7945842860320^n points.
+
+    The proof gives the sharper inequality X > 7.7945850428046. It assigns
+    integer labels to the three axes of a point. After the first labels
+    are known, three positions can be processed jointly. A finite
+    certificate gives the labels and polynomial weights. Lean checks
+    their admissibility, the finite sums and all error bounds.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 11B75]
+
+sources:
+  - title: Quotient recursions for ternary corners
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@500983b418e86a106b933d2214a6edb21ed0746d
+      findings/2026-12-30-f3-corners.md
+      data/constructions/2026-12-30-f3-corners/recursion.md
+      data/constructions/2026-12-30-f3-corners/circle.md
+      data/constructions/2026-12-30-f3-corners/digits.md
+    relationship: adapts
+    note: >-
+      We use the zero-sum description of corners, the common linear
+      map on three lists and the circle construction with bounded carries.
+      We extend the weighted quotient to successive stages in which an
+      observer knows the complete transcripts of earlier stages.
+
+  - title: Ordering the columns of a quotient
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@500983b418e86a106b933d2214a6edb21ed0746d
+      data/constructions/2026-12-30-f3-corners/ordering.md
+      data/constructions/2026-12-30-f3-corners/variational.md
+      data/certificates/2026-12-30-f3-corners-check/ORDER.md
+    relationship: independently-proves
+    note: >-
+      The source gives the threshold 7.7945842860320 via an
+      integer grid with analytic corrections. We prove this numerical
+      claim by matching triples of positions on a triangular grid. The
+      matching argument, polynomial certificate and improved threshold
+      7.7945850428046 are specific to this development. Priority is unknown.
+
+related_formalizations:
+  - id: enaslund/lower-bounds-shannon-capacity@500983b418e86a106b933d2214a6edb21ed0746d
+    relationship: builds-on
+    note: >-
+      The earlier Lean proof in lean/Shannon/TernaryInterpolated.lean
+      reaches 7.7945550493391. Our Codes.lean combines parts of
+      Capacity.lean and CodeGrowth.lean from the same directory.
+      We also adapt TernaryHash.lean and TernaryCorners.lean.
+      All required source and certificate data are included here.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex]
+      framework: Codex
+      tool_setup: >-
+        Numerical searches in Python and C++ informed the choice of
+        triangles, integer lifts, orderings and polynomial coefficients.
+        Python generated tables and integer row bounds. Lean checks
+        the finite witnesses by kernel reduction and proves that they
+        imply the claimed asymptotic results.
+      prompting_notes: >-
+        Eric Naslund specified the target, supplied the prior research
+        and requested a Lean formalization in the repository's Palomar
+        format. Codex developed the three-position proof, searched for
+        a certificate, wrote the formalization and prepared the documentation.
+
+fidelity:
+  divergences: >-
+    The step d ranges over all nonzero vectors. The limit is taken
+    through all natural dimensions tending to infinity. The result
+    concerns the maximum size of a set of points, with no extra
+    restrictions on projections. Every decimal threshold is exact.
+    The proof gives no explicit starting dimension. It proves the source
+    inequality by a different finite construction and makes no claim
+    to verify the source's stationary flow or its numerical programs.
+
+review:
+  status: self-assessed
+  notes: >-
+    The project passed lake build and lake comparator locally. Comparator
+    also accepted the exports with the Challenge compiled separately
+    against the pinned dependencies. Both con-ron v4.37.0-rc2 in
+    verified mode and NanoDa accepted the same Solution export.
+    All three theorems depend only on propext, Classical.choice and
+    Quot.sound.
+
+    An independent calculation in Python decoded the Lean tables and
+    evaluated the sums with exact rational arithmetic. It reproduced
+    all 60 row bounds, their sum and the final strict inequality.
+    The checks were automated. No independent human review is claimed.
+
+alignment:
+  namespace: Shannon.TernaryCorner
+  statements:
+    - source: Ternary corner growth rate
+      lean: Shannon.TernaryCorner.corner_record
+      module: Solution
+      status: proved
+      note: The nth roots of r(n) converge to X with X > 7.7945842860320.
+
+    - source: Corner-free sets in all sufficiently large dimensions
+      lean: Shannon.TernaryCorner.large_corner_free_sets
+      module: Solution
+      status: proved
+      note: Every sufficiently large n admits a set of size greater than 7.7945842860320^n.
+
+    - source: Improvement by matching triples of positions
+      lean: Shannon.TernaryCorner.corner_record_improved
+      module: Solution
+      status: proved
+      note: The same limit X exceeds 7.7945850428046.

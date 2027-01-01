@@ -1,0 +1,344 @@
+version: v0.4
+
+project:
+  name: Capflower capacity in terms of capset capacity
+  description: >-
+    Write C = Θ(CF), Γ = Θ(C₃), σ = Θ(S₂) and U = Θ(A₂). We prove
+    C > max(4613Γ / (2866Γ + 1), (85Γ / 29)^(1/4)). Any positive lower
+    bound for Γ can be substituted. In particular Γ ≥ 2 gives C > 1.60923007,
+    and Γ ≥ 2.24538 gives C > 1.60931028. Using the parabolic lift we
+    obtain C > 1.60930480 unconditionally.
+
+    A nine-word construction also gives C³ ≥ Γ + 2C(σ − 1).
+    We give two further comparisons using twelve words and the signed
+    relation A₂, and the upper bounds 3C ≤ Γ² and 4C³ ≤ 27.
+    The twelve words together with ten intersecting triples give
+    729Γ < 728C².
+    For every finite capflower code the parabolic comparison is strict,
+    with a uniform factor below one on the size of the code.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 11B75]
+
+sources:
+  - title: A nine-word Capflower cube
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@f4d13055e7aa335bf7c831956a20be5887f45255
+      findings/2026-12-28-capflower.md
+      data/constructions/2026-12-29-capflower-q4/README.md
+    relationship: adapts
+    note: >-
+      We use the two blocks of the cube. We develop the rational lower
+      bound and its certificate here. The fourth root bound follows
+      independently from a three-position comparison and AM–GM.
+
+  - title: Small Capflower codes and a three-coordinate extension
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@f4d13055e7aa335bf7c831956a20be5887f45255
+      findings/2026-12-23-capflower.md
+      chapters/06-capflower.tex
+    relationship: adapts
+    note: >-
+      We use the four-coordinate construction and the polynomial over
+      the field of three elements. Two disjoint interpolation sets
+      suffice for the diagonal argument.
+
+  - title: Ten intersecting triples and the weighted sunflower bound
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@f4d13055e7aa335bf7c831956a20be5887f45255
+      findings/2026-12-23-shared-factor.md
+      proof/products.md
+    relationship: adapts
+    note: >-
+      The six-position construction is due to Abbott, Hanson and Sauer.
+      We use three iterations with the binary slope estimate to give
+      a uniform rational factor in the comparison with capset capacity.
+
+  - title: Capflower quotients and shear comparisons
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@f4d13055e7aa335bf7c831956a20be5887f45255
+      findings/2026-12-29-full-shears.md
+      findings/2026-12-29-upper-bounds-and-dual-bridges.md
+    relationship: adapts
+    note: >-
+      We verify the additive shear and parabolic lift and give an
+      explicit twelve-word witness for the quartic comparison. The
+      rank bound on the cyclic triangle is used to show a strict
+      product inequality below an explicit capset threshold.
+
+related_formalizations:
+  - id: enaslund/shannon-capacity-of-hypergraphs@1e7bc01807d43ca7062c0b134398aefc1b3e1aaf
+    relationship: builds-on
+    note: >-
+      The pinned Shannon library provides the code model, simultaneous
+      valuations, a ternary supporting line, parity constructions and
+      exact arithmetic for checking inequalities. We use its general
+      lemmas without importing either numerical capacity theorem.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex]
+      framework: Codex
+      tool_setup: >-
+        Python and C++ programs searched for witnesses and multipliers.
+        Lean checks the resulting finite data and the mathematical proofs.
+      prompting_notes: >-
+        Eric Naslund specified the target bounds and the capset input.
+        Codex developed the proof, checked the project and wrote the guide.
+
+fidelity:
+  divergences: >-
+    Capacity is the supremum of the nth roots of code sizes over positive
+    lengths. The test includes repeated words. The weak sums for
+    capflower are zero and one modulo three.
+
+    Weighted code size is the sum over words of the product of their
+    letter weights. P(x,y) denotes the weighted capacity of C₃ ⊠ S₂
+    with binary weights x and y. J denotes the capacity of C₃ ⊠ D
+    with D the cyclic triangle.
+
+    The conditional decimal corollaries state their capset hypotheses.
+    The rational comparison and the unconditional decimal use no
+    numerical premise. The parabolic upper bound is
+    non-strict for capacities in general. Strictness for capacities
+    is proved under 4Γ⁶ > 729. The unconditional strict comparison is
+    for each finite code rate. The uniform factor in the size bound
+    tends to one after taking nth roots.
+
+review:
+  status: self-assessed
+  notes: >-
+    The project passed lake build, lake comparator, and lake comparator
+    --paranoid. All 36 public proofs depend only on propext,
+    Classical.choice and Quot.sound.
+
+alignment:
+  namespace: Shannon
+  statements:
+    - source: Any capset lower bound
+      lean: Shannon.capflower_of_capset
+      module: Capflower.Solution
+      status: proved
+      note: For 0 < g ≤ Θ(C₃), max(4613g / (2866g + 1), (85g / 29)^(1/4)) < Θ(CF).
+
+    - source: Rational lower bound
+      lean: Shannon.capflower_rational
+      module: Capflower.Solution
+      status: proved
+      note: 4613Γ / (2866Γ + 1) < Θ(CF).
+
+    - source: Decimal corollary
+      lean: Shannon.capflower_lower
+      module: Capflower.Solution
+      status: proved
+      note: The single hypothesis Θ(C₃) ≥ 2 suffices for Θ(CF) > 1.60923007.
+
+    - source: Refined decimal corollary
+      lean: Shannon.capflower_lower_refined
+      module: Capflower.Solution
+      status: proved
+      note: The hypothesis Θ(C₃) ≥ 2.24538 gives Θ(CF) > 1.60931028.
+
+    - source: Unconditional decimal
+      lean: Shannon.capflower_unconditional
+      module: Capflower.Solution
+      status: proved
+      note: The transfer theorem and parabolic lift together imply C > 1.60930480.
+
+    - source: Three binary positions
+      lean: Shannon.capflower_power
+      module: Capflower.Solution
+      status: proved
+      note: 85Γ < 29C⁴.
+
+    - source: A higher capset input
+      lean: Shannon.capflower_power_decimal
+      module: Capflower.Solution
+      status: proved
+      note: Γ ≥ 2.3 implies C > 1.61134.
+
+    - source: Nine-word cube
+      lean: Shannon.capflower_cubic
+      module: Capflower.Solution
+      status: proved
+      note: C³ ≥ Γ + 2C(σ − 1).
+
+    - source: Parabolic lift
+      lean: Shannon.capflower_parabola
+      module: Capflower.Solution
+      status: proved
+      note: 3C ≤ Γ².
+
+    - source: Binary restriction
+      lean: Shannon.sunflower_le_capflower
+      module: Capflower.Solution
+      status: proved
+      note: σ ≤ C.
+
+    - source: Four positions
+      lean: Shannon.capflower_four
+      module: Capflower.Solution
+      status: proved
+      note: C³ ≥ 4.
+
+    - source: Reflected line
+      lean: Shannon.capset_le_capflower_sq
+      module: Capflower.Solution
+      status: proved
+      note: Γ ≤ C².
+
+    - source: Twelve-word construction
+      lean: Shannon.capflower_quartic
+      module: Capflower.Solution
+      status: proved
+      note: C⁴ ≥ Γ + Γ²(σ − 1).
+
+    - source: Ten intersecting triples
+      lean: Shannon.sunflower_weighted_gap
+      module: Capflower.Solution
+      status: proved
+      note: For 0 < t ≤ 3, Θ(S₂ with weights t and 1) > (729 / 728)² t.
+
+    - source: Strict reflected-line comparison
+      lean: Shannon.capflower_square
+      module: Capflower.Solution
+      status: proved
+      note: 729Γ < 728C².
+
+    - source: Signed comparison
+      lean: Shannon.capflower_sixth
+      module: Capflower.Solution
+      status: proved
+      note: C⁶ ≥ Γ² + 2C(Γ + C)(U − 1).
+
+    - source: Additive shear
+      lean: Shannon.capflower_product
+      module: Capflower.Solution
+      status: proved
+      note: 2C ≤ Θ(C₃ ⊠ S₂).
+
+    - source: Product lower bound
+      lean: Shannon.capset_sunflower_product
+      module: Capflower.Solution
+      status: proved
+      note: Γσ ≤ Θ(C₃ ⊠ S₂).
+
+    - source: Cubic with a product capacity
+      lean: Shannon.capflower_joint_cubic
+      module: Capflower.Solution
+      status: proved
+      note: Θ(C₃ ⊠ S₂) + 2Cσ(σ − 1) ≤ σC³.
+
+    - source: Cyclic comparison
+      lean: Shannon.capflower_cycle_product
+      module: Capflower.Solution
+      status: proved
+      note: For D with proper triples 001, 112 and 220, 3C ≤ Θ(C₃ ⊠ D) ≤ Γ².
+
+    - source: Cyclic bound
+      lean: Shannon.cyclic3_le_two
+      module: Capflower.Solution
+      status: proved
+      note: Θ(D) ≤ 2.
+
+    - source: Strict product inequality
+      lean: Shannon.capflower_activation
+      module: Capflower.Solution
+      status: proved
+      note: If 464Γ³ ≤ 6885 then ΓΘ(D) < 3C ≤ Θ(C₃ ⊠ D).
+
+    - source: Weighted cube
+      lean: Shannon.capflower_weighted_cubic
+      module: Capflower.Solution
+      status: proved
+      note: Θ(S₂ with weights 2C and Γ) ≤ C³.
+
+    - source: Weighted fourth power
+      lean: Shannon.capflower_weighted_quartic
+      module: Capflower.Solution
+      status: proved
+      note: Γ times Θ(S₂ with weights Γ and 1) is at most C⁴.
+
+    - source: Weighted sixth power
+      lean: Shannon.capflower_weighted_sixth
+      module: Capflower.Solution
+      status: proved
+      note: Θ(A₂ with weights Γ², 4CΓ and 4C²) ≤ C⁶.
+
+    - source: Weighted product
+      lean: Shannon.capset_sunflower_weighted
+      module: Capflower.Solution
+      status: proved
+      note: ΓΘ(S₂ with weights x and y) ≤ P(x,y) for x ≥ 0 and y > 0.
+
+    - source: Cyclic product and binary weights
+      lean: Shannon.capflower_weighted_cycle
+      module: Capflower.Solution
+      status: proved
+      note: (x + y)J ≤ 3P(x,y) for x ≥ 0 and y > 0.
+
+    - source: Weighted shear
+      lean: Shannon.capflower_weighted_shear
+      module: Capflower.Solution
+      status: proved
+      note: (x + y)C ≤ P(x,y) for x ≥ 0 and y > 0.
+
+    - source: Weighted parabola
+      lean: Shannon.capflower_weighted_parabola
+      module: Capflower.Solution
+      status: proved
+      note: J ≤ P(2,1) ≤ Γ².
+
+    - source: Product and fourth power
+      lean: Shannon.capflower_weighted_joint
+      module: Capflower.Solution
+      status: proved
+      note: P(Γ,1) ≤ C⁴.
+
+    - source: Polynomial upper bound
+      lean: Shannon.capflower_upper
+      module: Capflower.Solution
+      status: proved
+      note: 4C³ ≤ 27.
+
+    - source: Comparison with capsets
+      lean: Shannon.capflower_lt_capset
+      module: Capflower.Solution
+      status: proved
+      note: C < Γ.
+
+    - source: Comparison with the deletion bound
+      lean: Shannon.capflower_lt_sunflower_add_one
+      module: Capflower.Solution
+      status: proved
+      note: C < σ + 1.
+
+    - source: Strict parabolic comparison above the polynomial threshold
+      lean: Shannon.capflower_parabola_of_large_capset
+      module: Capflower.Solution
+      status: proved
+      note: 4Γ⁶ > 729 implies 3C < Γ².
+
+    - source: Uniform bound for finite codes
+      lean: Shannon.capflower_finite
+      module: Capflower.Solution
+      status: proved
+      note: For some 0 < r < 1, every length-n code has size at most r(Γ²/3)ⁿ.
+
+    - source: Strict comparison for each finite rate
+      lean: Shannon.capflower_rate
+      module: Capflower.Solution
+      status: proved
+      note: For every finite capflower code rate x, 3x < Γ².

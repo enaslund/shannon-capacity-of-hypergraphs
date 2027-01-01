@@ -1,0 +1,104 @@
+version: v0.4
+
+project:
+  name: Three-term progression-free sets over the field of seven elements
+  description: >-
+    The role-ordered three-term progression relation on the field of
+    seven elements has Shannon capacity greater than
+    4.455297766253376479077020175065. This capacity equals the limit
+    of the nth roots of the largest progression-free set sizes in
+    dimension n. For every sufficiently large n we obtain a set of
+    size strictly greater than 4.455297766253376479077020175065^n.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [11B25, 05D05]
+
+sources:
+  - title: Signed prefix recursions and two-table switches for 3-AP-free sets over F₇
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@616506ba4414e2ab0862d2cabf2f2997cd9114ba
+      findings/2026-12-30-f7-3ap.md
+      data/constructions/2026-12-30-seven-progressions/
+      data/certificates/2026-12-30-seven-progressions/
+    relationship: adapts
+    note: >-
+      The final bound uses the signed prefix graph, the control chain
+      for six free copies, a single match that can return a column,
+      and both orders that switch between two twenty-point tables.
+      We check the finite comparisons in Lean and derive the growth
+      bound by a valuation argument.
+
+related_formalizations:
+  - id: enaslund/shannon-capacity-of-hypergraphs@1e7bc01807d43ca7062c0b134398aefc1b3e1aaf
+    relationship: builds-on
+    note: >-
+      The pinned Shannon library gives the code model, the rate limit
+      and simultaneous valuations for finite weighted relations.
+      The proof imports Shannon.RateLimit and Shannon.TensorLaws.
+      It uses no numerical capacity bound from that project.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex]
+      framework: Codex
+      tool_setup: >-
+        Local Python scripts converted the construction data to Lean
+        tables and checked numerical quantities independently. Lean
+        validates the tables, computes the balance multipliers and
+        verifies all strict inequalities and cancellations.
+      prompting_notes: >-
+        Eric Naslund specified the source construction and target bound.
+        Codex developed the formal proof and documentation and ran the checks.
+
+fidelity:
+  divergences: >-
+    The middle role is fixed across all coordinates. The challenge
+    presents capacity as the supremum of code rates. We prove its
+    equality with the ordinary limit for progression-free sets.
+
+    We account for every prefix digit when it is written, end the control
+    chain with a single nonzero digit, and use simultaneous valuations
+    in place of scheduling parallel copies. A supporting inequality in
+    logarithmic coordinates and exact integer balance establish the
+    strict decimal bound. The formalization concerns the strongest bound
+    and its asymptotic consequence. It does not implement the finite
+    generators or replay the search for the earlier bounds.
+
+review:
+  status: self-assessed
+  notes: >-
+    A clean lake build, lake comparator and lake comparator --paranoid
+    passed. Con-Ron and Con-Leche accepted the export in verified mode.
+    The challenge also passed a separate build with only Mathlib and
+    its dependencies. All three solution proofs use only propext,
+    Classical.choice and Quot.sound.
+
+alignment:
+  namespace: Shannon
+  statements:
+    - source: Two-table lower bound
+      lean: Shannon.f7_threeAP_record
+      module: F7.Solution
+      status: proved
+      note: Θ(P₇,₃) > 4.455297766253376479077020175065.
+
+    - source: Limit of maximum sizes
+      lean: Shannon.f7_threeAP_rate
+      module: F7.Progressions
+      status: proved
+      note: The nth roots of the maximum sizes tend to Θ(P₇,₃).
+
+    - source: Large sets in every sufficiently large dimension
+      lean: Shannon.large_f7_threeAP_free_sets
+      module: F7.Solution
+      status: proved
+      note: For all sufficiently large n there is a progression-free set of size greater than 4.455297766253376479077020175065^n.

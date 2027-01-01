@@ -1,0 +1,594 @@
+version: v0.4
+
+project:
+  name: Shannon capacities of complete 3-uniform hypergraphs
+  description: >-
+    Let kₙ be the exponential growth rate, in word length, of the largest
+    sets of words on n letters in which any three distinct words have a
+    coordinate with exactly two equal letters. We identify the supremum
+    and limit of kₙ with the optimal exponential base c₃ for three-petal
+    sunflower-free families of uniform sets. The identities hold in the
+    extended reals, even when alphabet size and word length tend to
+    infinity together. We prove strict growth and kₙ + 1/c₃^(n−2) ≤ c₃
+    for n ≥ 2. We identify k₃ with cap-set capacity and bound it above.
+
+    For n ≥ 4 we prove √10 exp(−9.36(n+3+(9/8)log(n+6))^(−log₂ 3)) < kₙ
+    and kₙ³ < 41.9847n−0.1. The lower expression tends to √10.
+    We give weighted estimates, a logarithmic refinement of the cubic
+    estimate and strict bounds for individual alphabets. In particular,
+    k₄ > 2.441271042380505, k₅ > 2.547825616157385,
+    k₂₀ > 3.006669665081089 and k₅₁₂ > 3.160826547546577.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 05C65, 94A24]
+
+sources:
+  - title: Shannon capacities of the complete triple systems
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, local research note dated 2026-12-30
+      findings/2026-12-30-complete-triples.md
+      SHA-256 97ea7790f9956df63e4435bc56ebe0aa63104acfe87d46ecdf044ffb20780980
+    relationship: adapts
+    note: >-
+      The note collects the definitions, limit, gap, numerical estimates
+      and recurrences. It describes the snapshot cited below. This
+      formalization proves stronger finite bounds and the joint limit.
+      The note itself is separate from that snapshot.
+
+  - title: Complete alphabets and the sunflower constant
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@f4d13055e7aa335bf7c831956a20be5887f45255
+      findings/2026-12-29-ordered-sunflower.md
+      findings/2026-12-29-projective-bridges.md
+      findings/2026-12-30-sunflower-catalysts-and-k4-recursions.md
+      code/upper_bounds/k16_and_activation/stop.py
+    relationship: adapts
+    note: >-
+      We use a single substitution in n+1 binary coordinates for the
+      finite gap. The ordered recurrence also gives a geometric lower
+      bound. A sign lift compares three and four letters.
+
+  - title: Four-letter return and weighted binary profiles
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@f4d13055e7aa335bf7c831956a20be5887f45255
+      data/constructions/2026-12-30-k4-thirteen-cycle/literal.py
+      data/constructions/2026-12-30-k4-thirteen-cycle/singlecycle.py
+      data/constructions/2026-12-30-k4-thirteen-cycle/alphabet_bridge.py
+      data/constructions/2026-12-30-weighted-sunflower-and-shells/s3/verified/envelope.py
+    relationship: adapts
+    note: >-
+      We retain the two word constructions, introduce a tilted Solstice
+      estimate and check sparse weighted comparisons. Convexity at
+      a second weight improves the four-letter bound. A quadratic
+      interpolation on 72 intervals and a discrete step estimate
+      give a logarithmic improvement in the general lower bound.
+
+  - title: Inversion, mixed columns and rank corrections
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@f4d13055e7aa335bf7c831956a20be5887f45255
+      findings/2026-12-30-complete-activation.md
+      findings/2026-12-30-mixed-columns.md
+      findings/2026-12-30-rank-discounts.md
+      code/upper_bounds/verify_rank_discounts.py
+    relationship: adapts
+    note: >-
+      We use separating functionals and Hall's theorem to combine
+      the local tests on an arbitrary finite code. The new finite
+      unequal-price calculations give explicit logarithmic corrections
+      and six affine bounds.
+
+  - title: Matrix and finite column estimates
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@f4d13055e7aa335bf7c831956a20be5887f45255
+      code/upper_bounds/verify_clifford_arms.py
+      code/upper_bounds/verify_oriented_columns.py
+      code/upper_bounds/k16_and_activation/entropy_tags.py
+      code/upper_bounds/verify_finite_columns.py
+    relationship: adapts
+    note: >-
+      We construct the matrices in Lean and check the numerical
+      choices and finite column trials by exact inequalities.
+
+  - title: December 31 numerical bounds for capsets and sunflowers
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@5fdc8194dfc481c3eda4ed72845b81ee372cce30
+      data/certificates/2026-12-31-cap-union-independent-audit/REPORT.md
+      data/certificates/2026-12-31-parhelion-sunflower-independent-audit/REPORT.md
+    relationship: background
+    note: >-
+      Certificate.md explains how k_three and four_closed apply to the
+      two unit-weight estimates. Neither certificate is used in the proof.
+
+  - title: On large subsets of F_q^n with no three-term arithmetic progression
+    authors: [Jordan S. Ellenberg, Dion Gijswijt]
+    type: paper
+    id: https://arxiv.org/abs/1605.09223
+    location: Specialization to the field of three elements
+    relationship: adapts
+    note: We evaluate the polynomial bound at (√33−1)/8 and bound k₃³ algebraically.
+
+  - title: A symmetric formulation of the Croot-Lev-Pach-Ellenberg-Gijswijt capset bound
+    authors: [Terence Tao]
+    type: web discussion
+    id: https://terrytao.wordpress.com/2016/05/18/a-symmetric-formulation-of-the-croot-lev-pach-ellenberg-gijswijt-capset-bound/
+    relationship: adapts
+    note: We use the degree-two indicator with the same prices in all three slots.
+
+related_formalizations:
+  - id: https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/Combinatorics/Sunflower/FixedBase.lean
+    relationship: other
+    note: >-
+      SunflowerBound.of_nat translates the natural-base conclusion of
+      erdosRadoSunflower at three petals to our real-valued bound. We
+      prove the transfer and the reverse implication for real bases
+      independently. We do not import the proof of finiteness.
+
+  - id: enaslund/shannon-capacity-of-hypergraphs@1e7bc01807d43ca7062c0b134398aefc1b3e1aaf
+    relationship: builds-on
+    note: >-
+      The pinned formalizations/2026-12-30-capset-sunflower-bound package
+      supplies the Shannon capacity library, the valuation argument and
+      the Solstice certificate. We reuse the Solstice data at variable
+      binary weights. No numerical cap-set lower bound is used.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex, OpenAI GPT-6]
+      framework: Codex
+      tool_setup: >-
+        Python search and table generation, Lean proofs and kernel checks.
+        All witnesses are present in the project or its pinned dependency.
+        Building the proofs requires neither the search nor Python.
+      prompting_notes: >-
+        Eric Naslund specified the target results and sources. Codex developed
+        the earlier Lean proofs and certificates. For this revision Codex with
+        GPT-6 extended the proofs, refined the contact estimate and numerical
+        bounds, prepared the comparison and documentation and ran local checks.
+
+fidelity:
+  divergences: >-
+    The limit and supremum statements are unconditional in the extended
+    reals. The real-valued conclusion assumes any nonnegative exponential
+    upper bound for uniform sunflower-free families. The separate theorem
+    that such a bound exists is outside this development. We leave the
+    exact value of c₃ open.
+
+    The formalization covers three petals. It treats words of positive
+    length in capacities and allows length zero for finite maxima. An
+    indexed uniform family may live on any finite ground set. We
+    also prove the equivalent threshold for finite collections of
+    finite sets on unrestricted ground types. The ordered and
+    binary relations test repeated indices as well. At three letters we
+    identify cap-set capacity and prove an upper bound.
+
+    The decimals are exact rationals. We use different weighted witnesses
+    and interpolation from the initial numerical searches. The comparison
+    includes strict intervals at 33 alphabet sizes. The solution separately
+    proves both columns of bounds.csv for all 509 sizes from 4 to 512.
+    The witnesses and endpoints have no claim of optimality. The
+    priority of these results has not been established.
+
+review:
+  status: self-assessed
+  notes: >-
+    This revision extends the existing complete-graph development.
+    Local runs of lake build and lake comparator passed. Lean's kernel
+    accepted the proofs of all 97 statements and con-ron v4.37.0-rc2
+    accepted the same export in verified mode. A clean build reproduced
+    both exports byte for byte. The challenge passed the local notation,
+    rendering and source checks. In a further advisory check, NanoDa
+    gave no verdict within 30 minutes or on a four-hour retry with
+    two workers.
+
+    Audit.lean lists axiom dependencies for 253 results and checks all
+    declarations of the local solution modules, including private and
+    generated declarations. A separate Lean kernel replay of these
+    253 results passed. It used only propext, Classical.choice and
+    Quot.sound. Regenerating the tables and bounds.csv reproduced the
+    supplied files. No separate human review of this revision is claimed.
+
+alignment:
+  namespace: Shannon.Complete
+  statements:
+    - source: For sets of words the indexed code condition is exactly separation of every distinct triple.
+      lean: Shannon.Complete.independent_iff
+      module: CompleteGraph.FiniteWords
+      status: proved
+    - source: The finite code maximum is attained by a set of words.
+      lean: Shannon.Complete.alpha_greatest
+      module: CompleteGraph.FiniteWords
+      status: proved
+    - source: For a positive alphabet the capacity is the supremum of the roots over positive lengths.
+      lean: Shannon.Complete.k_eq_sup_alpha
+      module: CompleteGraph.Extremal
+      status: proved
+    - source: For a fixed positive alphabet the roots of the finite maxima converge to its capacity.
+      lean: Shannon.Complete.alpha_limit
+      module: CompleteGraph.FiniteWords
+      status: proved
+    - source: Every binary word can be used, giving 2^d words at length d.
+      lean: Shannon.Complete.alpha_binary
+      module: CompleteGraph.Extremal
+      status: proved
+    - source: On at least two letters the length-one maximum is two.
+      lean: Shannon.Complete.alpha_one
+      module: CompleteGraph.Extremal
+      status: proved
+    - source: On at least two letters the length-two maximum is four.
+      lean: Shannon.Complete.alpha_two
+      module: CompleteGraph.LengthTwo
+      status: proved
+    - source: The largest sunflower-free family of r-sets exists even with unrestricted finite ground set.
+      lean: Shannon.Complete.M₃_greatest
+      module: CompleteGraph.Extremal
+      status: proved
+    - source: A length-d code gives a sunflower-free family of d-sets of the same size.
+      lean: Shannon.Complete.alpha_le_M₃
+      module: CompleteGraph.FiniteWords
+      status: proved
+    - source: For b ≥ 0, c₃ ≤ b exactly when every uniform family of positive rank r has size at most b^r under the exclusion.
+      lean: Shannon.Complete.c₃_le_iff
+      module: CompleteGraph.Constant
+      status: proved
+    - source: A nonnegative exponential bound for such families is equivalent to the same ceiling for every positive alphabet.
+      lean: Shannon.Complete.uniform_iff
+      module: CompleteGraph.Uniform
+      status: proved
+    - source: The base c₃ is the supremum of the roots of the uniform maxima at positive ranks.
+      lean: Shannon.Complete.c₃_eq_uniform
+      module: CompleteGraph.UniformLimit
+      status: proved
+    - source: The supremum of the complete capacities over positive alphabet sizes is c₃.
+      lean: Shannon.Complete.c₃_eq
+      module: CompleteGraph.Constant
+      status: proved
+    - source: The ordered capacities have the same supremum c₃.
+      lean: Shannon.Complete.c₃_eq_ordered
+      module: CompleteGraph.Ordered
+      status: proved
+    - source: For a positive alphabet the ordered capacity is at most the complete capacity.
+      lean: Shannon.Complete.o_le_k
+      module: CompleteGraph.Ordered
+      status: proved
+    - source: The ordered capacities converge to c₃.
+      lean: Shannon.Complete.tendsto_o
+      module: CompleteGraph.Ordered
+      status: proved
+    - source: The complete capacities and roots of the uniform maxima both converge to c₃.
+      lean: Shannon.Complete.limits
+      module: CompleteGraph.UniformLimit
+      status: proved
+    - source: The finite code rates converge to c₃ as alphabet size and word length both tend to infinity.
+      lean: Shannon.Complete.joint_limit
+      module: CompleteGraph.JointLimit
+      status: proved
+    - source: The six-point family of ten triples gives c₃ ≥ √10.
+      lean: Shannon.Complete.sqrt_ten_le_c₃
+      module: CompleteGraph.Families
+      status: proved
+    - source: For n ≥ 2 the gap estimate is kₙ + 1/c₃^(n−2) ≤ c₃, including the infinite case.
+      lean: Shannon.Complete.gap_extended
+      module: CompleteGraph.Threshold
+      status: proved
+    - source: Increasing a positive alphabet size strictly increases the capacity.
+      lean: Shannon.Complete.k_strict
+      module: CompleteGraph.Gap
+      status: proved
+    - source: Every positive finite alphabet has capacity strictly below c₃.
+      lean: Shannon.Complete.k_lt_c₃
+      module: CompleteGraph.Gap
+      status: proved
+    - source: The binary weighted capacity F(t) equals t exactly when t ≥ c₃, for t ≥ 0.
+      lean: Shannon.Complete.binary_threshold
+      module: CompleteGraph.Threshold
+      status: proved
+    - source: The base is the infimum of the fixed points t ≥ 1, with empty infimum +∞.
+      lean: Shannon.Complete.c₃_eq_fixed
+      module: CompleteGraph.Threshold
+      status: proved
+    - source: For b ≥ 0, every family of more than b^r distinct r-sets forces a three-petal sunflower exactly when all kₙ for positive n are at most b.
+      lean: Shannon.Complete.sunflower_iff_capacities
+      module: CompleteGraph.FiniteBase
+      status: proved
+    - source: Given a nonnegative sunflower bound, the real supremum and both capacity limits equal the least nonnegative such bound.
+      lean: Shannon.Complete.real_supremum
+      module: CompleteGraph.FiniteBase
+      status: proved
+    - source: Given a nonnegative uniform bound, all three real limits agree with the least such bound and least fixed point, and the finite gap holds.
+      lean: Shannon.Complete.real_limits
+      module: CompleteGraph.RealLimit
+      status: proved
+    - source: An r-uniform witness with M members on d points gives kₙ ≥ M^((1−(1−r/d)^(n−1))/r) for positive r and n.
+      lean: Shannon.Complete.family_bound
+      module: CompleteGraph.Families
+      status: proved
+    - source: With q = Θ(S₂)−1, iterate x ↦ 1+qx from 2 for n−2 steps to bound kₙ from below for n ≥ 2.
+      lean: Shannon.Complete.geometric
+      module: CompleteGraph.Solution
+      status: proved
+    - source: For Q ≥ 0 a ceiling k₄ < 1+Q+2Q² implies Θ(S₂) < 1+Q.
+      lean: Shannon.Complete.sunflower_of_four
+      module: CompleteGraph.Solution
+      status: proved
+    - source: For every positive n, kₙ < F(kₙ) ≤ kₙ₊₁.
+      lean: Shannon.Complete.binary_strict_step
+      module: CompleteGraph.Solution
+      status: proved
+    - source: The ten triples on six positions give 10x³F(x³/10) ≤ F(x)⁶ for x > 0.
+      lean: Shannon.Complete.binary_six_step
+      module: CompleteGraph.Solution
+      status: proved
+    - source: The refined contact cut gives F(1.1071233555974) > 1.649559634484861.
+      lean: Shannon.Complete.binary_return_refined
+      module: CompleteGraph.Solution
+      status: proved
+    - source: For positive u and t the two explicit secant inequalities turn f ≤ F(u) into 2t+1 ≤ k₄².
+      lean: Shannon.Complete.four_of_mass
+      module: CompleteGraph.Solution
+      status: proved
+    - source: The thirteen-word construction gives a quadratic lower bound for k₄² from Θ(S₂).
+      lean: Shannon.Complete.four_closed
+      module: CompleteGraph.Four
+      status: proved
+    - source: The sign lift gives 2k₄ ≤ k₃².
+      lean: Shannon.Complete.projective
+      module: CompleteGraph.Projective
+      status: proved
+    - source: The one-letter capacity equals one.
+      lean: Shannon.Complete.k_one
+      module: CompleteGraph.Gap
+      status: proved
+    - source: The two-letter capacity equals two.
+      lean: Shannon.Complete.k_two
+      module: CompleteGraph.Gap
+      status: proved
+    - source: A ternary triple is weak exactly when its sum vanishes modulo three.
+      lean: Shannon.Complete.K_three
+      module: CompleteGraph.Basic
+      status: proved
+    - source: The three-letter capacity equals cap-set capacity.
+      lean: Shannon.Complete.k_three
+      module: CompleteGraph.Basic
+      status: proved
+    - source: For any t > 0 the polynomial bound gives k₃³t² ≤ (1+t+t²)³.
+      lean: Shannon.Complete.ternary_cube
+      module: CompleteGraph.Ternary
+      status: proved
+    - source: At t = (√33−1)/8 this gives k₃³ ≤ (5589+891√33)/512.
+      lean: Shannon.Complete.ternary_exact
+      module: CompleteGraph.Ternary
+      status: proved
+    - source: The exact algebraic ceiling implies k₃ < 2.755104613023633001.
+      lean: Shannon.Complete.upper_three
+      module: CompleteGraph.Ternary
+      status: proved
+    - source: For every alphabet of at least twenty letters the capacity exceeds three.
+      lean: Shannon.Complete.above_three
+      module: CompleteGraph.Records
+      status: proved
+    - source: One length threshold gives more than 3^d words for every alphabet of at least twenty letters.
+      lean: Shannon.Complete.alpha_above_three
+      module: CompleteGraph.AlphaBounds
+      status: proved
+    - source: Strict bounds 2.441271042380505 < k(4) < 3.494075659390222.
+      lean: Shannon.Complete.interval_4
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 2.547825616157385 < k(5) < 4.155876207173069.
+      lean: Shannon.Complete.interval_5
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 2.629403860106988 < k(6) < 4.755081724803428.
+      lean: Shannon.Complete.interval_6
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 2.693724619772891 < k(7) < 5.302393540636391.
+      lean: Shannon.Complete.interval_7
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 2.74647075521646 < k(8) < 5.806769841224131.
+      lean: Shannon.Complete.interval_8
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 2.790432340107149 < k(9) < 6.275475648965431.
+      lean: Shannon.Complete.interval_9
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 2.827363597157237 < k(10) < 6.607452135084.
+      lean: Shannon.Complete.interval_10
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 2.858593165801435 < k(11) < 6.901144519169.
+      lean: Shannon.Complete.interval_11
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 2.885305772869207 < k(12) < 7.173195086806.
+      lean: Shannon.Complete.interval_12
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 2.908377834679966 < k(13) < 7.419695310537.
+      lean: Shannon.Complete.interval_13
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 2.928325730777562 < k(14) < 7.648269150939.
+      lean: Shannon.Complete.interval_14
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 2.945608653185484 < k(15) < 7.864810371021.
+      lean: Shannon.Complete.interval_15
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 2.960741571500384 < k(16) < 8.070232088962.
+      lean: Shannon.Complete.interval_16
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 2.974157958109531 < k(17) < 8.269322245022.
+      lean: Shannon.Complete.interval_17
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 2.986103150761327 < k(18) < 8.459204826362.
+      lean: Shannon.Complete.interval_18
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 2.996881543294099 < k(19) < 8.640206184333.
+      lean: Shannon.Complete.interval_19
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.006669665081089 < k(20) < 8.812886447705.
+      lean: Shannon.Complete.interval_20
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.015577936172202 < k(21) < 8.978168987368.
+      lean: Shannon.Complete.interval_21
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.023704813242526 < k(22) < 9.137316385945.
+      lean: Shannon.Complete.interval_22
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.031137186045813 < k(23) < 9.295074894648.
+      lean: Shannon.Complete.interval_23
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.03795494431808 < k(24) < 9.45069933439.
+      lean: Shannon.Complete.interval_24
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.044215099508392 < k(25) < 9.596984529698.
+      lean: Shannon.Complete.interval_25
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.04997244073424 < k(26) < 9.969108324073773.
+      lean: Shannon.Complete.interval_26
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.068991209958427 < k(30) < 10.504614388177038.
+      lean: Shannon.Complete.interval_30
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.076601567822858 < k(32) < 10.753026436941449.
+      lean: Shannon.Complete.interval_32
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.098476742051001 < k(40) < 11.647304939090766.
+      lean: Shannon.Complete.interval_40
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.112434462977813 < k(48) < 12.421734883363297.
+      lean: Shannon.Complete.interval_48
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.115180928883419 < k(50) < 12.60091898033459.
+      lean: Shannon.Complete.interval_50
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.129088622437638 < k(64) < 13.732700102337857.
+      lean: Shannon.Complete.interval_64
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.144825293563111 < k(100) < 16.010563646460989.
+      lean: Shannon.Complete.interval_100
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.15019751698165 < k(128) < 17.414901555307676.
+      lean: Shannon.Complete.interval_128
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.158044455083716 < k(256) < 22.010445125684431.
+      lean: Shannon.Complete.interval_256
+      module: CompleteGraph.Selected
+      status: proved
+    - source: Strict bounds 3.160826547546577 < k(512) < 27.772963507589735.
+      lean: Shannon.Complete.interval_512
+      module: CompleteGraph.Selected
+      status: proved
+    - source: For n ≥ 1 the lower bound is √10 exp(−9.618 n^(−log₂ 3)), strictly.
+      lean: Shannon.Complete.lower_9618
+      module: CompleteGraph.General
+      status: proved
+    - source: For n ≥ 1 improve the coefficient to 9.36 and replace n by n+2.
+      lean: Shannon.Complete.lower_curve
+      module: CompleteGraph.Curve
+      status: proved
+    - source: For n ≥ 4 the logarithmically shifted lower bound holds together with the cubic and square-root ceilings.
+      lean: Shannon.Complete.bounds_refined
+      module: CompleteGraph.Results
+      status: proved
+    - source: The shifted lower expression from the combined theorem tends to √10.
+      lean: Shannon.Complete.lower_envelope_tendsto
+      module: CompleteGraph.Asymptotics
+      status: proved
+    - source: For n ≥ 512 the stronger lower estimate starts with shift 10.9 and a logarithmic correction.
+      lean: Shannon.Complete.lower_log_tail
+      module: CompleteGraph.Progress.Tail
+      status: proved
+    - source: Any positive strict lower bound below √10 at a positive alphabet size gives an explicit continuation at all larger sizes.
+      lean: Shannon.Complete.lower_restart
+      module: CompleteGraph.Restart
+      status: proved
+    - source: For n ≥ 3 the two-slot bound gives kₙ ≤ 1+2√(n−2).
+      lean: Shannon.Complete.square_root
+      module: CompleteGraph.Inversion
+      status: proved
+    - source: For n ≥ 4 the rank correction gives kₙ³ < 42.10676814n−103.96861125.
+      lean: Shannon.Complete.cube_root
+      module: CompleteGraph.Cube
+      status: proved
+    - source: For n ≥ 4 the same trials give kₙ³ ≤ 42.106768139(n−2.4691662611).
+      lean: Shannon.Complete.cube_refined
+      module: CompleteGraph.Precision
+      status: proved
+    - source: For n ≥ 4 the uniform affine upper estimate gives kₙ³ < 41.9847n−0.1.
+      lean: Shannon.Complete.cube_uniform
+      module: CompleteGraph.Explicit
+      status: proved
+    - source: For n ≥ 4 an unequal-price construction gives the explicit logarithmic correction to 41.852738837631.
+      lean: Shannon.Complete.cube_log
+      module: CompleteGraph.Explicit.Log
+      status: proved
+    - source: Every L > 41.852738837631 eventually satisfies kₙ³ < L(n−2.4999).
+      lean: Shannon.Complete.cube_eventually_of_lt
+      module: CompleteGraph.Explicit.Log
+      status: proved
+    - source: The capacities have growth O(n^(1/3)).
+      lean: Shannon.Complete.k_isBigO
+      module: CompleteGraph.Asymptotics
+      status: proved
+    - source: For n ≥ 4 and d ≥ 1 the cube of the length-d maximum is less than (41.9847n−0.1)^d.
+      lean: Shannon.Complete.alpha_uniform
+      module: CompleteGraph.Results
+      status: proved
+    - source: The two-parameter matrix bound holds for n ≥ 4, a ≥ 1 and 0 < s < 1.
+      lean: Shannon.Complete.clifford
+      module: CompleteGraph.Arms.Capacity
+      status: proved
+    - source: For fixed n ≥ 4 the finite maxima satisfy the combined upper and lower estimates at every sufficiently large length.
+      lean: Shannon.Complete.alpha_refined
+      module: CompleteGraph.Results
+      status: proved
+    - source: For n ≥ 3 and sorted nonnegative weights the squared norm in the square-root estimate omits the two smallest weights.
+      lean: Shannon.Complete.square_root_mass
+      module: CompleteGraph.Solution
+      status: proved
+    - source: For n ≥ 4 and sorted nonnegative weights with positive maximum the strict cubic bound discounts the three smallest weights.
+      lean: Shannon.Complete.cube_root_mass
+      module: CompleteGraph.Solution
+      status: proved
+    - source: For any nonnegative weights on a positive alphabet the ordered comparisons hold for every pair of permutations.
+      lean: Shannon.Complete.ordered_mass
+      module: CompleteGraph.Solution
+      status: proved

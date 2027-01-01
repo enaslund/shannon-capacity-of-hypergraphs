@@ -1,0 +1,122 @@
+version: v0.4
+
+project:
+  name: Three-term progression-free sets over the field of eleven elements
+  description: >-
+    How large can a subset of 𝔽₁₁ⁿ be if it contains no nonconstant
+    three-term arithmetic progression? We prove that the exponential
+    growth rate of the maximum size exceeds 6.721941038178462830506515669704.
+    The midpoint occupies the same role in every coordinate.
+
+    A recursion on 47 states writes three digits at a time. Some of the
+    prefixes run along lines. A second recursion bounds the values of
+    their parameter sets. Lean checks both constructions and an integer
+    certificate that combines the resulting inequalities.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 11B75]
+
+sources:
+  - title: Three-coordinate recursion for progression-free sets over the field of eleven elements
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@5c9c707c65199e89a91ee79896229b26ddab1bfc
+      findings/2026-12-30-f11-3ap.md
+      data/constructions/2026-12-30-p11-3ap/README.md
+      data/constructions/2026-12-30-p11-3ap/rows.json
+    relationship: adapts
+    note: >-
+      We use the ordered rows, terminals, alphabets, templates and nested
+      orders of the witness. We give a valuation proof of its full
+      30-place strict bound.
+
+  - title: Finite verification of the three-term progression bound over the field of eleven elements
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@5c9c707c65199e89a91ee79896229b26ddab1bfc
+      data/certificates/2026-12-30-p11-3ap-independent-audit/REPORT.md
+      data/certificates/2026-12-30-p11-3ap-independent-audit/check.py
+    relationship: background
+    note: >-
+      The audit supplies a digest and checks of the source construction.
+      We verify the finite conditions directly in Lean and use a separate
+      arithmetic certificate.
+
+related_formalizations:
+  - id: enaslund/shannon-capacity-of-hypergraphs@1e7bc01807d43ca7062c0b134398aefc1b3e1aaf
+    relationship: builds-on
+    note: >-
+      The pinned Shannon library supplies the code model, simultaneous
+      valuations, the quotient inequality and theorems on code growth.
+      We specialize them to the relation x + z = y + y over ZMod 11.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex, OpenAI GPT-6]
+      framework: Codex
+      tool_setup: >-
+        Python translated the witness, constructed tables of suffix
+        exclusions and found reference values and integer weights.
+        Lean checks the tables and recomputes the inequalities and exact
+        balances by kernel reduction. The proof needs no external data
+        files or numerical solver.
+      prompting_notes: >-
+        Eric Naslund specified the target, the source material and the
+        repository conventions. Codex developed the proofs, prepared the
+        certificate and documentation and ran the local checks.
+
+fidelity:
+  divergences: >-
+    The decimal is the exact rational in the source. We prove that
+    the supremum of the finite code rates is also the limit of the
+    nth roots of the largest ThreeAPFree set sizes. The conclusion for
+    individual dimensions holds for every sufficiently large n.
+
+    A free final digit compensates for each two-digit block. We start
+    the three recursive phases empty and take a supremum over all
+    depths in place of the source's expansion to depth 66. The fixed
+    phase is included directly in each template. One valuation and an
+    exactly balanced sum of logarithmic inequalities replace the path
+    distribution and the fixed-multiplicity calculation.
+
+review:
+  status: self-assessed
+  notes: >-
+    The project passed lake build, lake comparator and lake comparator
+    --paranoid. The three proofs use only propext, Classical.choice and
+    Quot.sound. All six definition bodies match by reflexivity. An
+    automated check compared the Lean data to the source rows, terminals
+    and templates and recomputed all 51 balances and the positive gap.
+    Both modes of the source audit passed. No independent human review
+    is claimed.
+
+alignment:
+  namespace: Shannon
+  statements:
+    - source: Strict capacity bound in the three-coordinate recursion
+      lean: Shannon.f11_record
+      module: F11.Solution
+      status: proved
+      note: Θ(P_{11,3}) > 6.721941038178462830506515669704.
+
+    - source: Limit formulation at the start of the construction note
+      lean: Shannon.f11_rate_tendsto
+      module: F11.Solution
+      status: proved
+      note: The nth root of the largest progression-free set size tends to capacity.
+
+    - source: Consequence of the strict bound for all sufficiently large dimensions
+      lean: Shannon.large_f11_three_ap_free
+      module: F11.Solution
+      status: proved
+      note: >-
+        Every sufficiently large n admits a ThreeAPFree set of more
+        than 6.721941038178462830506515669704ⁿ vectors.

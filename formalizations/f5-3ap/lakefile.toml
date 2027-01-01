@@ -1,0 +1,12 @@
+name = "f5ap"
+version = "0.1.0"
+defaultTargets = ["F5AP"]
+
+[[require]]
+name = "shannon"
+git = "https://github.com/enaslund/shannon-capacity-of-hypergraphs.git"
+rev = "1e7bc01807d43ca7062c0b134398aefc1b3e1aaf"
+subDir = "formalizations/2026-12-30-capset-sunflower-bound"
+
+[[lean_lib]]
+name = "F5AP"

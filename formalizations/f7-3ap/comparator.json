@@ -1,0 +1,22 @@
+{
+  "challenge_module": "F7.Challenge",
+  "solution_module": "F7.Solution",
+  "theorem_names": [
+    "Shannon.f7_threeAP_record",
+    "Shannon.f7_threeAP_rate",
+    "Shannon.large_f7_threeAP_free_sets"
+  ],
+  "definition_names": [
+    "Shannon.Weak",
+    "Shannon.IsCode",
+    "Shannon.rates",
+    "Shannon.capacity",
+    "Shannon.P73",
+    "Shannon.r₇"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

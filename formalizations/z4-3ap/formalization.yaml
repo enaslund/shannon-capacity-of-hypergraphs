@@ -1,0 +1,148 @@
+version: v0.4
+
+project:
+  name: Three-term progression-free sets modulo four
+  description: >-
+    Let r(n) be the largest size of a subset of (ℤ/4ℤ)ⁿ containing no
+    three distinct points x, y, z with x + z = 2y. We prove that the
+    n-th roots of r(n) converge to a limit T and that
+    T > 3.027886516939529631716935613535. In every sufficiently large
+    dimension n there is such a set with more than
+    3.027886516939529631716935613535ⁿ points.
+
+    Four ordered tables in nine coordinates give the strict bound by
+    simultaneous quotient recursion. An independent construction in
+    eight-coordinate blocks proves T ≥ 6980^(1/8) > 3.02330475 and
+    r(1536) > 1.23 × 82^384. Lean checks both constructions, including
+    the exact coefficient comparison for dimension 1536.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: [11B75, 05D05]
+
+sources:
+  - title: Three distinct terms modulo four by quotient recursion
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@bd7e9b76121d7904f88922a9307be353e1a89569
+      findings/2026-12-30-z4-3ap.md
+      data/constructions/2026-12-30-z4-3ap/construction.md
+      data/constructions/2026-12-30-z4-3ap/witness.json
+      data/constructions/2026-12-30-z4-3ap/ordered.json
+      data/certificates/2026-12-30-z4-3ap-check/REPORT.md
+      data/certificates/2026-12-30-z4-3ap-check/check.py
+    relationship: formalizes
+    note: >-
+      These notes and data give the simultaneous quotient bound, the
+      ordered parity construction and the rank sum 6252 for 192 blocks.
+
+  - title: Caps and progression-free sets in ℤₘⁿ
+    authors: [Christian Elsholtz, Péter Pál Pach]
+    type: paper
+    id: https://arxiv.org/abs/1903.08266v1
+    location: Section 5, proof of Lemma 5.1.
+    relationship: background
+    note: The parity and high bits describe the midpoint condition modulo four.
+
+related_formalizations:
+  - id: enaslund/lower-bounds-shannon-capacity@bd7e9b76121d7904f88922a9307be353e1a89569
+    relationship: builds-on
+    note: >-
+      The earlier proofs in lean/Z4ThreeTerm.lean, lean/Z4ThreeTermRecursion.lean
+      and lean/Z4ThreeTermWitness.lean give the recursive rate and ordered
+      construction. This development reorganizes the recursion, generates
+      graph projections from the edge orders, compresses the ordered rows
+      into cosets and proves the limit formula. It replaces the label bound
+      255 by 118 and proves the finite coefficient bound in Lean.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex, OpenAI GPT-6]
+      framework: Codex
+      tool_setup: >-
+        Python converted the source data to Lean literals and checked
+        the coset expansions against the original lists. Lean generates
+        auxiliary tables at elaboration time. The kernel verifies the
+        finite conditions and all numerical inequalities by reduction.
+        The build needs neither the source checkout nor Python.
+      prompting_notes: >-
+        Eric Naslund specified the mathematical target, source files and
+        Palomar conventions. Codex adapted the earlier proofs, developed
+        the growth and counting arguments, prepared the certificates and
+        ran the local checks.
+
+fidelity:
+  divergences: >-
+    The three lower bounds are unconditional. Free permits equal endpoints,
+    even with a different midpoint. Cancellation makes this equivalent to
+    excluding three distinct terms. The supremum defining T runs over
+    positive dimensions, and rate_tendsto identifies it with the limit.
+
+    The strict decimal is an exact rational. Lean proves a uniform lower
+    estimate up to a constant at that rate plus 10^(-44). For the finite
+    bound it extracts a digit of the generating polynomial raised to the
+    192nd power. The statements concern existence and size. They make no
+    optimality claim for the slice or the recursion and do not certify
+    the separate indexing software.
+
+review:
+  status: self-assessed
+  notes: >-
+    The solution uses only propext, Classical.choice and Quot.sound.
+    Local checks passed for all six statements and three definitions
+    with lake comparator. Palomar's pinned Con-Ron and the bundled
+    NanoDa both accepted the solution export.
+
+    The compiled Lean data agree with the source tables for all 256
+    ordered rows, the four parity tables, the auxiliary alphabets,
+    both graph edge orders and every projection column in the two grids.
+    The source checker in data/certificates/2026-12-30-z4-3ap-check/
+    also passed its 32,394,984 local transition checks and rejected all
+    21 mutations. The checks reported here are automated. No independent
+    human review of this revision is claimed.
+
+alignment:
+  namespace: Z4ThreeTerm
+  statements:
+    - source: Product argument and limiting growth rate
+      lean: Z4ThreeTerm.rate_tendsto
+      module: Solution
+      status: proved
+      note: The n-th roots of r(n) converge to T.
+
+    - source: Four simultaneous quotient recursions
+      lean: Z4ThreeTerm.quotient_bound
+      module: Solution
+      status: proved
+      note: T > 3.027886516939529631716935613535.
+
+    - source: Eventual lower bound in ordinary dimensions
+      lean: Z4ThreeTerm.large_sets
+      module: Solution
+      status: proved
+      note: Every sufficiently large n admits more than 3.027886516939529631716935613535ⁿ points.
+
+    - source: Partition into rank sums for m eight-coordinate blocks
+      lean: Z4ThreeTerm.eight_blocks
+      module: Solution
+      status: proved
+      note: 6980^m ≤ (118m + 1) r(n) whenever 8m ≤ n.
+
+    - source: Ordered parity lower bound
+      lean: Z4ThreeTerm.ordered_bound
+      module: Solution
+      status: proved
+      note: 3.02330475 < 6980^(1/8) ≤ T.
+
+    - source: Single rank sum in dimension 1536
+      lean: Z4ThreeTerm.finite_bound
+      module: Solution
+      status: proved
+      note: 123 × 82^384 < 100 r(1536).

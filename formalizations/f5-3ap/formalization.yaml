@@ -1,0 +1,161 @@
+version: v0.4
+
+project:
+  name: Progression-free sets over the five-element field
+  description: >-
+    We prove that the exponential growth rate of the largest subset of 𝔽₅ⁿ
+    in which x + z = 2y forces x = y = z exceeds
+    3.341473276251713614155991730449. If all coordinates must be nonzero,
+    the growth rate still exceeds
+    3.303563351305440025333591073134649061540551.
+
+    For each alphabet we identify the limit of the nth roots of the
+    maximum sizes with the corresponding role-ordered Shannon capacity.
+    We also give strict size bounds in every sufficiently large dimension.
+    Lean checks the finite alphabets, the recursions on pairs of suffix
+    lists and the exact numerical comparisons.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 11B75]
+
+sources:
+  - title: Marked pivots and quotient recursions for 3-AP-free sets over 𝔽₅
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@1025d23f17c34e57bacb0aa5bbe0611673b45f39
+      findings/2026-12-30-f5-3ap.md
+      data/constructions/2026-12-30-f5-marked-pivots/README.md
+      data/constructions/2026-12-30-f5-marked-pivots/punctured.md
+    relationship: formalizes
+    note: >-
+      The 63-coordinate singleton construction, the 237-coordinate
+      nonzero recursion and the refined 123-coordinate construction
+      give the three strict bounds.
+
+  - title: Finite witnesses for the marked pivots
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@1025d23f17c34e57bacb0aa5bbe0611673b45f39
+      data/constructions/2026-12-30-f5-marked-pivots/lists.json
+      data/constructions/2026-12-30-f5-marked-pivots/tails.json
+      data/constructions/2026-12-30-f5-marked-pivots/refinements.json
+      data/constructions/2026-12-30-f5-marked-pivots/punctured.json
+    relationship: adapts
+    note: >-
+      The Lean definitions encode the lists, orders and small quotients.
+      Induction on the positions of the marks handles the long lists.
+
+  - title: Finite verification of marked-pivot progressions over 𝔽₅
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@1025d23f17c34e57bacb0aa5bbe0611673b45f39
+      data/certificates/2026-12-30-f5-marked-pivots-check/REPORT.md
+      data/certificates/2026-12-30-f5-marked-pivots-check/verify.py
+    relationship: background
+    note: >-
+      The audit describes the corrected orders and checks the counts
+      and inequalities independently. The Lean proofs use no external
+      computation as a premise.
+
+related_formalizations:
+  - id: enaslund/shannon-capacity-of-hypergraphs@1e7bc01807d43ca7062c0b134398aefc1b3e1aaf
+    relationship: builds-on
+    note: >-
+      We use the general code model, the limit theorem for code sizes
+      and the simultaneous valuation and quotient theorems from the
+      pinned Shannon library.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6]
+      framework: Codex
+      tool_setup: >-
+        Python and C++ were used to explore the finite constructions,
+        transcribe data and check numerical witnesses during development.
+        All proof inputs are in the Lean sources and pinned dependencies.
+      prompting_notes: >-
+        Eric Naslund supplied the mathematical target, the construction
+        and certificate locations and the Palomar conventions. Codex
+        wrote the formalization and guide and ran the local checks.
+
+status:
+  scope: Three strict capacity bounds, two limits and two existence theorems.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    The midpoint is the same word in every coordinate. The capacity
+    definition takes the supremum of finite code rates. Mathlib's
+    addRothNumber expresses the maximum size in the limit statements.
+
+    All three bounds use the exact decimals in the source. A common
+    multiplicative valuation supplies the product comparisons used
+    in the double normalization argument. We prove growth by testing
+    positive integer columns and bound changes in the refined prices
+    by forward differences. These proofs avoid spectral radius
+    calculations and floating point arithmetic.
+
+review:
+  status: self-assessed
+  notes: >-
+    The project passed lake build, lake comparator and lake comparator
+    --paranoid. Local checks also passed for the isolated challenge,
+    the Verso rendering and a separate replay with Palomar's pinned
+    con-ron in verified mode. Lean reports exactly the stated axioms
+    for all seven theorems. The only placeholders are the theorem
+    statements in F5AP.Challenge.
+
+alignment:
+  namespace: Shannon
+  statements:
+    - source: Refined bound in section 4 of the construction
+      lean: Shannon.f5_3ap_record
+      module: F5AP.Solution
+      status: proved
+      note: Θ(P₅,₃) > 3.341473276251713614155991730449.
+
+    - source: Capacity as the limiting growth rate of r₃(n)
+      lean: Shannon.f5_3ap_growth
+      module: F5AP.Solution
+      status: proved
+      note: The nth root of the Roth number of 𝔽₅ⁿ tends to Θ(P₅,₃).
+
+    - source: Size consequence of the refined bound
+      lean: Shannon.large_f5_3ap_free
+      module: F5AP.Solution
+      status: proved
+      note: The strict exponential lower bound holds for all sufficiently large n.
+
+    - source: Separate singleton construction in section 3
+      lean: Shannon.f5_singleton_bound
+      module: F5AP.Solution
+      status: proved
+      note: The period F U⁸ proves Θ(P₅,₃) > 3.341140289256059186233246475504.
+
+    - source: Direct recursion in the nonzero alphabet
+      lean: Shannon.f5_nonzero_record
+      module: F5AP.Solution
+      status: proved
+      note: θ(𝔽₅ ∖ {0}) > 3.303563351305440025333591073134649061540551.
+
+    - source: Growth rate on the punctured cube
+      lean: Shannon.f5_nonzero_growth
+      module: F5AP.Solution
+      status: proved
+      note: The nth root of the Roth number of the nonzero cube tends to its capacity.
+
+    - source: Size consequence of the nonzero recursion
+      lean: Shannon.large_f5_nonzero_3ap_free
+      module: F5AP.Solution
+      status: proved
+      note: Every coordinate of every vector in the set is nonzero.

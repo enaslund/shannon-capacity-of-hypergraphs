@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Z4ThreeTerm.rate_tendsto",
+    "Z4ThreeTerm.quotient_bound",
+    "Z4ThreeTerm.large_sets",
+    "Z4ThreeTerm.eight_blocks",
+    "Z4ThreeTerm.ordered_bound",
+    "Z4ThreeTerm.finite_bound"
+  ],
+  "definition_names": [
+    "Z4ThreeTerm.Free",
+    "Z4ThreeTerm.r",
+    "Z4ThreeTerm.T"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

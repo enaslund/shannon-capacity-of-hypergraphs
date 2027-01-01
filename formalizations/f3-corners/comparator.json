@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Shannon.TernaryCorner.corner_record",
+    "Shannon.TernaryCorner.large_corner_free_sets",
+    "Shannon.TernaryCorner.corner_record_improved"
+  ],
+  "definition_names": [
+    "Shannon.TernaryCorner.Trit",
+    "Shannon.TernaryCorner.CornerFree",
+    "Shannon.TernaryCorner.r"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

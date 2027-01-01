@@ -1,0 +1,124 @@
+version: v0.4
+
+project:
+  name: A lower bound for corner-free sets over the binary field
+  description: >-
+    How large can a subset of 𝔽₂ⁿ × 𝔽₂ⁿ be if it contains no triple
+    (x, y), (x + d, y), (x, y + d) with d nonzero? We prove that the
+    n-th root of the maximum size converges to a number greater than
+    3.53915. In particular every sufficiently large dimension n admits
+    a corner-free set of size greater than 3.53915ⁿ.
+
+    A new table with six tokens for each of sixteen colors improves
+    the bound of 30 December 2026. Lean proves the recursion and checks
+    a certificate for the table, including the entropy inequalities.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 11B75]
+
+sources:
+  - title: Pair-marginal quotient recursions and signal exchange for binary corners
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@4a27d7fe22ff1edfe6396fff981398bb193866d4
+      findings/2026-12-30-f2-corners.md
+      data/constructions/2026-12-30-binary-corners/recursion.md
+      data/constructions/2026-12-30-binary-corners/witness.json
+      data/constructions/2026-12-30-binary-corners/exchanges.md
+    relationship: adapts
+    note: >-
+      The source obtains X > 3.539106292015070537858564828217
+      using signal exchange. We use its pair-marginal recursion,
+      the same assignment of the four color bits and a different
+      rational law. The search began with the ten-token table.
+
+  - title: Finite verification of binary corners
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@4a27d7fe22ff1edfe6396fff981398bb193866d4
+      data/certificates/2026-12-30-binary-corners-check/REPORT.md
+      data/certificates/2026-12-30-binary-corners-check/verify.py
+    relationship: adapts
+    note: >-
+      We used the signed elimination test in the search and adapted
+      its binary logarithm estimates. Lean checks nonnegative prices
+      on pairs and recovers the joint counts by induction.
+
+  - title: Splitting the three labels in the corner recursion
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@4a27d7fe22ff1edfe6396fff981398bb193866d4
+      data/constructions/2026-12-29-cyclic-quotients/split-labels.md
+    relationship: background
+    note: >-
+      Old labels are encoded as shifts in new binary coordinates.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex, OpenAI GPT-6]
+      framework: Codex
+      tool_setup: >-
+        C++ and Python programs searched for a smaller table, optimized
+        its weights and produced integer prices and Lean data. Lean checks
+        all finite inputs by kernel reduction. The proof needs no search
+        software or external data.
+      prompting_notes: >-
+        Eric Naslund specified the target, research sources and submission
+        conventions. Codex developed the Lean proofs, found the improved
+        certificate, wrote the documentation and ran the checks.
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    All three results are unconditional. The decimals are exact rationals.
+    We use Mathlib's IsCornerFree and define the maximum via a supremum
+    of natural numbers. We prove attainment and convergence.
+
+    The proof uses a 1,536-row law and a two-stage construction, grouping
+    the last three bits together. Its strict label inequality suffices.
+    The certificate gives uniqueness for all repeated types. We obtain
+    the source's numerical conclusion as a corollary of the stronger
+    bound. We do not formalize the separate signal exchange construction,
+    its original finite inputs or the finite-length error estimate.
+
+review:
+  status: self-assessed
+  notes: >-
+    A clean Lake build and sandboxed Comparator run passed. The bundled
+    con-ron checker in verified mode and NanoDa also type-checked the
+    solution export. A separate Python calculation reads the Lean
+    literals, tests all 19,161 triples with three supported pairs and
+    bounds the logarithms by a power series. Both numerical margins
+    are strictly positive. Seven tests with altered data were rejected.
+    The review was automated. No independent human review is claimed.
+
+alignment:
+  namespace: F2Corners
+  statements:
+    - source: Numerical conclusion of the three-copy signal exchange bound
+      lean: F2Corners.corners_bound
+      module: Solution
+      status: proved
+      note: The limit X exists and exceeds 3.539106292015070537858564828217.
+    - source: Six-token table developed for this formalization
+      lean: F2Corners.corners_record
+      module: Solution
+      status: proved
+      note: The same limit exceeds 3.53915.
+    - source: Consequence of convergence and attainment of the maximum
+      lean: F2Corners.large_corner_free_sets
+      module: Solution
+      status: proved
+      note: Every sufficiently large n admits a corner-free set larger than 3.53915ⁿ.
