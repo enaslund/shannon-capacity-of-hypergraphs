@@ -124,6 +124,12 @@ lake comparator
 
 The project pins [Lean](lean-toolchain) and its [dependencies](lake-manifest.json).
 Comparator uses Bubblewrap on Linux with user namespaces enabled.
+[comparator.json](comparator.json) names the six theorems and leaves no
+definition holes. Comparator checks that the challenge and the solution
+state them identically, then follows every constant those statements use.
+The definitions `Free`, `r` and `T` must therefore agree in full,
+including their bodies.
+
 All certificate data are in Lean. The uses of `eval%` generate data only.
 For example, [Generate](Z4ThreeTerm/Generate.lean) computes preimages
 of binary unit vectors. The kernel checks the resulting matrices and

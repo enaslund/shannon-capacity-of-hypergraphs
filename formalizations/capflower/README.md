@@ -418,8 +418,10 @@ lake comparator
 lake comparator --paranoid
 ```
 
-Comparator checks the 36 theorems and 12 definitions listed in
-[comparator.json](comparator.json). It uses Bubblewrap on Linux. The independent statement template
+Comparator checks the 36 theorems listed in [comparator.json](comparator.json).
+There are no definition holes. Every definition used by the statements,
+directly or through other definitions, must have the same body in the
+template and the solution. It uses Bubblewrap on Linux. The independent statement template
 `Capflower.Challenge` contains the expected `sorry` placeholders.
 `Capflower.Solution` proves every listed statement. Its public proofs use
 only `propext`, `Classical.choice` and `Quot.sound`.

@@ -37,10 +37,13 @@ lake comparator
 The [challenge](F7/Challenge.lean) states the problem independently.
 It contains the three expected `sorry` placeholders. The
 [solution](F7/Solution.lean) imports the proofs without importing the
-challenge. The [comparator](comparator.json) checks three theorems and
-six definitions. The permitted axioms are `propext`, `Classical.choice`
-and `Quot.sound`. The [Palomar metadata](formalization.yaml) identifies
-the project, sources and public statements.
+challenge. The [comparator](comparator.json) compares the three theorems
+and every constant their statements depend on, including the bodies of
+`Weak`, `IsCode`, `rates`, `capacity`, `P73` and `r₇`. It lists no
+`definition_names`, so no definition is left as a hole. The permitted
+axioms are `propext`, `Classical.choice` and `Quot.sound`. The
+[Palomar metadata](formalization.yaml) identifies the project, sources
+and public statements.
 
 For additional verification, `lake comparator --paranoid` runs the five
 other checkers bundled with the pinned Lean toolchain. This takes longer

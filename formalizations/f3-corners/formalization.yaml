@@ -96,7 +96,10 @@ fidelity:
 review:
   status: self-assessed
   notes: >-
-    The project passed lake build and lake comparator locally. Comparator
+    The project passed lake build and lake comparator locally. The
+    comparator configuration names the three theorems and no definition
+    holes, so the bodies of all definitions in the dependency closure
+    of their statements must agree in Challenge and Solution. Comparator
     also accepted the exports with the Challenge compiled separately
     against the pinned dependencies. Both con-ron v4.37.0-rc2 in
     verified mode and NanoDa accepted the same Solution export.

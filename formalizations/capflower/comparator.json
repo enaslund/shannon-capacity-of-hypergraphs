@@ -39,20 +39,6 @@
     "Shannon.capflower_finite",
     "Shannon.capflower_rate"
   ],
-  "definition_names": [
-    "Shannon.Weak",
-    "Shannon.IsCode",
-    "Shannon.rates",
-    "Shannon.capacity",
-    "Shannon.C3",
-    "Shannon.S2",
-    "Shannon.Ak",
-    "Shannon.CF",
-    "Shannon.Cyclic3",
-    "Shannon.weightedRates",
-    "Shannon.weightedCapacity",
-    "Shannon.capsetSunflower"
-  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

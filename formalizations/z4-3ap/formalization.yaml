@@ -96,9 +96,12 @@ review:
   status: self-assessed
   notes: >-
     The solution uses only propext, Classical.choice and Quot.sound.
-    Local checks passed for all six statements and three definitions
-    with lake comparator. Palomar's pinned Con-Ron and the bundled
-    NanoDa both accepted the solution export.
+    Local checks passed for all six theorems with lake comparator.
+    The configuration leaves no definition holes. Comparator requires
+    Free, r, T and every other constant in the dependency closure of
+    the six statements to agree exactly, including definition bodies.
+    The toolchain's bundled Con-Ron and NanoDa both accepted the
+    solution export.
 
     The compiled Lean data agree with the source tables for all 256
     ordered rows, the four parity tables, the auxiliary alphabets,

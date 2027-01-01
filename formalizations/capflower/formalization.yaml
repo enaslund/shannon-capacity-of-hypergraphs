@@ -120,9 +120,13 @@ fidelity:
 review:
   status: self-assessed
   notes: >-
-    The project passed lake build, lake comparator, and lake comparator
-    --paranoid. All 36 public proofs depend only on propext,
-    Classical.choice and Quot.sound.
+    The project passed lake build and lake comparator. comparator.json
+    lists the 36 theorems and no definition_names, so Comparator also
+    checks that every definition they depend on has the same body in
+    the challenge and the solution. The bundled con-ron and NanoDa
+    kernels accepted the solution. An earlier lake comparator --paranoid run passed with
+    the twelve definitions listed as definition_names. All 36 public
+    proofs depend only on propext, Classical.choice and Quot.sound.
 
 alignment:
   namespace: Shannon

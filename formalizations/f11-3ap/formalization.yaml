@@ -90,13 +90,17 @@ fidelity:
 review:
   status: self-assessed
   notes: >-
-    The project passed lake build, lake comparator and lake comparator
-    --paranoid. The three proofs use only propext, Classical.choice and
-    Quot.sound. All six definition bodies match by reflexivity. An
-    automated check compared the Lean data to the source rows, terminals
-    and templates and recomputed all 51 balances and the positive gap.
-    Both modes of the source audit passed. No independent human review
-    is claimed.
+    The project passed lake build and lake comparator, including runs
+    with the toolchain's con-ron and NanoDa kernels. An earlier run of
+    lake comparator --paranoid on the same Lean sources also passed.
+    The three proofs use only propext, Classical.choice and Quot.sound.
+    comparator.json lists the three theorems and no definition holes, so
+    Comparator checks that every definition in the dependency closure of
+    the statements has the same type and body in the challenge and the
+    solution. An automated check compared the Lean data to the source
+    rows, terminals and templates and recomputed all 51 balances and the
+    positive gap. Both modes of the source audit passed. No independent
+    human review is claimed.
 
 alignment:
   namespace: Shannon

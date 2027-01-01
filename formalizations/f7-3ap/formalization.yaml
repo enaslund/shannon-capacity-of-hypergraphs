@@ -76,8 +76,13 @@ fidelity:
 review:
   status: self-assessed
   notes: >-
-    A clean lake build, lake comparator and lake comparator --paranoid
-    passed. Con-Ron and Con-Leche accepted the export in verified mode.
+    The comparator configuration names the three theorems and has no
+    definition holes. Lake Comparator therefore checks the bodies of
+    all definitions in the dependency closure of their statements for
+    equality. With this configuration lake build and lake comparator
+    passed, and NanoDa and Con-Ron accepted the solution export.
+    An earlier lake comparator --paranoid run on the same Lean sources
+    also passed, including Con-Leche in verified mode.
     The challenge also passed a separate build with only Mathlib and
     its dependencies. All three solution proofs use only propext,
     Classical.choice and Quot.sound.

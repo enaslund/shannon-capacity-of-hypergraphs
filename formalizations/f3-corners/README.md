@@ -263,9 +263,12 @@ import Solution
 LEAN
 ```
 
-The [comparator configuration](comparator.json) permits only
-`propext`, `Classical.choice` and `Quot.sound`. Each theorem reports
-exactly those three axioms.
+The [comparator configuration](comparator.json) names the three
+theorems and no definition holes. Comparator therefore requires every
+definition in the dependency closure of their statements, including
+`Trit`, `CornerFree` and `r`, to have the same body in Challenge and
+Solution. It permits only `propext`, `Classical.choice` and `Quot.sound`.
+Each theorem reports exactly those three axioms.
 
 Both `lake build` and `lake comparator` passed locally. Comparator also
 accepted the exported proofs against a separate build of Challenge using

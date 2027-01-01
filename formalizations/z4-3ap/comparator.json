@@ -9,11 +9,6 @@
     "Z4ThreeTerm.ordered_bound",
     "Z4ThreeTerm.finite_bound"
   ],
-  "definition_names": [
-    "Z4ThreeTerm.Free",
-    "Z4ThreeTerm.r",
-    "Z4ThreeTerm.T"
-  ],
   "permitted_axioms": [
     "propext",
     "Quot.sound",

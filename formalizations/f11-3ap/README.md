@@ -173,10 +173,13 @@ LEAN
 For [Palomar](https://palomar-registry.org/how-to-submit), use the project
 directory `formalizations/f11-3ap`. The qualified modules `F11.Challenge`
 and `F11.Solution` keep the two source files distinct from those in the
-pinned Shannon project. [comparator.json](comparator.json) lists all
-three theorems and six definitions. The challenge specifies every
-definition in full. [formalization.yaml](formalization.yaml) records the
-source revision and proof adaptations. The witness is
+pinned Shannon project. [comparator.json](comparator.json) lists the
+three theorems and no `definition_names`, so there are no definition
+holes. The challenge specifies every definition in full. Comparator
+follows the dependencies of the three statements and requires each
+definition it reaches, including `capacity` and `f11Sizes`, to have the
+same type and body in both modules. [formalization.yaml](formalization.yaml)
+records the source revision and proof adaptations. The witness is
 `data/constructions/2026-12-30-p11-3ap/rows.json` in
 `enaslund/lower-bounds-shannon-capacity`, with SHA-256
 `bb84777d10c487a7bdfd6ff727ac8d60917e59248ec6c70ba09359adf58f1b4a`.
