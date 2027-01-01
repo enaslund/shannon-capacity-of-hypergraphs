@@ -1,0 +1,10 @@
+name = "torusCapacityNote"
+version = "0.1.0"
+defaultTargets = ["TorusNote"]
+
+[[require]]
+name = "shannon"
+path = "../torus-and-large-p-3ap"
+
+[[lean_lib]]
+name = "TorusNote"
