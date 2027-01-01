@@ -36,6 +36,8 @@ above uses further inequalities and the numerical certificates.
 
 ## Lean formalization
 
+All of the bounds proven in this repository are formalized in Lean in [formalizations].
+
 The [capset and sunflower bounds](formalizations/capset-sunflower/Solution.lean) and the [other three theorems](formalizations/2026-12-28-capset-sunflower-bound/Solution.lean) are proved in Lean 4.
 The Lean kernel checks the numerical certificates for
 [capsets](formalizations/capset-sunflower/Shannon/AxialCertificate.lean),
