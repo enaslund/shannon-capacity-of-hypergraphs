@@ -2,7 +2,7 @@
 
 [All problems & bounds](CONTENTS.md) · [Open problems](OPEN_PROBLEMS.md) · [Notes](notes/) · [History](HISTORY.md)
 
-For the **capset hypergraph** $C_3$ and the **Erdős–Szemerédi sunflower hypergraph** $S_2$, we prove
+In this repository, we study upper and lower bounds for a number of Shannon Capacity problems for Hypergraphs. In particular, the result most highlighting are that for the **capset hypergraph** $C_3$ and the **Erdős–Szemerédi sunflower hypergraph** $S_2$, we prove
 
 $$
 \Theta(C_3) > 2.24540232
@@ -17,35 +17,9 @@ For **every sufficiently large** $n$, both statements hold.
 - There is a **sunflower-free family** of more than $(1.58629136)^n$ subsets of $\{1,\ldots,n\}$.
   No three distinct members $A,B,C$ satisfy $A\cap B = A\cap C = B\cap C$.
 
-## Admissible sets
-
-Independent sets in powers of $A_2$ are the admissible sets used in
-[Edel’s extended product construction](https://arxiv.org/pdf/2209.10045#page=2).
-They play a role in the recursion for sunflower-free sets and capsets. Let $A_n$
-denote the generalization to $n$ nonzero symbols. We prove
-
-$$
-\Theta(A_2)>1.9293892
-\qquad\text{and}\qquad
-\Theta(A_n)=2 \quad\text{for every }n\ge 3.
-$$
-
-## Why the bounds hold for every sufficiently large dimension
-
-Write $\alpha_m(H)$ for the largest independent set size in the $m$-th
-power of $H$. The Shannon capacity is
-$\Theta(H)=\sup_{m\ge 1}\alpha_m(H)^{1/m}$.
-
-A code is an independent set of words. A strict bound $\Theta(H)>b$
-gives a code of some length $k$ with
-$M>b^k$ words. Write $n=qk+s$ with $0\le s<k$. Concatenating $q$ copies
-of the code and appending $s$ fixed coordinates gives $M^q$ words of
-length $n$. Since $M^{q/n}$ tends to $M^{1/k}>b$, the resulting code
-has more than $b^n$ words for every sufficiently large $n$.
-
 ## Quotient recursion
 
-In this repository we prove new lower bounds for various capacity problems using a new recursive approach that I call *quotient recursion* that can actually solve Hypergraph capacity problems.
+In this repository almost all of the new lower bounds for capacity problems are proven using a new recursive approach that I call *quotient recursion* that can actually solve Hypergraph capacity problems.
 
 Quotient recursion groups words into blocks and records which triples of
 blocks can contain a forbidden configuration. We can then use a construction
