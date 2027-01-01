@@ -68,7 +68,7 @@ symbols, the [earlier formalization](formalizations/2026-12-28-capset-sunflower-
 proves
 
 $$
-\Theta(A_2)>1.929389206059749833994664655182
+\Theta(A_2)>1.9293892
 \qquad\text{and}\qquad
 \Theta(A_k)=2 \quad\text{for every } k\ge3.
 $$
