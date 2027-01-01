@@ -35,6 +35,7 @@ On the lower side, finite-alphabet quotient constructions and weighted sunflower
 ### Connections and transfers
 
 - **Weighted sunflower cutoff:** $c_3 = \min\{v \ge 1 : \Theta(S_2; v, 1) = v\}$ (see [sunflowers.md](sunflowers.md)).
+- **Ordered unique-maximum variant:** The ordered relation $O_n$ satisfies $o_n \le k_n \le (1 + 1/n)^n o_n$ and converges to the same constant $\lim_n o_n = c_3$ (see [ordered-maximum.md](ordered-maximum.md)).
 - **Open problem:** Whether $c_3 = \sup_n \Theta(K_n^{(3)}) = \sqrt{10}$ remains open (see [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md)).
 
 ## History

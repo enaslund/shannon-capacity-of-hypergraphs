@@ -3,6 +3,7 @@
 Chronological log of repository releases, catalogue additions, and Lean 4 formalization bundles. For the mathematical timeline of each constant, see the `History` section of its page in [`problems/`](problems/).
 
 ## 2027-01-01
+- Added problem pages for [problems/cyclic3.md](problems/cyclic3.md) ($\mathrm{Cyclic}_3$) and [problems/ordered-maximum.md](problems/ordered-maximum.md) ($O_n$).
 - Added problem pages for Seva Lev's $\{0, 1\}$-difference 3-APs ([problems/3-term-aps/seva-lev-f3.md](problems/3-term-aps/seva-lev-f3.md)) and 4-term arithmetic progressions ([problems/4-term-aps/f5.md](problems/4-term-aps/f5.md), [problems/4-term-aps/torus-and-large-p.md](problems/4-term-aps/torus-and-large-p.md)).
 - Added six end-to-end Lean 4 formalization bundles with comparator checks and updated problem pages:
   - [formalizations/f2-corners/](formalizations/f2-corners/) (`X > 3.53915`, `corners_record`, `large_corner_free_sets`, `corners_bound`)
