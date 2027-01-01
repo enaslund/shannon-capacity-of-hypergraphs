@@ -1,5 +1,7 @@
 # Shannon capacity of hypergraphs
 
+[All problems & bounds](CONTENTS.md) · [Open problems](OPEN_PROBLEMS.md) · [Notes](notes/) · [History](HISTORY.md)
+
 How many points of $\mathbb F_3^n$ can we choose without taking a whole
 affine line? We prove in Lean that **every sufficiently large** $n$
 admits such a set, called a *capset*, of size greater than $2.24540232^n$.
