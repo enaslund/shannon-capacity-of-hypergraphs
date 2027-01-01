@@ -39,7 +39,19 @@ Role-ordered ternary relation $x + z = 2y$ on $\mathbb{Z}/m\mathbb{Z}$ with fixe
 | **3-APs in $\mathbb{F}_5^n$** ($P_{5,3}$) | `> 3.3414732762517136` (`Lean 4`); $(\mathbb{F}_5^\times)^n > 3.3035633513$ (`Lean 4`) | `< 4.461577766` (`Literature`) | [3-term-aps/f5.md](problems/3-term-aps/f5.md) | [f5-3ap](formalizations/f5-3ap/) |
 | **3-APs in $\mathbb{F}_7^n$** ($P_{7,3}$) | `> 4.4552977662533764` (`Lean 4`) | `< 6.156204864` (`Literature`) | [3-term-aps/f7.md](problems/3-term-aps/f7.md) | [f7-3ap](formalizations/f7-3ap/) |
 | **3-APs in $\mathbb{F}_{11}^n$** ($P_{11,3}$) | `> 6.7219410381784628` (`Lean 4`) | `< 9.533685393` (`Literature`) | [3-term-aps/f11.md](problems/3-term-aps/f11.md) | [f11-3ap](formalizations/f11-3ap/) |
+| **Seva Lev $\{0, 1\}$-difference 3-APs in $\mathbb{F}_3^n$** ($L_3$) | `> 2.607912997` (`Pending migration`) · `> 2.595420382` (pair-sum + `Lean 4`) | `≤ 3` ($o(3^n)$ density `Literature`) | [3-term-aps/seva-lev-f3.md](problems/3-term-aps/seva-lev-f3.md) | — |
 | **3-APs on the torus & for large $p$** ($\mathbb{T}^d$, $P_m$) | $\Theta(P_m) > 0.584400\,m$, $c_{\mathbb{T}} \ge 0.583100$ (`Pending migration`) · $\ge 0.580517\,m$ (`Literature`, Lean 4) | $\limsup_{p \to \infty} \Theta(P_p)/p \le 0.841434373$ (`Literature`) | [3-term-aps/torus-and-large-p.md](problems/3-term-aps/torus-and-large-p.md) | — |
+
+---
+
+## 4-term arithmetic progressions (role-ordered)
+
+Role-ordered 4-ary relation $P_{p,4} = \{(a, a + d, a + 2d, a + 3d) : a, d \in \mathbb{F}_p\}$ for primes $p \ge 5$.
+
+| Problem | Best lower bound | Best upper bound | Page | Formalization(s) |
+|---|---|---|---|---|
+| **4-APs in $\mathbb{F}_5^n$** ($P_{5,4}$) | `> 3.823779326303925` (`Pending migration`) · `≥ 3.823622456` ($5^{5/6}$, `Literature`) | `≤ 5` ($O(5^n / n^c)$ `Literature`) | [4-term-aps/f5.md](problems/4-term-aps/f5.md) | — |
+| **4-APs on the torus & for large $p$** ($\mathbb{T}^d$, $P_{p,4}$) | $\Theta(P_{p,4}) > 0.584400\,p$, $c_{\mathbb{T},4} \ge 0.583100$ (`Pending migration`, via 3-APs; higher 4-AP bounds for $7 \le p \le 83$) | $\Theta(P_{p,4}) \le p$ ($O_p(p^n / n^c)$ `Literature`) | [4-term-aps/torus-and-large-p.md](problems/4-term-aps/torus-and-large-p.md) | — |
 
 ---
 
