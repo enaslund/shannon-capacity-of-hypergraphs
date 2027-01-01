@@ -1,74 +1,74 @@
 # Shannon capacity of hypergraphs
 
-For the **capset hypergraph** $C_3$ and the **Erdős–Szemerédi sunflower hypergraph** $S_2$, we prove
+How many points of $\mathbb F_3^n$ can we choose without taking a whole
+affine line? We prove in Lean that **every sufficiently large** $n$
+admits such a set, called a *capset*, of size greater than $2.24540232^n$.
+
+We also prove that there are sunflower-free families of more than
+$1.58629136^n$ subsets of an $n$-element set
+for every sufficiently large $n$. In terms of Shannon capacity, the
+two bounds are
 
 $$
-\Theta(C_3) > 2.24540
+\Theta(C_3)>2.24540232
 \qquad\text{and}\qquad
-\Theta(S_2) > 1.58627520998283678947690703086481.
+\Theta(S_2)>1.58629136.
 $$
 
-For **every sufficiently large** $n$, both statements hold.
+[Statements](formalizations/capset-sunflower/Challenge.lean) ·
+[Proofs](formalizations/capset-sunflower/Solution.lean) ·
+[Proof guide and verification](formalizations/capset-sunflower/README.md)
 
-- There is a **capset** in $\mathbb{F}_3^n$ with more than $(2.24540)^n$ points.
-  It contains no three-term arithmetic progression $x, x+d, x+2d$ with $d \ne 0$.
-- There is a **sunflower-free family** of more than $(1.58627520998283678947690703086481)^n$ subsets of $\{1,\ldots,n\}$.
-  No three distinct members $A,B,C$ satisfy $A\cap B = A\cap C = B\cap C$.
+## From words to sets
+
+A ternary relation $H$ specifies which triples of letters are *weak*.
+In a code, three words that form a weak triple at every coordinate
+must all be equal. The test allows repetitions.
+
+* For $C_3$, a triple in $\mathbb F_3$ is weak if $x+y+z=0$, or
+  equivalently $x+z=2y$. Thus a code is a capset.
+* For $S_2$, the words are indicator vectors of sets. A triple is weak
+  if the number of ones is zero, one or three. Across all coordinates
+  this says $A\cap B=A\cap C=B\cap C$. Testing distinct sets excludes
+  sunflowers. Testing $(A,A,B)$ also excludes $A\subsetneq B$. One
+  layer of any sunflower-free family contains at least a $1/(n+1)$
+  fraction of its members and has no containments.
+
+Write $\alpha_n(H)$ for the largest code size in length $n$. Then
+$\Theta(H)=\sup_{n\ge1}\alpha_n(H)^{1/n}$. If $1\le b<\Theta(H)$, some
+length $m$ admits $M>b^m$ words. Write $n=qm+s$ with $0\le s<m$.
+[Concatenating](formalizations/capset-sunflower/Shannon/CodeGrowth.lean)
+$q$ copies and padding the last $s$ coordinates gives $M^q$ words.
+The ratio $M^q/b^n=(M/b^m)^q/b^s$ eventually exceeds one.
+
+## Quotient recursion
+
+Group words into blocks. Record which triples of blocks can contain
+a weak triple, then use a construction on the block labels together
+with constructions inside the blocks. For instance, a
+[seven-coordinate construction](formalizations/2026-12-28-capset-sunflower-bound/Shannon/LowerBounds.lean#L68-L87)
+turns any $3/2\le r\le\Theta(S_2)$ into the bound
+
+$$
+\Theta(C_3)^7\ge192r-32+\frac{6}{r-1}.
+$$
+
+At $r=3/2$ this gives $\Theta(C_3)^7\ge268$. The stronger decimal bounds
+combine many such inequalities. Lean checks both the constructions
+and the arithmetic. All decimal bounds denote exact rationals.
 
 ## Admissible sets
 
 Independent sets in powers of $A_2$ are the admissible sets used in
 [Edel’s extended product construction](https://arxiv.org/pdf/2209.10045#page=2).
-They play a role in the recursion for sunflower-free sets and capsets. Let $A_n$
-denote the generalization to $n$ nonzero symbols. We prove
+Both arguments use them. For the generalization $A_k$ with $k$ nonzero
+symbols, the [earlier formalization](formalizations/2026-12-28-capset-sunflower-bound/README.md)
+proves
 
 $$
 \Theta(A_2)>1.929389206059749833994664655182
 \qquad\text{and}\qquad
-\Theta(A_n)=2 \quad\text{for every }n\ge 3.
+\Theta(A_k)=2 \quad\text{for every } k\ge3.
 $$
 
-## Why the bounds hold for every sufficiently large dimension
-
-Write $\alpha_m(H)$ for the largest independent set size in the $m$-th
-power of $H$. The Shannon capacity is
-$\Theta(H)=\sup_{m\ge 1}\alpha_m(H)^{1/m}$.
-
-A code is an independent set of words. A strict bound $\Theta(H)>b$
-gives a code of some length $k$ with
-$M>b^k$ words. Write $n=qk+s$ with $0\le s<k$. Concatenating $q$ copies
-of the code and appending $s$ fixed coordinates gives $M^q$ words of
-length $n$. Since $M^{q/n}$ tends to $M^{1/k}>b$, the resulting code
-has more than $b^n$ words for every sufficiently large $n$.
-
-## Quotient recursion
-
-In this repository we prove new lower bounds for various capacity problems using a new recursive approach that I call *quotient recursion* that can actually solve Hypergraph capacity problems.
-
-Quotient recursion groups words into blocks and records which triples of
-blocks can contain a forbidden configuration. We can then use a construction
-for one hypergraph inside a construction for another. For example, our
-[seven-coordinate construction](formalizations/2026-12-28-capset-sunflower-bound/Shannon/LowerBounds.lean#L68-L87)
-turns **any** lower bound $3/2 \le r \le \Theta(S_2)$ into a capset bound
-
-$$
-\Theta(C_3)^7 \ge 192r - 32 + \frac{6}{r-1}.
-$$
-
-Taking $r=3/2$ gives $\Theta(C_3)^7 \ge 268$. The stronger decimal bound
-above uses further inequalities and the numerical certificates.
-
-## Lean formalization
-
-The [capset and sunflower bounds](formalizations/2026-12-30-capset-sunflower-bound/Solution.lean) and the [other three theorems](formalizations/2026-12-28-capset-sunflower-bound/Solution.lean) are proved in Lean 4.
-The Lean kernel checks the numerical certificates for
-[capsets](formalizations/2026-12-30-capset-sunflower-bound/Shannon/AxialCertificate.lean),
-[sunflowers](formalizations/2026-12-30-capset-sunflower-bound/Shannon/SunCertificate.lean) and
-[admissible sets with two nonzero symbols](formalizations/2026-12-28-capset-sunflower-bound/Shannon/AdmCertificate.lean).
-The three decimal bounds are exact rationals in Lean.
-
-The [new proof guide](formalizations/2026-12-30-capset-sunflower-bound/README.md) and the [earlier guide](formalizations/2026-12-28-capset-sunflower-bound/README.md) explain
-the definitions, the five kernel-checked theorems, and how to reproduce
-the numerical calculations. All Lean sources and certificate data are included.
-
-[Eric Naslund](https://github.com/enaslund) · [Lean proofs and certificates](formalizations/2026-12-30-capset-sunflower-bound/) · [Apache-2.0](LICENSE)
+[Eric Naslund](https://github.com/enaslund) · [Apache-2.0](LICENSE)

@@ -1,0 +1,302 @@
+version: v0.4
+
+project:
+  name: Capsets and sunflower-free families via quotient recursion
+  description: >-
+    How many points in 𝔽₃ⁿ can we choose without taking all three points of
+    an affine line? We prove that the exponential growth rate of the maximum
+    size of such a set exceeds 2.24540232. In particular, every sufficiently
+    large dimension n admits a capset with more than 2.24540232ⁿ points.
+
+    We also prove that the growth rate for sunflower-free families of
+    subsets of an n-element set exceeds 1.58629136.
+    Such a family contains no three distinct sets whose pairwise
+    intersections are all equal.
+
+    Both proofs group words into blocks and record which triples of blocks
+    can contain a forbidden configuration. A single valuation for each
+    problem makes these comparisons compatible. Lean checks the
+    constructions and the exact arithmetic that turns the comparisons
+    into strict lower bounds.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 11B75]
+
+sources:
+  - title: Lower Bounds for Hypergraph Shannon Capacity via Quotient Recursion
+    authors: [Eric Naslund]
+    type: paper
+    location: Unpublished working draft, 23 December 2026.
+    relationship: adapts
+    note: >-
+      The code model, the valuation of weighted hypergraphs and the
+      quotient construction come from this draft through the earlier Lean
+      development. The numerical bounds use the later constructions below.
+
+  - title: A square with two extra points for the early capset ranks
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@829512f02292be5e975c33257f0db0d2dff62cd4
+      findings/2026-12-23-cap-frontier.md
+      data/constructions/2026-12-23-cap-frontier/double_lift.py
+    relationship: adapts
+    note: >-
+      FanoSquare checks the five classes of cells and both quotient
+      relations on the square of the seven nonzero binary triples.
+
+  - title: Recovering a pair of translated capset layers
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@b6d10751d74e1753d029918f0f865ddefcdf0d1f
+      data/constructions/2026-12-29-cap-ord/recover_pair.md
+    relationship: adapts
+    note: >-
+      We delete one even word and translate the two parity classes.
+      Lean checks the resulting exclusions and the recursive construction.
+
+  - title: Refined capset payment
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@b6d10751d74e1753d029918f0f865ddefcdf0d1f
+      data/constructions/2026-12-29-cap-refinement/README.md
+      data/constructions/2026-12-29-cap-refinement/payment.xz
+    relationship: adapts
+    note: >-
+      The parity programs use schedules from this payment. Lean checks
+      the individual pivots, mergers and translations.
+
+  - title: Two-step binary conditional quotients for capsets
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@814247eb80f630754cd4623077b58b781ae1f2ad
+      data/constructions/2026-12-30-cap-binary/README.md
+      data/constructions/2026-12-30-cap-binary/payment.xz
+      data/certificates/2026-12-30-cap-binary-independent-audit/REPORT.md
+    relationship: adapts
+    note: >-
+      The source gives Θ(C₃) > 2.245401157487219092293811465222.
+      We use two binary splits with shares 1/2, 1/4 and 1/4, and
+      adapt the comparisons for a separate certificate of Θ(C₃) > 2.24540232.
+
+  - title: Finite parity extensions and joint pricing for capsets
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@624335438adb01d7063da0c36be40b1d0ac355a1
+      data/constructions/2026-12-31-cap-orchard/README.md
+      data/certificates/2026-12-31-cap-orchard-independent-audit/GEOMETRY.md
+    relationship: adapts
+    note: >-
+      We extend parity schedules by repeating an ordered coordinate.
+      Lean verifies a finite program with distinct sites for all copies.
+      The certificate uses 66 such programs, with 376,703 instructions
+      for the paired odd and even estimates.
+
+  - title: Binary conditional quotients on stars
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@448d7395f38d1ab2e45e783231070b02b32a50f2
+      data/constructions/2026-12-31-cap-rank-refinements/codex2_1_profile/STARS.md
+    relationship: adapts
+    note: >-
+      A binary split gives weight one half to each retained flag.
+      The flag selection fraction 167237/524288 gives a net fraction of
+      167237/1048576.
+
+  - title: An alternative at outside dimension three
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@448d7395f38d1ab2e45e783231070b02b32a50f2
+      data/certificates/2026-12-28-capset-independent-audit/ORBIT.md
+      data/certificates/2026-12-28-capset-independent-audit/orbits.py
+    relationship: adapts
+    note: >-
+      We use the 27 singleton types and uniform relabeling. Lean proves
+      the incidence and counts in the finite space, giving the comparison
+      S(15/28 + Θ(C₃)/21, 9/28) for two outside axes.
+
+  - title: A selection of binary flags in dimension seven
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@448d7395f38d1ab2e45e783231070b02b32a50f2
+      data/constructions/2026-12-27-cap-rank/incidence.py
+      data/constructions/2026-12-27-cap-rank/blocks7.xz
+    relationship: adapts
+    note: >-
+      We encode the selected extensions in the first three layers of
+      blocks7.xz as bit masks.
+      Lean checks the symmetries, both forbidden configurations and
+      the count of 764,512 accepted triples.
+
+  - title: A continuation with eleven centers
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@448d7395f38d1ab2e45e783231070b02b32a50f2
+      proof/blocks.json
+      data/constructions/2026-12-26-boost-geo/eleven.py
+      data/constructions/2026-12-26-boost-geo/rebalance.py
+      data/constructions/2026-12-26-push-geo/raw_center.py
+      data/constructions/2026-12-26-push-geo/translated.py
+      data/constructions/2026-12-28-cap-joint/cusp.md
+    relationship: adapts
+    note: >-
+      We use the continuation with eleven centers, without additional
+      marks. Lean checks the translated words and the two orders of the
+      first pair of binary coordinates.
+
+  - title: Combined capset comparisons
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@448d7395f38d1ab2e45e783231070b02b32a50f2
+      data/certificates/2026-12-31-cap-union-independent-audit/REPORT.md
+    relationship: background
+    note: >-
+      The companion calculation reports Θ(C₃) > 2.245403156133343774672189478513.
+      Our proof uses a separate finite certificate.
+
+  - title: Solstice sunflower construction
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@b6d10751d74e1753d029918f0f865ddefcdf0d1f
+      data/constructions/2026-12-29-solstice/README.md
+      data/constructions/2026-12-29-solstice/proof.xz
+    relationship: adapts
+    note: >-
+      The earlier sunflower formalization supplies product layouts,
+      masks and comparisons of supporting forms.
+
+  - title: Parhelion sunflower construction
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@ef9cb872cbd9e2cd656433977a8e67e4bced0fa7
+      data/constructions/2026-12-31-parhelion/README.md
+      data/constructions/2026-12-31-parhelion/proof.xz
+      data/certificates/2026-12-31-parhelion-sunflower-independent-audit/REPORT.md
+    relationship: adapts
+    note: >-
+      The companion certificate gives Θ(S₂) > 1.58628737479710112877807538920784.
+      We combined product layouts from this certificate and the earlier
+      Lean proof, chose new contact laws and recomputed the multipliers.
+      Lean checks the exclusions and arithmetic for this new certificate.
+
+  - title: New Lower Bounds for Cap Sets
+    authors: [Fred Tyrrell]
+    type: paper
+    id: https://arxiv.org/abs/2209.10045
+    location: Abstract
+    relationship: background
+    note: Earlier lower bound with base 2.218.
+
+  - title: A Constructive Lower Bound for the Growth Constant of Ternary Cap Sets
+    authors: [ZeHua Lu]
+    type: paper
+    id: https://arxiv.org/abs/2611.30110v2
+    location: Abstract
+    relationship: background
+    note: Earlier lower bound with base 2.230431461.
+
+related_formalizations:
+  - id: enaslund/shannon-capacity-of-hypergraphs@f88d1b19fd97caccfecf577f2be1c11c23b557e0
+    relationship: builds-on
+    note: >-
+      This commit proved Θ(C₃) > 2.24540 and Θ(S₂) > 1.58627520998283678947690703086481.
+      We prove the capset bound independently of the sunflower bound,
+      use a continuation with eleven centers, project binary flags
+      into seven dimensions, solve the finite recurrence for shortened
+      flags and combine 1,007 comparisons at one reference point. We also
+      state the consequences for capsets and sunflower-free families directly.
+
+  - id: enaslund/shannon-capacity-of-hypergraphs@1e7bc01807d43ca7062c0b134398aefc1b3e1aaf
+    relationship: builds-on
+    note: >-
+      This version proved Θ(C₃) > 2.24539135 and introduced the sunflower
+      construction used in the next version.
+
+  - id: enaslund/shannon-capacity-of-hypergraphs@6e1c7b0092eb838bd6e2e02209f1ab9603ddad59
+    relationship: builds-on
+    note: >-
+      The December 28 project introduced the underlying Lean development
+      used here, including the code model and valuation argument. It also
+      contains separate results about admissible sets.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex, OpenAI GPT-6]
+      framework: Codex
+      tool_setup: >-
+        Python and C++ programs shortened the parity recursions, selected
+        frequencies and multipliers, and generated Lean literals. Lean
+        checks each comparison and recomputes the integer subtotals by
+        kernel reduction. Replaying the proofs requires no search software.
+      prompting_notes: >-
+        Eric Naslund specified the target bounds and research sources.
+        Codex developed the Lean proofs and generated the certificate data.
+        For this revision, Codex with GPT-6 simplified the proofs, searched
+        for a smaller certificate, revised the exposition and ran local checks.
+
+fidelity:
+  divergences: >-
+    All four theorems are unconditional. The decimals are exact rational
+    numbers. The two capacity bounds use independent certificates.
+    The capset certificate improves on the two-step binary calculation
+    and falls short of the combined capset calculation. The sunflower
+    certificate improves on the Parhelion bound.
+
+    Capacity is the supremum of the n-th roots of code sizes over positive
+    lengths. Shannon.code_rate_tendsto identifies it with the limiting
+    growth rate. Shannon.large_capsets uses Mathlib's ThreeAPFree on
+    functions from Fin n to ZMod 3.
+
+    Testing repeated indices in the sunflower code also excludes proper
+    containment. Passing to sets of one cardinality costs at most a factor
+    n + 1. Shannon.sunflower_rate_tendsto proves that this restriction
+    preserves the exponential rate. Shannon.large_sunflower_free_families
+    states the conclusion for ordinary families of subsets of Fin n.
+
+review:
+  status: self-assessed
+  notes: >-
+    The Lean proofs use only propext, Classical.choice and Quot.sound.
+    A separate Python calculation reproduced all five integers in each
+    of the 71 capset subtotals, as well as the final credit, debit,
+    residual and margin. For the 4,020 sunflower comparisons,
+    Python reproduced the five integers in each of the 167 subtotals
+    and in their sum.
+    The review reported here was automated.
+    No independent human review of this revision is claimed.
+
+alignment:
+  namespace: Shannon
+  statements:
+    - source: Capset bound from the combined comparisons
+      lean: Shannon.capset_record
+      module: Solution
+      status: proved
+      note: Θ(C₃) > 2.24540232.
+
+    - source: Consequence of the capset capacity bound by concatenation and padding
+      lean: Shannon.large_capsets
+      module: Solution
+      status: proved
+      note: Every sufficiently large n admits a capset of size greater than 2.24540232ⁿ.
+
+    - source: Combined Solstice and Parhelion comparisons with new contact laws
+      lean: Shannon.sunflower_record
+      module: Solution
+      status: proved
+      note: Θ(S₂) > 1.58629136.
+
+    - source: Consequence of the sunflower bound for sets via indicator words
+      lean: Shannon.large_sunflower_free_families
+      module: Solution
+      status: proved
+      note: >-
+        For every sufficiently large n there is a sunflower-free family
+        of more than 1.58629136ⁿ subsets of an n-element set.

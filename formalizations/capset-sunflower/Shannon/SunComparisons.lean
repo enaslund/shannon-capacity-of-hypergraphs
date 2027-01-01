@@ -1,0 +1,772 @@
+module
+
+public import Shannon.SunContacts
+import Mathlib.Tactic.Eval
+meta import Shannon.SunContacts
+
+@[expose] public section
+
+namespace Shannon.Flower.Wide.Certificate
+open Product Shannon.Flower.Stream
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 800000000
+set_option Elab.async false
+
+/-! # Comparisons between contacts -/
+
+namespace Comparisons
+
+def records0 : List (ℕ × Basic) :=
+  comparisons .bin (eval% numbers 1822 "
+    ABnNBUkP4UdHTJmh01G89HVS0H6Ax3NjQx5SNJEZvfAunZZgPUZ4+Y69hgVDAObFUHFiJ3GcWxhTtVbQJOaLx0YHla3OUe
+    X6WGmDazvAI8qqAdineB632aHOSCPxBruFXNUfsyfW735l+Wpsy2dZ4GFit6/V6dbu4vsdr8EGI/XQAHNV/vg0qOr8NS1h
+    CK5CxCy/02LVQ6ShuBEzPC4xasUkfGjVySbvlPoVSxNltj4Jmhgiypw1zamO/LEvZFbqXuuqVdXz+vmz7358NkC79FeMx7
+    6eGNTQM7+2YCGLKItutibNRTyXlkUizbooTVEVZzK4Ty9A7YH26/B8hWZGQr48ThRgcO2tO3LoF6C8xKocT08iqx0knD3k
+    1EncEwmLMlR49LoqeCrKxCqfrj3HFd1pI5DEwaSsdUMkTsrbQamHhpxtO85BVfRVPJjtM61S3XpSmgDus/h2W5wZ9/O2tl
+    sR9yT5X2BMbhuCWjyJWXFMZEX4VTZWbWcWEtvL1/3aeov3aGfwzHh1RZn3heUbQAt5BFF4RCGe7gLkCi+60NwMLBJ4TCmd
+    5h5pYfSDVAJEwdVcavFzr/qC0NUDJnFTJ47FIRLEi8x1XU9QzTPNE09xpV4djFFeTUX2RT1waIDQnDkf9kfO35bYz4qGVl
+    FWZ8azqOTxUGZEgOCncDfL44c7PNoFu0BxbM5+pWHJHyFO5v/i0Bee1rykwSQ8PxGtXay/u53FlKqrBaB/xNyI+p1TVdY5
+    55Ov3jDSnVAOoMBUMNf61Liq20Z8UMao0meeNiu5r46unMh0sLGLwlh9u+pjR4rsvhgHlen+b02FybgBnUHN2O+GiLXBsU
+    j5hGyFvaG/bSV3o6NjakB3PI5B30SCZPSAPxrtM2zWJMQOE4v6B5VqDMBoY3caIdRUFTQ/+H8Z7wpSxg+GBkBaBVgeBww1
+    f5AzJu+0HpyhBN1RupGhtU18jrbKBIUbMUXkwEByQ3WKlWV7vUnnqlujfOiciHaeQDtJg9NuIp6+vAtkk4zVLa8bZn8aiW
+    joRt9IYrL+bOTYIMgN8BGERygShbPHEP9Kb5FUS8HFekHMlEPSI7wh+SWAoUVZkFrhMdw109PHwRNZZjxRT+cZiN0i3YGE
+    kf+V2Z6/b802dlERbtbMimBWVZrZQxAbQyyYg902Vs02Z4MO3/k6FMBN1/hwzPvY79LYTljKAcL09Kf7OwmwaOQJfmUNfM
+    Wr8zkpwKSh7S4KM8qI1GERVtEIghnv3KW9OsFrTJKonPYmegoK7nTKx6laeT3bcpwbLLGteHR3c2s6FfN6foiAEemyqwja
+    Ulbu9R0lRKGUoWI2XT459g6ntie5JllIlpNbf854Ju/N0d9eWLm3rLJy7NiMqgrJmo0kY5N0qGtGVK259yV4r5P/AXWTQV
+    92taFVITriSLtUKjOnBxiRsGrGz2Bql5MneXZWVaMNsUtWoJKD/hTxtsiSJOmtk59ReNK7PRp5bUoy22ig4tOCzcsr84nA
+    Iud8qTmSHwAch52rK8uEZmja5T7RPJrfSASnP68BDyUcFVbTnd53JhoOReTv5Naarh2mhHyfs30pQJbt6aE6yb+d9FcwI/
+    XUAb5Gf/y+Q8gwN45X6qd0heuwzXooEDYEz4hhaklV3QtJgGod34dztF9LKJHhNTt7QjSReXIbycCabvClEbGHIPim2kMW
+    iArd0u1dcEN44oQy4MbmVBNYdIb1Pgnvmh01khhDHofPKxjgwlGxg3c3L6heYQkwAsFCe1EyE6hwI+/WmRoE6ddzw8ubDX
+    +3K/lOjpoR8YFC3mGMIm38+59CZwOFiMV/NqJzQIrWc+kZqSJcMx68vmb4GTX2U8zeI2zjIYfkQVn5PsemOf6b8lOt5n5n
+    4E2Z7d00L0RbnGXOFw3K01xjAdqovpKkB67BYyUHgbYxEsdouv9k0ymrxPn0z03payaH8yfO7GFbkAqYy5RxhdtVeftkZx
+    PYDTdkmXZtRoPXb3OuO4bvAdR5OCy4x5rRTlUi0qHKBhgRN8xmkfYD8RyoSB4s32Ws+tBYH2q8s+Q111ByMx/YYXy3D3S4
+    +DppORu8e/EPnHkQ7EpnwPFWl/f7boGAJLCC8dg3manzOvbWW19hr+mgZ6VtExhrdiXUl/1s/aPEElsKGbsE8eQofGMuCC
+    B25QQtAuC/awzlLjhZKbiYR6wk7TCncsmpmhENiX9qDgJFYh4KGU2Y8SrH+JtPBQ4xzMnkqg8gYcuNNHdZ98kMUfJqidXI
+    IXUGewgq5E/naUcTPM1F1rb7s0LVMwPz5HMEld2pzf+EtMmBK7enoqMB4pBx0xzlKIYmHEStpzBLpIE3ZS3ilR89pmGyv7
+    RZ1q3lNAsPA3tLpIo+sbNzvyygqHd/89Bam6Whrl/49GNhme7RJFYNKCa4KKKy5xgF1")
+
+def sum0 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records0)
+    (eval% Pages.write (batch Basic.price samples records0)) (by decide +kernel)
+
+def records1 : List (ℕ × Basic) :=
+  comparisons .bin (eval% numbers 1824 "
+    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")
+
+def sum1 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records1)
+    (eval% Pages.write (batch Basic.price samples records1)) (by decide +kernel)
+
+def records2 : List (ℕ × Basic) :=
+  comparisons .bin (eval% numbers 1803 "
+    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")
+
+def sum2 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records2)
+    (eval% Pages.write (batch Basic.price samples records2)) (by decide +kernel)
+
+def records3 : List (ℕ × Basic) :=
+  comparisons .bin (eval% numbers 1822 "
+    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")
+
+def sum3 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records3)
+    (eval% Pages.write (batch Basic.price samples records3)) (by decide +kernel)
+
+def records4 : List (ℕ × Basic) :=
+  comparisons .bin (eval% numbers 1811 "
+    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")
+
+def sum4 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records4)
+    (eval% Pages.write (batch Basic.price samples records4)) (by decide +kernel)
+
+def records5 : List (ℕ × Basic) :=
+  comparisons .bin (eval% numbers 1822 "
+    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
+    BrWffXvQplMSu/B")
+
+def sum5 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records5)
+    (eval% Pages.write (batch Basic.price samples records5)) (by decide +kernel)
+
+def records6 : List (ℕ × Basic) :=
+  comparisons .bin (eval% numbers 1810 "
+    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
+    s29y7fHpSI3YDmNdu")
+
+def sum6 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records6)
+    (eval% Pages.write (batch Basic.price samples records6)) (by decide +kernel)
+
+def records7 : List (ℕ × Basic) :=
+  comparisons .bin (eval% numbers 1826 "
+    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
+    k/GW+SOy33ZybVT")
+
+def sum7 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records7)
+    (eval% Pages.write (batch Basic.price samples records7)) (by decide +kernel)
+
+def records8 : List (ℕ × Basic) :=
+  comparisons .bin (eval% numbers 1823 "
+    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
+    pOrC1vCPRJWCSKn3n+pGO")
+
+def sum8 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records8)
+    (eval% Pages.write (batch Basic.price samples records8)) (by decide +kernel)
+
+def records9 : List (ℕ × Basic) :=
+  comparisons .bin (eval% numbers 1809 "
+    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
+    kbAtDCh")
+
+def sum9 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records9)
+    (eval% Pages.write (batch Basic.price samples records9)) (by decide +kernel)
+
+def records10 : List (ℕ × Basic) :=
+  comparisons .bin (eval% numbers 1840 "
+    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
+    Z7It9wDM+ZMUhIf1Sc1eW")
+
+def sum10 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records10)
+    (eval% Pages.write (batch Basic.price samples records10)) (by decide +kernel)
+
+def records11 : List (ℕ × Basic) :=
+  comparisons .bin (eval% numbers 1815 "
+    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
+    1UIHSZNzEtalcE4KrkhFdG6q/xg")
+
+def sum11 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records11)
+    (eval% Pages.write (batch Basic.price samples records11)) (by decide +kernel)
+
+def records12 : List (ℕ × Basic) :=
+  comparisons .bin (eval% numbers 1818 "
+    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
+    RLd1vWsYgoUC65aI7cBKqrPEQ+whyEy")
+
+def sum12 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records12)
+    (eval% Pages.write (batch Basic.price samples records12)) (by decide +kernel)
+
+def records13 : List (ℕ × Basic) :=
+  comparisons .bin (eval% numbers 1012 "
+    AWJDaMOAHR/lf1tXUS07jJyo3ukkhcZ55Qb/Bn8Q75HH+DPB0LKwmTVuTaa/8Y0W7BBNAPBPePD1H9cTq1hBtIpQFlzfhA
+    e9Vsq5Uj/16OeP7aj8o4MTFJAr/R2qVPXYx9nUydtX4rWXiiQ/OsTNARKFTP4H0bFNVXB8kyZb7ljX291r4gc6t0LjxKks
+    YnE6HzAPB+YrFBU7w+xSwoHWc4EhiSAQtUeyOvBq9/DC7vEgmBW+zuWpXChe29wzaXR1Y+ZVc/CAY/2/y+Tce5XqjPBERX
+    uTr+oedwsZLxtDk8S8fAsTNRKTtdfmhaprd6fPDmCbCclMeLeCDjJwrjnv164FrUgGHzdRzfy8R+VOmJF1cqXrqD9xeif3
+    bKI7vJrcgkRELznNCpVPmqyAle3EjVQLzuz4TD2emA7z3z5eMvz/FfPy6Z56mdL6nZrkNbC2OuwGtSTX4FvBYx7aryaotw
+    NxJBP0tRzyfFbpGu8DpYuTHVcC3qHQEeQrbYNaoIYJ4Sxu0GJ6Y7OcA7+PIFDGOLd1x/QNUOCR0+F2CCOUjowATVCILpdK
+    0n8G6oZSyqwxeUmxqBwXYX+/q53A4jgBw4BDtmXA0wZG6FH7/9k5XgD6d2paX7F/s8LlppUSbLmUyBV37jla2eykZlSnqo
+    8ohDfK2rmpw1Y6WAoHmg8Ns5Nhqro6NvYJokALubAg69CS+CUeFDNGq3vJYWN2lw6fAxgsHR5iRSWnCwr8KCKFfzVy5Xn6
+    JSbP7fqmpAzqloRStumnWeD9S0HdRdLdx3W6jPbAgSJ50evmndq86CiUMnaSJfq38saMc3+ZTr7G7eow1CSwmYvejQZX5I
+    S1g1iWVWQRyI9SM5R5h5pc0gxt9h0lUSR0hAT/3HDPUC0FMMKDob4lTBrJoLaweUf8uvUVQOFkyP69DjssxipchHUwGEYF
+    oHI4pxHfce1VedO72cn+zM14CEU5iKeZrL9HSAD6tSvGqf/xPQF44cJyw/Y8tsCZy022VRhxJMgVOnCzGsB9VGwtKk7SC8
+    12+vgL2zBQNyPfW3aTLEq8CxPWWQ+9WHfKna186MHhAUay+ZvlMA+9oOXzRHgaExFmC48z0P7F6CZe730Qp3xJCFYE3It7
+    37GZ3Urv8kNrQEe/Z+CbvCNJ45501rw3IGCWAjOV6Scl2Ha3H1UPyp3AxlBJC29L7sObx42MeUuNs4kobtePBWmGW0qPuN
+    2uDWStimbgaKxerBZ1AJPTk3uwgzCj/GK2f+jOcxwpOZfcT40XnJokLCvO44LFiYxNvE2YKvv9LoHZELcktI8NG8stqJK0
+    8EA6AuIqy/GlJDlmwv0Xo8UYgObVFAzNTHUR/ljaDRqyBcC3jGdU7DRL7RX")
+
+def sum13 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records13)
+    (eval% Pages.write (batch Basic.price samples records13)) (by decide +kernel)
+
+def records14 : List (ℕ × Basic) :=
+  comparisons .tri (eval% numbers 1630 "
+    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")
+
+def sum14 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records14)
+    (eval% Pages.write (batch Basic.price samples records14)) (by decide +kernel)
+
+def records15 : List (ℕ × Basic) :=
+  comparisons .tri (eval% numbers 1686 "
+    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")
+
+def sum15 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records15)
+    (eval% Pages.write (batch Basic.price samples records15)) (by decide +kernel)
+
+def records16 : List (ℕ × Basic) :=
+  comparisons .tri (eval% numbers 1649 "
+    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")
+
+def sum16 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records16)
+    (eval% Pages.write (batch Basic.price samples records16)) (by decide +kernel)
+
+def records17 : List (ℕ × Basic) :=
+  comparisons .tri (eval% numbers 1353 "
+    CUJMoKYnFZtDj1CA9OpCbQeHRHwtTl3AeM2GZX91Bo89zp/wOSQGkvMK0/DRJfZ/XAmoCRq5HnF4MZy0xkZ0ljYwr/n5RP
+    ScyaH1JpmveExaE1AARCIgrBxCG3hAaKrzbq2coDlDIdQXU0ZPDyYbB1rHuvMaH7jsjkgkImjOQDJPwYqRk0A0qf0T5dwI
+    +OcNgi/vPLrRfxJLgL1AweIF7uJzuDxfFjtyuKpfIvZgL6n4eFOBuVq9FTmGuTPhGQ0867droU/ellOslXyCXYgesGqebC
+    WYqSdOs7suF5+knr8vBCOyLGtUdMkzv3Rb2VC0NlSPVwbK2nFq2YJqhlQTaEWX9aiQhs+4VvShvXIObKqs5t07L3ztthdg
+    DezkTOly130VBvF9CguAyJp3d4IBAOy0pJvaA+8P7GyX+rXgLz3tLMTjnhYIv5x4IwaG9ix/8ahXexu2YGo1ckAdEuIti6
+    zdqJ5Ph4lgcA8x1HMzv7j83AYgTG+kdQl86mhXuqiytcMfYgxgh4rQdEY4gXNmvE/ysCLJe5plwExMx0bxUmdweNn8HiP+
+    5hnXoRygoA+kS81JyGeqL9dIc2Qwr78QJZDbhwfqGDQ3tP7/ZjcymFg2i+qh8zqRJ+1QMivtMhh7cRV+aZC1ySa0nFUJJp
+    i/9Lv3S1WlJvL3sWogbjDcKqmVnZogAL8UvibWoTFqBYwOhRkCeYFSx9WlqK1kQnfOq5CvlK7+0RNps+33h8k/hMySasEa
+    9gX3sXTgN1lwCaoKNKXHJsnS/i3yyDnNBvH3B2yjsxlnvmXSI+Tb1tn6FxidXVyzpqJYj+OPeRDcyV45Qf/xu1FxaYvu1o
+    yK8vh3HJZTeYhi863tPKIpenfpLnFWLOlJqYn6V2RAc0Hn80M6+s+MX590WzjcUrblm/j24hEO9Q0UtmbsgG2E3tCsyYOe
+    qE2fUNtBFgwIu5UaDlF8i/aWWxb5fNT2Dg9pRsAlR2HYMyDHUYRCwe0twqxbQ5h5zCEiySAqZIdMOPrktnV8rm9BzPifrg
+    S8ThobjELV9h6ngCilIUNQhAhvjvnoBVA0MDvwADnpByAc6HdzVeylUFUBjP1YU5ADRNqzvbfFwO/B7pPaYsKS5NeI3uJN
+    AUnzAvLHEDR3jiis5YKVAN38DPIy/w4lsCAdXe/ISbhQMSvMxLDeosn3RNT6Lt6e1Z/5ujAwSmAyZbDnKlP6KO/E6QHgBA
+    aTSyaKKdV1blPJ2LXvmWHdxb+gW0fbLIV5OgGSSyrpbaLEsHTxQaHDDMJcEird4WeaY8bohe3uVwCVMiusA5F5bcBdI3XV
+    4hmth/qZs6QtBumkUADg6uJo2zKCvxB7kvMZBc6TJU1BKKTsMzA9caIJiWh6rj395HDZ+PJ1T0bx/zR1tm8Gh5yiTQ4bxP
+    Zo/zyCd0SJGHhbtmZsOJixom4M7b3VMlG2yXxw6IoNjAVj7dpZZJdCC8ki7cixT159mjqeX6jy5hl68H2OIyu/g53MnZOY
+    nw5RxRNLEwcduxNirhrZzutyxH9wsiM/FHAnjzop26tK9t6dyyJF090XGlMn3i/LVUcLbYIeoX+WG5glV+Qlb49CJZCvj+
+    06zuzJ1xLy/JVA6Wwb7mnkc8e8vxrbemQb0sdSsODK/V+CN2NH/NXAEZnkHTNLL6l3tfZEDiRtCfvD8JlatEr8VxMkf1PN
+    wgzVOofw4T/omi5H8inJZAt8GpOg9DWCs1GAOAOmarmEWmOh83zZLQORQDB+G344BxsM2/UPnfBhht43aHVNq4z9ZQILDN
+    Ii2q6TgMTU5fypA+3m47rkwlLx7Prnw6dfnCggfUU8y/rjY")
+
+def sum17 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records17)
+    (eval% Pages.write (batch Basic.price samples records17)) (by decide +kernel)
+
+def records18 : List (ℕ × Basic) :=
+  comparisons .corner (eval% numbers 1026 "
+    BcKdZL+mCKoMdToeX86cFuQ7q8++HAgd2DP8IPTH+JGCh95hcdDt+YwV/EfNTIz2kxNBf/A+SN8OhZKZ4EgNFJKLgPEMwT
+    B/g3dsoDCwvC6MTjciYQ6MLWs9iqG+U59I3VGm+yh9U5ALCZbVVfv8vJauwgqJ5r0/K9uVoOLt7MKKaAOCqksXOZc0M/1O
+    RUl1AxfbZVDWHNyaLf4SKOqAhQMbnbqVvN7TQXuOiyvJxtttDxzY9KE3XkjPO3z/PLiPmcayHq9KhU3BFbqROk/f/odPpX
+    6CSyttnp9I00pGGFt0s46+RuCXdWQ6LAM1hySjv/50QA5InVyJchjVLJdPK746sM0qJo+4JK8kNu+I4pkz7h5il/IOaP7c
+    PcvvTGc651OeOVOtf8FQfAr4Gcq/NUpNoJaHapJWf43yp/Jwlxz1M9X8gw6W3MVCJLHMGemd9z7WTRgTNSN0XFtdIBWepm
+    QN06f48SnazCCijQXeMPZWvdX01CH6edak6Pej3JG6/9fAPLllmQ0w4Y9RlzOLIRij/MWz081A47XQX28EK/H6IXo6Dwmu
+    YjawKZs9R7d1NJ+dZYKdzTJkXdRN4LlwCZBPgJQAU4YgDamh/nWIuX+XsyT9fA6RhmRrnVEG7PHGKPT9Qe49ltilSFNF5n
+    nfN7iFXyIzNxfnFze15iul+zeYTQ6urfLzX7JGtRNJgfFkyuCVZHxeUt7O6Yojb7c0fxzdIuP9kcatuMLgt+Q8bgzeQsRE
+    wZB+iKXQM9eT5LhyiDf6RNqw376R45BnP86vrDkGO0rtuGV38PFsES+LNl/KcszFhoqYVf9OTGH6cPI8VkBnwdCuL92Dg3
+    hpRsiB9735m74qxQjpgPRuohH4JRNM8obXSz23Jst9R3yNyS6djs+0bVEJGn2wLoTfJtPoQsn6QNyiWglRdk06G11geveZ
+    3ndibm679OAY+L4Icv0rlJZbDZ9x3K0Vd+u4nn+SCV9ITtDaWNjbmun6OBSHQW6tzESTiWFKW0kGJqxdv209W2JWo/gzUG
+    UisON7D3vbILNe+SCrfhK0j0nYyZ3H8nsCw8eVN5bzzcuwTkKhRheIHfRW9UojfiRrVdUuLBwOezXGJV/lTDveTgLDszQY
+    sPgs25rtE3owOI/16F1ONIf6SKLjikguihYrQg+Kw1cV8p4Ok94ZFkH8mf+uqlDyv3CBeGG1lNhrfQ9PTcdrSbC5iTzMui
+    ycOlFGb8LAgKdKXv36QOdkw8MoYQhF15a7r76Fr7/C+0nWz3W8DlaNhRcIsFWbjnU/STXyj6ITM6tQj2jl5lxyQhAUYs9n
+    S/ZcB1CvDNuL3R56nSIuN5c4DkcTzuOzWWaDvU9u9FG5s8ohBlN3JC2vMpjbRRxkysGlTJyejJvDoI/5V5kqv/+U3M3JRE
+    7ZY73pC56j5/IBWvpjIjm5kPJ0u3NpD")
+
+def sum18 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records18)
+    (eval% Pages.write (batch Basic.price samples records18)) (by decide +kernel)
+
+def records19 : List (ℕ × Basic) :=
+  comparisons .shell (eval% numbers 1600 "
+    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
+    rVnU1ByKPT0pR7QU+E9Us")
+
+def sum19 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records19)
+    (eval% Pages.write (batch Basic.price samples records19)) (by decide +kernel)
+
+def records20 : List (ℕ × Basic) :=
+  comparisons .shell (eval% numbers 1571 "
+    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")
+
+def sum20 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records20)
+    (eval% Pages.write (batch Basic.price samples records20)) (by decide +kernel)
+
+def records21 : List (ℕ × Basic) :=
+  comparisons .shell (eval% numbers 1561 "
+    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")
+
+def sum21 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records21)
+    (eval% Pages.write (batch Basic.price samples records21)) (by decide +kernel)
+
+def records22 : List (ℕ × Basic) :=
+  comparisons .shell (eval% numbers 1615 "
+    DEJEO2b6CAGmhjI+VGQoUmrHYBQxHHuwSvtgoP46j8jKsihjBOxz2BhF+tKS2/MM8KXmJAPs8z5MMljlxXo5jkHNooe5vU
+    9mJB0L4Ffu5CQDBiS8mpzi2DCJrlDQ9uF/51a7X24jz2TZT8MbdOsZP2tG5bX9B1WjA1AN2Vu+ROflz51nApvMnVKkgXdf
+    3sEHAN6E2M38IcOt2/DpVu8290uTb/o63RSJdGNI5fupGJgMLA04bIOYEEx4SwaRucVKap1+0qsnF1zL9bEcixJqU6m3Yt
+    oYWyMHmcsFC/uXbDb/C00NCiGDGJIdQJQBchourQfFSDiADNXm/JBv0fiy7Z0y7SZFJfNjXAR51pnLQcSGtVb5uIpb9NmO
+    pPM5NhmIhIRiodgjQAiFMHQdML689KCt3z07eDT36IE7j8iklHVQconufRtAVrQp+CjrsuI83IhK3opftM31hHriiyfaF3
+    sUcUbFXTmSX1sRQv6f64m0vAuzk8HpCIIBay6AEx9iJ/JcZeSkv6CCZ90JVfb/DsBXYI3JzFqDgmTUj5/XWwb82QstlRxr
+    jo5L2c1AEftDU0739O1dC3cho6ghTyL4GnbM+BVk5HreYkkfLd/pZbE0wwDWq9y34DMZ8Pxuo30r08Li/oFGhCnHL79zEy
+    6nTj+fNWr+PGIirK+/gOp+FlgK7Lp39EjMntfqzNSFY/97oKmSh/Xh+up7r0cjy706MmqzaQm3vjiRc20BQ/vRAPgbrH+8
+    0FzXLq3ZGtrAg4y6DGVyk3jIP+WXa8vbQBOEw+B7zk3OjBiEbD3O8UhcZkIx79xpvbdSugMBzCQDAqAGQbtUSzQkZjOFma
+    /tNVhy8Tuk5vL6n+tW3KUW1Xvs6piu0Enz2RW7YTJrgu8rTFf0UiW+z1S1y2Zxxfm9y5EL7yiD4wh06RwBcbO3EEpRnQ4i
+    UzMe7toDTinFjNbtTZnKF0ChBDBA0DlTSckgDfZ3ulEFk5DQ+Fmzy3suXJa4Y3tlLFHsP+sJgsdNKvjSXHZbNzqAt1Pakq
+    STWl/K50wn+JZPFlj+JxL4OoGrEBTIlzGHg3v7X4QXoBkkqlbn7z0qcXSFBqzYrGuj26ph8OPmCZXNHAkQd1xUWPUHNmbK
+    /tmF4Eck1bTurwd5JFBfejzFN0lDdbi2+jVZpecGWOiopjgRo3AD6hk08ZtGXW/AHAJEbJbEBtl63/SQKdBL9yLt0Icgzw
+    5ynV0SA2BLcXc46l+2FVmiY/6xONFCiqZXTe519dtjJ9xGkhY6RdB3LxD9MaLWIgjsTwsURK1hDMZ+18hRX+yuA+deTzeR
+    qDzp3Nivq+/CqGN8nGmSO46AbzXNRv8p1RMFqs9IC3SvEcZ2FtMtU6IIfx+O3Z4UZfpZTtEK8tZSDNES26cVDSQZdoNIlV
+    KpGVTP6FY9taI/wJaodiPvhNjf2OVzAfXRIPH7hZej8yMgSNO95sJ9JTGwJXl1u+px3Bm9OfyaV4+OLpvbPFpeFSvySvD0
+    HMT6IiRaQHBRwJDpzRbN5AlSSVEJjrrWIXmmsvg8BxJ/03KdTK+9vIBIk2h4OFa2sNp4NkqRTG+savvLwx9+W444w42oJL
+    jQQWL9Nz/M2wouQ5fKtXwcnvSFrBMmQT639KDhIfJUt5ZnhFab0HSBIU0kLdopq56qUU66meNNJk3n39Xbd7gJzmemrbn0
+    lD12Lkcd+HGA0tTbdO3jbGzGNapfEAIdD0GpBxWEmIFBkTRXYm6+BpFFORgLxoaBgspxxGa7/M46WWyUhr8u8Q+Lt2vCbI
+    GsUrzfzfmm6qlDLIcN95jrl4UPDIdXeXFsg2QP8newyPxjiKOzKlILmukngRitOD5uAGFF9+IjQEjR/Geo+/uYdTwo3QPN
+    0mLzyUJ2gIjfMCLmMTCMZ5aX6fXDj9Rqoij3SCk1+Nt8Qae8Cp56Q992deISKaAoF2vapE2AM8tl7AFhk87cClJr0jbh8o
+    t55+AmGro4LxP+NYjhY3rl5/LyIQqM/5FhTOAi4HKhtX3x+rsYUnkXB17bEGGHyac4XeuSf2X5XRkJB22TPIQgP5thyKih
+    kVL1w5/jOjip4Xy7JvPjE3N0OZtt1ZeLV7FASxWCvNrqUPvma/lXs64YqTN9ICyounI5w/A4TN4IjthPdPrMTL33CJA238
+    8bqln36E1A1wFah")
+
+def sum22 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records22)
+    (eval% Pages.write (batch Basic.price samples records22)) (by decide +kernel)
+
+def records23 : List (ℕ × Basic) :=
+  comparisons .shell (eval% numbers 280 "
+    JAJOSbL+1iwYCQY2qk34BU59CvFL7ZCWIStGatNfTAKYaR8hCVFH2UnCkzuaHRyjRSPm4uRtzpS3UyNFo85tjTKqQZx+NC
+    IKsyjO7ZVV0NPqhbdvaFBt8zAL4eY3cC+wMxd/eLS0uVqVeOh5/DRnLX+gl+tta25zDFsVRLwVXup8F59JGVEl4N6jWctx
+    7IqcyI4c7HkeMB7yRIb66pt9MBUY3ydGNPol/l37wEBqZN8Mv7m6Cu+qv/7ycXlT9flwekHQ4OYYb/39aEgwTR31fGHMBY
+    iEeu3viacoZjIzY+AWjzZ1ncPS3DydAR3BYfZtu2++3aKAO6h4J1C0CdkB6H9w4apNi8MI0e9iVSH1pImuUnRNVasswyUl
+    v/DYfV0y7EYoAwP+2YxZ2")
+
+def sum23 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records23)
+    (eval% Pages.write (batch Basic.price samples records23)) (by decide +kernel)
+
+def records24 : List (ℕ × Basic) :=
+  comparisons .line (eval% numbers 22 "
+    AAhdCH5OQ/f8H4blGfdyKnYQvAlFdII5Rt6uLDH")
+
+def sum24 : Subtotal samples :=
+  subtotal (check Basic.price samples Panel.basic records24)
+    (eval% Pages.write (batch Basic.price samples records24)) (by decide +kernel)
+
+def total : Subtotal samples :=
+  ((((sum0.add (sum1.add sum2)).add (sum3.add (sum4.add sum5))).add
+     ((sum6.add (sum7.add sum8)).add (sum9.add (sum10.add sum11)))).add
+    (((sum12.add (sum13.add sum14)).add (sum15.add (sum16.add sum17))).add
+     ((sum18.add (sum19.add sum20)).add ((sum21.add sum22).add (sum23.add sum24)))))
+
+end Comparisons
+end Shannon.Flower.Wide.Certificate

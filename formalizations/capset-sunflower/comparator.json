@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Shannon.capset_record",
+    "Shannon.large_capsets",
+    "Shannon.sunflower_record",
+    "Shannon.large_sunflower_free_families"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
