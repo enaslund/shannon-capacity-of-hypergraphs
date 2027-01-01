@@ -25,7 +25,7 @@ $$\Theta(\mathrm{SF}_k) = 2 - \frac{1}{k} + o\!\left(\frac{1}{k}\right) \qquad \
 
 ### Conjecture 1.4: Sunflowers vs. capflower
 
-$\Theta(S_2) < \Theta(CF)$ ([sunflowers.md](problems/sunflowers.md), [capflower.md](problems/capflower.md); $\Theta(S_2) \le \Theta(CF)$ is proved in Lean 4).
+We have the strict separation $\Theta(S_2) < \Theta(CF)$ [sunflowers.md](problems/sunflowers.md), [capflower.md](problems/capflower.md). Note that $\Theta(S_2) \le \Theta(CF)$ is straightforward since CF contains S_2.
 
 ## 2. Arithmetic Progressions
 
