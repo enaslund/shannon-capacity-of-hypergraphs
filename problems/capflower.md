@@ -4,11 +4,11 @@
 
 ## Problem
 
-The **capflower** hypergraph $CF$ is the symmetric ternary hypergraph on $\mathbb{F}_3 = \{0, 1, 2\}$ whose weak triples satisfy
+The **capflower** hypergraph $CF$ is the symmetric ternary hypergraph on $\mathbb F_3 = \{0, 1, 2\}$ whose weak triples satisfy
 $$a + b + c \ne 2 \pmod{3}$$
 (equivalently, $a + b + c \in \{0, 1\}$). Its weak triples consist of the diagonals, the permutations of $(0, 1, 2)$ (the capset orbit), and the permutations of $(0, 0, 1)$, $(1, 1, 2)$, and $(2, 2, 0)$ (one cyclic family of sunflower-type degenerate orbits).
 
-$CF$ was introduced in this project (Dec 2026) as a minimal self-similar hybrid of $C_3$ and $S_2$: it lifts into $C_3^2$ via a parabolic block lift and recurses onto itself inside $CF^4$.
+$CF$ was introduced in this project (Dec 2026) as a minimal self-similar hybrid of $C_3$ and $\mathrm{SF_3}$: it lifts into $C_3^2$ via a parabolic block lift and recurses onto itself inside $CF^4$.
 
 ## Current bounds
 
@@ -22,19 +22,19 @@ $CF$ was introduced in this project (Dec 2026) as a minimal self-similar hybrid 
 
 The [capflower bundle](../formalizations/capflower/README.md) proves the parameterized transfer
 $$\Theta(CF) > \max\left\{\frac{4613\,\Gamma}{2866\,\Gamma + 1},\;\sqrt[4]{\frac{85\,\Gamma}{29}}\right\}$$
-for any $0 < \Gamma \le \Theta(C_3)$, built from a nine-word construction in $CF^3$ (which yields $\Theta(CF)^3 \ge \Theta(C_3) + 2\,\Theta(CF)(\Theta(S_2) - 1)$) paired with finite quotient comparisons verified both in Lean 4 and by a standalone rational checker ([`check_certificate.py`](../formalizations/capflower/check_certificate.py)). Substituting the parabolic lift $3\,\Theta(CF) \le \Theta(C_3)^2$ eliminates any numerical capset input and proves `> 1.60930480` unconditionally; substituting the Lean 4 capset bound $\Theta(C_3) > 2.24540232$ from [capset-sunflower](../formalizations/capset-sunflower/) gives `> 1.609310288`.
+for any $0 < \Gamma \le \Theta(C_3)$, built from a nine-word construction in $CF^3$ (which yields $\Theta(CF)^3 \ge \Theta(C_3) + 2\,\Theta(CF)(\Theta(\mathrm{SF_3}) - 1)$) paired with finite quotient comparisons verified both in Lean 4 and by a standalone rational checker ([`check_certificate.py`](../formalizations/capflower/check_certificate.py)). Substituting the parabolic lift $3\,\Theta(CF) \le \Theta(C_3)^2$ eliminates any numerical capset input and proves `> 1.60930480` unconditionally; substituting the Lean 4 capset bound $\Theta(C_3) > 2.24540232$ from [capset-sunflower](../formalizations/capset-sunflower/) gives `> 1.609310288`.
 
-The upper bound $4\,\Theta(CF)^3 \le 27$ ($\Theta(CF) \le 3/2^{2/3}$) follows from the slice-rank polynomial method (matching Naslund–Sawin's constant for $S_2$).
+The upper bound $4\,\Theta(CF)^3 \le 27$ ($\Theta(CF) \le 3/2^{2/3}$) follows from the slice-rank polynomial method (matching Naslund–Sawin's constant for $\mathrm{SF_3}$).
 
 ### Connections and transfers
 
 All comparisons below are proved in Lean 4 in [capflower](../formalizations/capflower/Capflower/Challenge.lean):
 
-- **Parabolic capset lift:** [`capflower_parabola`](../formalizations/capflower/Capflower/Challenge.lean#L104) proves $3\,\Theta(CF) \le \Theta(C_3)^2$ via $U_a = \{(p, a + p^2) : p \in \mathbb{F}_3\} \subseteq \mathbb{F}_3^2$, proved strict for every finite code ([`capflower_rate`](../formalizations/capflower/Capflower/Challenge.lean#L217)) and strict at capacity whenever $4\Theta(C_3)^6 > 729$ ([`capflower_parabola_of_large_capset`](../formalizations/capflower/Capflower/Challenge.lean#L206-L207)). Any proof of $\Theta(C_3) < 3/2^{1/3} \approx 2.38110$ would improve the upper bound on $\Theta(CF)$ below $3/2^{2/3}$.
+- **Parabolic capset lift:** [`capflower_parabola`](../formalizations/capflower/Capflower/Challenge.lean#L104) proves $3\,\Theta(CF) \le \Theta(C_3)^2$ via $U_a = \{(p, a + p^2) : p \in \mathbb F_3\} \subseteq \mathbb F_3^2$, proved strict for every finite code ([`capflower_rate`](../formalizations/capflower/Capflower/Challenge.lean#L217)) and strict at capacity whenever $4\Theta(C_3)^6 > 729$ ([`capflower_parabola_of_large_capset`](../formalizations/capflower/Capflower/Challenge.lean#L206-L207)). Any proof of $\Theta(C_3) < 3/2^{1/3} \approx 2.38110$ would improve the upper bound on $\Theta(CF)$ below $3/2^{2/3}$.
 - **Reverse capset bound:** [`capflower_square`](../formalizations/capflower/Capflower/Challenge.lean#L124-L125) proves $729\,\Theta(C_3) < 728\,\Theta(CF)^2$ using the six-position ten-triple construction of Abbott–Hanson–Sauer (1972).
-- **Ordered comparisons:** [`sunflower_le_capflower`](../formalizations/capflower/Capflower/Challenge.lean#L107), [`capflower_lt_capset`](../formalizations/capflower/Capflower/Challenge.lean#L200), and [`capflower_lt_sunflower_add_one`](../formalizations/capflower/Capflower/Challenge.lean#L203) give $\Theta(S_2) \le \Theta(CF) < \min\{\Theta(C_3), \Theta(S_2) + 1\}$.
-- **Cyclic3 factorization:** Removing the rainbow orbit $(0, 1, 2)$ from $CF$ yields [`Cyclic3`](cyclic3.md), which splits the parabolic lift via [`capflower_cycle_product`](../formalizations/capflower/Capflower/Challenge.lean#L147-L149) ($3\,\Theta(CF) \le \Theta(C_3 \boxtimes \mathrm{Cyclic}_3) \le \Theta(C_3)^2$).
-- **Coupled recursions:** [`capflower_cubic`](../formalizations/capflower/Capflower/Challenge.lean#L100-L101) ($\Theta(CF)^3 \ge \Theta(C_3) + 2\,\Theta(CF)(\Theta(S_2) - 1)$) and [`capflower_sixth`](../formalizations/capflower/Capflower/Challenge.lean#L128-L129) ($\Theta(CF)^6 \ge \Theta(C_3)^2 + 2\,\Theta(CF)(\Theta(C_3) + \Theta(CF))(\Theta(A_2) - 1)$).
+- **Ordered comparisons:** [`sunflower_le_capflower`](../formalizations/capflower/Capflower/Challenge.lean#L107), [`capflower_lt_capset`](../formalizations/capflower/Capflower/Challenge.lean#L200), and [`capflower_lt_sunflower_add_one`](../formalizations/capflower/Capflower/Challenge.lean#L203) give $\Theta(\mathrm{SF_3}) \le \Theta(CF) < \min\{\Theta(C_3), \Theta(\mathrm{SF_3}) + 1\}$ (strict separation $\Theta(\mathrm{SF_3}) < \Theta(CF)$ is [Conjecture 1.4](../OPEN_PROBLEMS.md#conjecture-14-sunflowers-vs-capflower)).
+- **Cyclic3 factorization:** Removing the rainbow orbit $(0, 1, 2)$ from $CF$ yields [`Cyclic3`](cyclic3.md), which splits the parabolic lift via [`capflower_cycle_product`](../formalizations/capflower/Capflower/Challenge.lean#L147-L149) ($3\,\Theta(CF) \le \Theta(C_3 \boxtimes \mathrm{Cyclic_3}) \le \Theta(C_3)^2$).
+- **Coupled recursions:** [`capflower_cubic`](../formalizations/capflower/Capflower/Challenge.lean#L100-L101) ($\Theta(CF)^3 \ge \Theta(C_3) + 2\,\Theta(CF)(\Theta(\mathrm{SF_3}) - 1)$) and [`capflower_sixth`](../formalizations/capflower/Capflower/Challenge.lean#L128-L129) ($\Theta(CF)^6 \ge \Theta(C_3)^2 + 2\,\Theta(CF)(\Theta(C_3) + \Theta(CF))(\Theta(A_2) - 1)$).
 
 ## History
 

@@ -24,7 +24,9 @@ For large $n$, [`cube_log`](../formalizations/complete-graph/CompleteGraph/Expli
 ### How the bounds are proved
 
 The exact identification with the uniform 3-petal Erdős–Rado sunflower constant $c_3 = \lim_{r \to \infty} M_3(r)^{1/r}$ is proved unconditionally in extended reals by [`limits`](../formalizations/complete-graph/CompleteGraph.lean) (and in $\mathbb{R}$ given any finite uniform bound by `real_limits`):
-$$c_3 = \lim_{r \to \infty} M_3(r)^{1/r} = \sup_{n \ge 1} k_n = \lim_{n \to \infty} k_n = \lim_{\substack{n \to \infty \\ d \to \infty}} \alpha_d(n)^{1/d},$$
+$$
+c_3 = \lim_{r \to \infty} M_3(r)^{1/r} = \sup_{n \ge 1} k_n = \lim_{n \to \infty} k_n = \lim_{\substack{n \to \infty \\ d \to \infty}} \alpha_d(n)^{1/d},
+$$
 along with strict monotonicity $k_{n+1} > k_n$ and the finite gap $k_n + c_3^{2-n} \le c_3$ for $n \ge 2$.
 
 On the lower side, finite-alphabet quotient constructions and weighted sunflower inputs break past the Pell baseline $1 + \sqrt{2}$ on $K_4^{(3)}$ and track Abbott–Hanson–Sauer's $\sqrt{10}$ envelope across all $n \ge 4$. On the upper side, Clifford matrix pairings sharpen $K_4^{(3)}$–$K_9^{(3)}$, finite column tests bound $K_{10}^{(3)}$–$K_{25}^{(3)}$, and an explicit cubic polynomial/matrix argument improves the asymptotic growth rate on finite alphabets from $O(n^{2/3})$ and $O(n^{1/2})$ to $O(n^{1/3})$. Full details and build targets are in the [proof guide](../formalizations/complete-graph/README.md) and [certificate guide](../formalizations/complete-graph/Certificate.md).
@@ -32,9 +34,9 @@ On the lower side, finite-alphabet quotient constructions and weighted sunflower
 ### Connections and transfers
 
 - **Four-vertex case ($K_4^{(3)}$):** See [k4.md](k4.md) for the dedicated bounds and transfers ($2\,\Theta(K_4^{(3)}) \le \Theta(C_3)^2$, `sunflower_of_four`).
-- **Weighted sunflower cutoff:** $c_3 = \min\{v \ge 1 : \Theta(S_2; v, 1) = v\}$ (see [sunflowers.md](sunflowers.md)).
+- **Weighted sunflower cutoff:** $c_3 = \min\{v \ge 1 : \Theta(\mathrm{SF_3}; v, 1) = v\}$ (see [sunflowers.md](sunflowers.md)).
 - **Ordered unique-maximum variant:** The ordered relation $O_n$ satisfies $o_n \le k_n \le (1 + 1/n)^n o_n$ and converges to the same constant $\lim_n o_n = c_3$ (see [ordered-maximum.md](ordered-maximum.md)).
-- **Open problem:** Whether $c_3 = \sup_n \Theta(K_n^{(3)}) = \sqrt{10}$ remains open (see [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md)).
+- **Open problem:** Whether $c_3 = \sup_n \Theta(K_n^{(3)}) = \sqrt{10}$ remains open (Conjecture 1.2 in [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md)).
 
 ## History
 

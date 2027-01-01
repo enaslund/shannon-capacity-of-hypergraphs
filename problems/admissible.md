@@ -29,11 +29,11 @@ For $A_2$, an elementary two-coordinate square gives $\Theta(A_2)^2 \ge 2 + \sqr
 ### Connections and transfers
 
 - **Role in capset, sunflower, and capflower proofs:** Weighted $A_2$ prices $A(a, b, c)$ serve as the primary signed-arm engine inside the [capset](capsets.md), [sunflower](sunflowers.md), and [capflower](capflower.md) quotient-recursion proofs (e.g., [`capflower_sixth`](../formalizations/capflower/Capflower/Challenge.lean#L128-L129)).
-- **Open threshold:** Whether $\Theta(A_2) = 2$ or $\Theta(A_2) < 2$ remains open (see [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md)).
+- **Open threshold:** Whether $\Theta(A_2) = 2$ or $\Theta(A_2) < 2$ remains open ([Question 4.1](../OPEN_PROBLEMS.md#question-41-admissible-sets)).
 
 ## History
 
-- **Edel (2004):** Introduced admissible sets $I(n, w) \subseteq \{0, 1, 2\}^n$ in *Extensions of generalized product caps* to combine small capsets into asymptotically large capsets in $\mathbb{F}_3^n$.
+- **Edel (2004):** Introduced admissible sets $I(n, w) \subseteq \{0, 1, 2\}^n$ in *Extensions of generalized product caps* to combine small capsets into asymptotically large capsets in $\mathbb F_3^n$.
 - **Tyrrell (2023):** Gave the explicit two-condition characterization encoded by $A_2$ and used SAT-based searches (such as $I(11, 7)$) to improve the capset lower bound past Edel's 2004 record.
 - **LLM-guided admissible-set search (2024–2025):** Google DeepMind's FunSearch (Romera-Paredes et al., 2024) evolved large symmetric admissible sets (including $I(15, 10)$ and partial sets in $A(24, 17)$) lifting the capset bound to `2.2202`, and $X$-evolve (Zhai et al., 2025) found a larger partial admissible set reaching `2.2203`.
 - **This repository (Dec 2026):** Studied $\Theta(A_k)$ directly as a hypergraph Shannon capacity, proving $\Theta(A_k) = 2$ for all $k \ge 3$ and $\Theta(A_2) > 1.929389206\ldots$ in Lean 4.

@@ -2,17 +2,17 @@
 
 [All problems & bounds](CONTENTS.md) · [Open problems](OPEN_PROBLEMS.md) · [Notes](notes/) · [History](HISTORY.md)
 
-In this repository, we study upper and lower bounds for a large number of Shannon capacity problems for hypergraphs, see the CONTENTS.md above. In particular, for the **capset hypergraph** $C_3$ and the **Erdős–Szemerédi sunflower hypergraph** $S_2$, we prove
+In this repository, we study upper and lower bounds for a large number of Shannon capacity problems for hypergraphs, see the CONTENTS.md above. In particular, for the **capset hypergraph** $C_3$ and the **Erdős–Szemerédi 3-sunflower hypergraph** $\mathrm{SF_3}$, we prove
 
 $$
 \Theta(C_3) > 2.24540232
 \qquad\text{and}\qquad
-\Theta(S_2) > 1.58629136
+\Theta(\mathrm{SF_3}) > 1.58629136
 $$
 
 For **every sufficiently large** $n$, both statements hold.
 
-- There is a **capset** in $\mathbb{F}_3^n$ with more than $(2.24540232)^n$ points.
+- There is a **capset** in $\mathbb F_3^n$ with more than $(2.24540232)^n$ points.
   It contains no three-term arithmetic progression $x, x+d, x+2d$ with $d \ne 0$.
 - There is a **sunflower-free family** of more than $(1.58629136)^n$ subsets of $\{1,\ldots,n\}$.
   No three distinct members $A,B,C$ satisfy $A\cap B = A\cap C = B\cap C$.
@@ -25,7 +25,7 @@ Quotient recursion groups words into blocks and records which triples of
 blocks can contain a forbidden configuration. We can then use a construction
 for one hypergraph inside a construction for another. For example, our
 [seven-coordinate construction](formalizations/2026-12-28-capset-sunflower-bound/Shannon/LowerBounds.lean#L68-L87)
-turns **any** lower bound $3/2 \le r \le \Theta(S_2)$ into a capset bound
+turns **any** lower bound $3/2 \le r \le \Theta(\mathrm{SF_3})$ into a capset bound
 
 $$
 \Theta(C_3)^7 \ge 192r - 32 + \frac{6}{r-1}.

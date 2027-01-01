@@ -19,28 +19,30 @@ The Erdős–Rado 3-sunflower constant equals $\sqrt{10}$; that is, $c_3 = \sup_
 
 ### Conjecture 1.3: Asymptotics of k-sunflowers
 
-Let $\mathrm{SF}_k$ denote the $k$-sunflower $k$-uniform hypergraph on $\{0, 1\}$, whose weak $k$-tuples have sum in $\{0, 1, k\}$ (so $\mathrm{SF}_3 = S_2$). Then
+Let $\mathrm{SF}_k$ denote the $k$-sunflower $k$-uniform hypergraph on $\{0, 1\}$, whose weak $k$-tuples have sum in $\{0, 1, k\}$. Then
 
 $$\Theta(\mathrm{SF}_k) = 2 - \frac{1}{k} + o\left(\frac{1}{k}\right) \qquad \text{as } k \to \infty.$$
 
 ### Conjecture 1.4: Sunflowers vs. capflower
 
-We have the strict separation $\Theta(S_2) < \Theta(CF)$ [sunflowers.md](problems/sunflowers.md), [capflower.md](problems/capflower.md). Note that $\Theta(S_2) \le \Theta(CF)$ is straightforward since CF contains S_2.
+We have the strict separation $\Theta(\mathrm{SF_3}) < \Theta(CF)$ ([sunflowers.md](problems/sunflowers.md), [capflower.md](problems/capflower.md)). Note that $\Theta(\mathrm{SF_3}) \le \Theta(CF)$ is straightforward since $CF$ contains $\mathrm{SF_3}$.
 
 ## 2. Arithmetic Progressions
 
-Let $\Theta(P_{p,k})= \lim_{n \to \infty} r_k(\mathbb{F}_p^n)^{1/n}.$
+Let $\Theta(P_{p,k})= \lim_{n \to \infty} r_k(\mathbb F_p^n)^{1/n}.$
 
 ### Conjecture 2.1: 4-term arithmetic progressions implies an exponential bound
 
-For $\Theta(P_{p,4}) = \lim_{n \to \infty} r_4(\mathbb{F}_p^n)^{1/n}$, we have an exponential upper bound, that is we have 
+For $\Theta(P_{p,4}) = \lim_{n \to \infty} r_4(\mathbb F_p^n)^{1/n}$, we have an exponential upper bound, that is we have 
 $$\Theta(P_{p,4}) < p$$ for every prime $p \ge 5$. ([f5.md](problems/4-term-aps/f5.md)).
 
 ### Conjecture 2.2: 3-AP torus vs. large-p limit
 
 The limit over primes $p \to \infty$ exists and equals the 3-AP torus lifting capacity $c_{\mathbb{T}}$:
 
-$$\lim_{p \to \infty} \frac{\Theta(P_{p,3})}{p} = c_{\mathbb{T}}$$
+$$
+\lim_{p \to \infty} \frac{\Theta(P_{p,3})}{p} = c_{\mathbb{T}}
+$$
 
 ([torus-and-large-p.md](problems/3-term-aps/torus-and-large-p.md), [notes/torus-capacity.md](notes/torus-capacity.md)).
 
@@ -48,7 +50,9 @@ $$\lim_{p \to \infty} \frac{\Theta(P_{p,3})}{p} = c_{\mathbb{T}}$$
 
 The torus capacity $c_{\mathbb{T}}$ determines the exact sharp Behrend constant for 3-AP-free subsets of $\mathbb{Z}/N\mathbb{Z}$ (equivalently $\{1, \dots, N\}$):
 
-$$r_3(\mathbb{Z}/N\mathbb{Z}) = N\exp\Bigl(-\bigl(2\sqrt{2\ln(1/c_{\mathbb{T}})} + o(1)\bigr)\sqrt{\ln N}\Bigr).$$
+$$
+r_3(\mathbb{Z}/N\mathbb{Z}) = N\exp\Bigl(-\bigl(2\sqrt{2\ln(1/c_{\mathbb{T}})} + o(1)\bigr)\sqrt{\ln N}\Bigr).
+$$
 
 ### Conjecture 2.4: Non-tightness of slice-rank bounds for 3-APs
 
@@ -56,17 +60,21 @@ The Ellenberg–Gijswijt bound is not tight for any odd prime $p$, nor in the la
 
 That is, 
 
-$$\Theta(P_{p,3}) < p J_p$$
+$$
+\Theta(P_{p,3}) < p J_p
+$$
 
 for every odd prime $p \ge 3$ and 
 
-$$\limsup_{p \to \infty} \Theta(P_{p,3})/p < J_\infty = 0.841434\dots.$$
+$$
+\limsup_{p \to \infty} \Theta(P_{p,3})/p < J_\infty = 0.841434\dots.
+$$
 
-[torus-and-large-p.md](problems/3-term-aps/torus-and-large-p.md)).
+([torus-and-large-p.md](problems/3-term-aps/torus-and-large-p.md)).
 
 ### Conjecture 2.5: Seva Lev binary-difference 3-APs
 
-$\Theta(L_3) < 3$, where $L_3$ is the role-ordered ternary relation on $\mathbb{F}_3$ with the six weak triples $\{(0,0,0), (1,1,1), (2,2,2), (0,1,2), (1,2,0), (2,0,1)\}$ (forbidding $x, x + d, x + 2d$ with $d \in \{0, 1\}^n \setminus \{0\}$, a boundary case where slice rank gives only the trivial bound $3$; [seva-lev-f3.md](problems/3-term-aps/seva-lev-f3.md)).
+$\Theta(L_3) < 3$, where $L_3$ is the role-ordered ternary relation on $\mathbb F_3$ with the six weak triples $\{(0,0,0), (1,1,1), (2,2,2), (0,1,2), (1,2,0), (2,0,1)\}$ (forbidding $x, x + d, x + 2d$ with $d \in \{0, 1\}^n \setminus \{0\}$, a boundary case where slice rank gives only the trivial bound $3$; [seva-lev-f3.md](problems/3-term-aps/seva-lev-f3.md)).
 
 ### Conjecture 2.6: Monotonicity in odd primes
 
@@ -86,7 +94,9 @@ $\Theta(\mathrm{Corners}_p) < p^2$ for every fixed prime $p$—in particular for
 
 The corners torus capacity satisfies $c_{\mathbb{T},\angle} = \sqrt{3}/2$, and the large-$p$ limit of the finite-field capacities exists and equals it:
 
-$$\lim_{p \to \infty} \frac{\Theta(\mathrm{Corners}_p)}{p^2} = c_{\mathbb{T},\angle} = \frac{\sqrt{3}}{2}$$
+$$
+\lim_{p \to \infty} \frac{\Theta(\mathrm{Corners}_p)}{p^2} = c_{\mathbb{T},\angle} = \frac{\sqrt{3}}{2}
+$$
 
 ([f2.md](problems/corners/f2.md), [f3.md](problems/corners/f3.md)).
 
@@ -94,7 +104,9 @@ $$\lim_{p \to \infty} \frac{\Theta(\mathrm{Corners}_p)}{p^2} = c_{\mathbb{T},\an
 
 The corners torus capacity $c_{\mathbb{T},\angle}$ determines the exact sharp Behrend-type constant for corner-free subsets of $(\mathbb{Z}/N\mathbb{Z})^2$:
 
-$$r_{\angle}\bigl((\mathbb{Z}/N\mathbb{Z})^2\bigr) = N^2\exp\Bigl(-\bigl(2\sqrt{2\ln(1/c_{\mathbb{T},\angle})} + o(1)\bigr)\sqrt{\ln N}\Bigr).$$
+$$
+r_{\angle}\bigl((\mathbb{Z}/N\mathbb{Z})^2\bigr) = N^2\exp\Bigl(-\bigl(2\sqrt{2\ln(1/c_{\mathbb{T},\angle})} + o(1)\bigr)\sqrt{\ln N}\Bigr).
+$$
 
 ## 4. Open Questions
 
@@ -106,4 +118,4 @@ Is $\Theta(A_2) = 2$? ([admissible.md](problems/admissible.md); currently $1.929
 
 ### Question 4.2: Supermultiplicativity of capsets and sunflowers
 
-Is $\Theta(C_3 \boxtimes S_2) > \Theta(C_3)\,\Theta(S_2)$? ([capsets.md](problems/capsets.md), [sunflowers.md](problems/sunflowers.md).)
+Is $\Theta(C_3 \boxtimes \mathrm{SF_3}) > \Theta(C_3)\,\Theta(\mathrm{SF_3})$? ([capsets.md](problems/capsets.md), [sunflowers.md](problems/sunflowers.md).)

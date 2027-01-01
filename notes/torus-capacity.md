@@ -51,8 +51,8 @@ $$
 
 where $J_\infty$ is the limiting constant computed by
 [Blasiak, Church, Cohn, Grochow, Naslund, Sawin and Umans, (4.11)](https://arxiv.org/pdf/1605.06702#page=20).
-The conjecture is that the outer limit over primes exists and equals
-$c_{\mathbb T}$.
+[Conjecture 2.2](../OPEN_PROBLEMS.md#conjecture-22-3-ap-torus-vs-large-p-limit) asserts that the outer
+limit over primes exists and equals $c_{\mathbb T}$.
 
 To beat $1/2$ we need even $q$. If $2x=2y$ in $S$, the triple $(x,y,x)$
 forces $qx=qy$. For odd $q$ this gives $x=y$, so $S$ meets each
