@@ -21,7 +21,7 @@ The Erdős–Rado 3-sunflower constant equals $\sqrt{10}$; that is, $c_3 = \sup_
 
 Let $\mathrm{SF}_k$ denote the $k$-sunflower $k$-uniform hypergraph on $\{0, 1\}$, whose weak $k$-tuples have sum in $\{0, 1, k\}$ (so $\mathrm{SF}_3 = S_2$). Then
 
-$$\Theta(\mathrm{SF}_k) = 2 - \frac{1}{k} + o\!\left(\frac{1}{k}\right) \qquad \text{as } k \to \infty.$$
+$$\Theta(\mathrm{SF}_k) = 2 - \frac{1}{k} + o\left(\frac{1}{k}\right) \qquad \text{as } k \to \infty.$$
 
 ### Conjecture 1.4: Sunflowers vs. capflower
 
