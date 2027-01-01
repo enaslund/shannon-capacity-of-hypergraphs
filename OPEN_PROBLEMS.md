@@ -23,11 +23,11 @@ Conjectures and open questions on the hypergraph Shannon capacities catalogued i
 
 - **Conjecture 2.3 (Non-tightness of slice-rank bounds for 3-APs):** The Ellenberg–Gijswijt bound is not tight for any odd prime $p$, nor in the large-$p$ limit: $\Theta(P_{p,3}) < p J_p$ for every odd prime $p \ge 3$ and $\limsup_{p \to \infty} \Theta(P_{p,3})/p < J_\infty \approx 0.841434$ (and similarly $\Theta(P_{4,3}) < 4^\gamma \approx 3.6107$ for Croot–Lev–Pach; [z4.md](problems/3-term-aps/z4.md), [f5.md](problems/3-term-aps/f5.md), [f7.md](problems/3-term-aps/f7.md), [f11.md](problems/3-term-aps/f11.md), [torus-and-large-p.md](problems/3-term-aps/torus-and-large-p.md)).
 
-- **Conjecture 2.4 (4-APs in $\mathbb{F}_p^n$):** $\Theta(P_{p,4}) < p$ for every prime $p \ge 5$, where $P_{p,4}$ is the 4-ary role-ordered relation forbidding nonconstant 4-term arithmetic progressions $x, x + d, x + 2d, x + 3d$ and $\Theta(P_{p,4}) = \lim_{n \to \infty} r_4(\mathbb{F}_p^n)^{1/n}$ ([f5.md](problems/4-term-aps/f5.md), [torus-and-large-p.md](problems/4-term-aps/torus-and-large-p.md)).
+- **Conjecture 2.4 (4-APs in $\mathbb{F}_p^n$):** $\Theta(P_{p,4}) < p$ for every prime $p \ge 5$, where $P_{p,4}$ is the 4-ary role-ordered relation forbidding nonconstant 4-term arithmetic progressions $x, x + d, x + 2d, x + 3d$ and $\Theta(P_{p,4}) = \lim_{n \to \infty} r_4(\mathbb{F}_p^n)^{1/n}$ ([f5.md](problems/4-term-aps/f5.md)).
 
 - **Conjecture 2.5 (Seva Lev's $\{0, 1\}$-difference 3-APs in $\mathbb{F}_3^n$):** $\Theta(L_3) < 3$, where $L_3$ is the role-ordered ternary relation on $\mathbb{F}_3$ with the six weak triples $\{(0,0,0), (1,1,1), (2,2,2), (0,1,2), (1,2,0), (2,0,1)\}$ (forbidding $x, x + d, x + 2d$ with $d \in \{0, 1\}^n \setminus \{0\}$, a boundary case where slice rank gives only the trivial bound $3$; [seva-lev-f3.md](problems/3-term-aps/seva-lev-f3.md)).
 
-- **Question 2.6 (Monotonicity in odd primes $p$):** Is $\Theta(P_{p,3})/p$ decreasing in odd primes $p$?
+- **Conjecture 2.6 (Monotonicity in odd primes $p$):** Prove that $\Theta(P_{p,3})/p$ decreasing in odd primes $p$.
 
 ## 3. Corners
 

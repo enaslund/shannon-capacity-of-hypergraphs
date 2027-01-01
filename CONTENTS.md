@@ -53,7 +53,6 @@ Role-ordered 4-ary relation $P_{p,4} = \{(a, a + d, a + 2d, a + 3d) : a, d \in \
 | Problem | Best lower bound | Best upper bound | Page | Formalization(s) |
 |---|---|---|---|---|
 | **4-APs in $\mathbb{F}_5^n$** ($P_{5,4}$) | `> 3.823779326303925` (`Pending migration`) · `≥ 3.823622456` ($5^{5/6}$, `Literature`) | `≤ 5` ($O(5^n / n^c)$ `Literature`) | [4-term-aps/f5.md](problems/4-term-aps/f5.md) | — |
-| **4-APs on the torus & for large $p$** ($\mathbb{T}^d$, $P_{p,4}$) | $\Theta(P_{p,4}) > 0.584400\,p$, $c_{\mathbb{T},4} \ge 0.583100$ (`Pending migration`, via 3-APs; higher 4-AP bounds for $7 \le p \le 83$) | $\Theta(P_{p,4}) \le p$ ($O_p(p^n / n^c)$ `Literature`) | [4-term-aps/torus-and-large-p.md](problems/4-term-aps/torus-and-large-p.md) | — |
 
 ---
 
