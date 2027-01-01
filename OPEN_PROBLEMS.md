@@ -29,7 +29,14 @@ We have the strict separation $\Theta(S_2) < \Theta(CF)$ [sunflowers.md](problem
 
 ## 2. Arithmetic Progressions
 
-### Conjecture 2.1: 3-AP torus vs. large-p limit
+Let $\Theta(P_{p,k})= \lim_{n \to \infty} r_k(\mathbb{F}_p^n)^{1/n}.$
+
+### Conjecture 2.1: 4-term arithmetic progressions implies an exponential bound
+
+For $\Theta(P_{p,4}) = \lim_{n \to \infty} r_4(\mathbb{F}_p^n)^{1/n}$, we have an exponential upper bound, that is we have 
+$$\Theta(P_{p,4}) < p$$ for every prime $p \ge 5$. ([f5.md](problems/4-term-aps/f5.md)).
+
+### Conjecture 2.2: 3-AP torus vs. large-p limit
 
 The limit over primes $p \to \infty$ exists and equals the 3-AP torus lifting capacity $c_{\mathbb{T}}$:
 
@@ -37,19 +44,17 @@ $$\lim_{p \to \infty} \frac{\Theta(P_{p,3})}{p} = c_{\mathbb{T}}$$
 
 ([torus-and-large-p.md](problems/3-term-aps/torus-and-large-p.md), [notes/torus-capacity.md](notes/torus-capacity.md)).
 
-### Conjecture 2.2: Sharp Behrend constant for 3-APs
+### Conjecture 2.3: Sharp Behrend constant for 3-APs
 
 The torus capacity $c_{\mathbb{T}}$ determines the exact sharp Behrend constant for 3-AP-free subsets of $\mathbb{Z}/N\mathbb{Z}$ (equivalently $\{1, \dots, N\}$):
 
 $$r_3(\mathbb{Z}/N\mathbb{Z}) = N\exp\Bigl(-\bigl(2\sqrt{2\ln(1/c_{\mathbb{T}})} + o(1)\bigr)\sqrt{\ln N}\Bigr).$$
 
-### Conjecture 2.3: Non-tightness of slice-rank bounds for 3-APs
+### Conjecture 2.4: Non-tightness of slice-rank bounds for 3-APs
 
-The Ellenberg–Gijswijt bound is not tight for any odd prime $p$, nor in the large-$p$ limit: $\Theta(P_{p,3}) < p J_p$ for every odd prime $p \ge 3$ and $\limsup_{p \to \infty} \Theta(P_{p,3})/p < J_\infty \approx 0.841434$ (and similarly $\Theta(P_{4,3}) < 4^\gamma \approx 3.6107$ for Croot–Lev–Pach; [z4.md](problems/3-term-aps/z4.md), [f5.md](problems/3-term-aps/f5.md), [f7.md](problems/3-term-aps/f7.md), [f11.md](problems/3-term-aps/f11.md), [torus-and-large-p.md](problems/3-term-aps/torus-and-large-p.md)).
+The Ellenberg–Gijswijt bound is not tight for any odd prime $p$, nor in the large-$p$ limit. 
 
-### Conjecture 2.4: 4-term arithmetic progressions
-
-$\Theta(P_{p,4}) < p$ for every prime $p \ge 5$, where $P_{p,4}$ is the 4-ary role-ordered relation forbidding nonconstant 4-term arithmetic progressions $x, x + d, x + 2d, x + 3d$ and $\Theta(P_{p,4}) = \lim_{n \to \infty} r_4(\mathbb{F}_p^n)^{1/n}$ ([f5.md](problems/4-term-aps/f5.md)).
+That is, $\Theta(P_{p,3}) < p J_p$ for every odd prime $p \ge 3$ and $\limsup_{p \to \infty} \Theta(P_{p,3})/p < J_\infty \approx 0.841434$. [torus-and-large-p.md](problems/3-term-aps/torus-and-large-p.md)).
 
 ### Conjecture 2.5: Seva Lev binary-difference 3-APs
 
