@@ -32,7 +32,7 @@ The upper bound $r_3(\mathbb{F}_3^n) \le 3 G^n$ is the Ellenberg–Gijswijt poly
   $$\Theta(C_3)^7 \ge 192\,\Theta(S_2) - 32 + \frac{6}{\Theta(S_2) - 1}.$$
 - **Capflower transfers (Lean 4):** [`capflower_parabola`](../formalizations/capflower/Capflower/Challenge.lean#L104) ($3\,\Theta(CF) \le \Theta(C_3)^2$) and [`capflower_square`](../formalizations/capflower/Capflower/Challenge.lean#L124-L125) ($729\,\Theta(C_3) < 728\,\Theta(CF)^2$); see [capflower.md](capflower.md).
 - **3-term APs:** $C_3$ is the $p = 3$ symmetric special case of [3-term arithmetic progressions](3-term-aps/torus-and-large-p.md) ($x + z = 2y$ in $\mathbb{F}_p^n$).
-- **Key thresholds:** Whether $\Theta(C_3) > 9/4 = 2.25$ or $\Theta(C_3) < G$ remains open (see [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md)).
+- **Key thresholds:** Whether $\Theta(C_3) \ge 9/4 = 2.25$ and $\Theta(C_3) < 2.4$ (in particular $\Theta(C_3) < G$) remain open (see [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md)).
 
 ## History
 

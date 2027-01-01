@@ -30,7 +30,7 @@ The upper bound $B_S = 1 + Q$ is proved by Della Fiore (2026) using local polyno
 - **Capset transfer (Lean 4):** [`Shannon.capset_transfer`](../formalizations/2026-12-28-capset-sunflower-bound/Challenge.lean#L62) gives $\Theta(C_3)^7 \ge 192\,\Theta(S_2) - 32 + \frac{6}{\Theta(S_2) - 1}$ (see [capsets.md](capsets.md)).
 - **Capflower comparisons (Lean 4):** [`sunflower_le_capflower`](../formalizations/capflower/Capflower/Challenge.lean#L107) and [`capflower_lt_sunflower_add_one`](../formalizations/capflower/Capflower/Challenge.lean#L203) give $\Theta(S_2) \le \Theta(CF) < \Theta(S_2) + 1$ (see [capflower.md](capflower.md)).
 - **Complete hypergraphs (Lean 4):** [`Shannon.Complete.limits`](../formalizations/complete-graph/CompleteGraph.lean) identifies the Erdős–Rado constant $c_3 = \sup_n \Theta(K_n^{(3)}) = \min\{v \ge 1 : \Theta(S_2; v, 1) = v\}$ (see [complete-hypergraph.md](complete-hypergraph.md)).
-- **Key thresholds:** Whether $\Theta(S_2) > 4^{1/3} \approx 1.58740$ (coupled to whether $\Theta(A_2) = 2$; see [admissible.md](admissible.md)) or $\Theta(S_2) < 1 + Q$ remains open (see [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md)).
+- **Open problems:** Whether $\Theta(S_2) < \Theta(CF)$ and whether $\Theta(C_3 \boxtimes S_2) > \Theta(C_3)\,\Theta(S_2)$ remain open (see [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md)).
 
 ## History
 

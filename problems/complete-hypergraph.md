@@ -35,7 +35,7 @@ On the lower side, finite-alphabet quotient constructions and weighted sunflower
 ### Connections and transfers
 
 - **Weighted sunflower cutoff:** $c_3 = \min\{v \ge 1 : \Theta(S_2; v, 1) = v\}$ (see [sunflowers.md](sunflowers.md)).
-- **Sunflower upper-bound threshold:** Any proof of $\Theta(K_4^{(3)}) < 3.296978232$ would immediately improve the exponential upper bound on $\Theta(S_2)$ below $1 + Q \approx 1.85045$ (see [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md)).
+- **Open problem:** Whether $c_3 = \sup_n \Theta(K_n^{(3)}) = \sqrt{10}$ remains open (see [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md)).
 
 ## History
 

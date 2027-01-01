@@ -34,7 +34,7 @@ For the upper bound, the Ellenberg–Gijswijt polynomial / slice-rank bound give
   $$\sup_{d,\; E \subseteq \mathbb{T}^d \text{ reducible}} \mu(E)^{1/d} \;\le\; \liminf_{p \to \infty} \frac{\Theta(P_p)}{p} \;\le\; J_\infty \approx 0.841434\ldots$$
   On the torus itself, constructions in this project reach $c_{\mathbb{T}} \ge 0.583100$ (migration pending), improving on Gu's $0.580518$ row-state sets and Donahue's $0.58064$ folded-seam construction.
 - **Individual small moduli:** $m = 3$ ([capsets.md](../capsets.md)), $m = 4$ ([z4.md](z4.md)), $m = 5$ ([f5.md](f5.md)), $m = 7$ ([f7.md](f7.md)), and $p = 11$ ([f11.md](f11.md)).
-- **Open questions:** Narrowing $0.584400 \le \liminf \Theta(P_p)/p \le J_\infty$, and whether the torus reducible supremum equals $\lim_{p \to \infty} \Theta(P_p)/p$ (see [OPEN_PROBLEMS.md](../../OPEN_PROBLEMS.md)).
+- **Open questions:** Whether the torus lifting capacity $c_{\mathbb{T}}$ equals $\lim_{p \to \infty} \Theta(P_{p,3})/p$, and whether $\limsup_{p \to \infty} \Theta(P_{p,3})/p < J_\infty$ (see [OPEN_PROBLEMS.md](../../OPEN_PROBLEMS.md)).
 
 ## History
 
