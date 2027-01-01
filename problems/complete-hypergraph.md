@@ -1,6 +1,6 @@
 # Complete 3-Uniform Hypergraphs ($K_n^{(3)}$)
 
-[All problems](../CONTENTS.md) · [Lean entry point](../formalizations/complete-graph/CompleteGraph.lean) · [Proof guide](../formalizations/complete-graph/README.md)
+[All problems](../CONTENTS.md) · [Lean entry point](../formalizations/complete-graph/CompleteGraph.lean) · [Proof guide](../formalizations/complete-graph/README.md) · [$K_4^{(3)}$](k4.md)
 
 ## Problem
 
@@ -12,17 +12,14 @@ Equivalently, a code in $(K_n^{(3)})^d$ is a set of words over $\{1, \dots, n\}$
 
 ## Current bounds
 
-All bounds below are formalized in [formalizations/complete-graph/](../formalizations/complete-graph/) (namespace `Shannon.Complete`), which proves strict lower and upper endpoints for all 509 values $4 \le n \le 512$ ([bounds.csv](../formalizations/complete-graph/bounds.csv)).
+All finite-$n$ bounds below are formalized in [formalizations/complete-graph/](../formalizations/complete-graph/) (namespace `Shannon.Complete`), which also certifies explicit strict lower and upper intervals for every $4 \le n \le 512$ ([bounds.csv](../formalizations/complete-graph/bounds.csv); see [k4.md](k4.md) for $K_4^{(3)}$).
 
-| Graph | Lower bound | Upper bound | Evidence | Source |
-|---|---:|---:|---|---|
-| $K_4^{(3)}$ | `> 2.441271042` | `< 3.494075660` | Lean 4 | [`four_interval`](../formalizations/complete-graph/CompleteGraph/Intervals.lean) |
-| $K_5^{(3)}$ | `> 2.547825615` | `< 4.155876208` | Lean 4 | [`five_interval`](../formalizations/complete-graph/CompleteGraph/Intervals.lean) |
-| $K_{20}^{(3)}$ | `> 3.006669664` | `< 8.812886448` | Lean 4 | [`twenty`](../formalizations/complete-graph/CompleteGraph/Records.lean), [`upper_20`](../formalizations/complete-graph/CompleteGraph/FiniteColumns.lean) |
-| $K_{512}^{(3)}$ | `> 3.160826546` | `< 27.772963508` | Lean 4 | [`five_twelve`](../formalizations/complete-graph/CompleteGraph/Records.lean), [`upper_table`](../formalizations/complete-graph/CompleteGraph/Intervals.lean) |
-| General $n \ge 4$ | $> \sqrt{10}\,e^{-9.36(n + 3 + \frac{9}{8}\log(n+6))^{-\log_2 3}}$ | $< (41.9847\,n - 0.1)^{1/3}$ | Lean 4 | [`bounds_refined`](../formalizations/complete-graph/CompleteGraph/Results.lean), [`cube_uniform`](../formalizations/complete-graph/CompleteGraph/Results.lean) |
+| Quantity | Lower bound | Upper bound | Source |
+|---|---:|---:|---|
+| $K_n^{(3)}$ (general $n \ge 4$) | $> \sqrt{10}\,e^{-9.36(n + 3 + \frac{9}{8}\log(n+6))^{-\log_2 3}}$ | $< (41.9847\,n - 0.1)^{1/3}$ | [`bounds_refined`](../formalizations/complete-graph/CompleteGraph/Results.lean), [`cube_uniform`](../formalizations/complete-graph/CompleteGraph/Results.lean) (this repo) |
+| Limit $c_3 = \sup_n k_n = \lim_n k_n$ | $\ge \sqrt{10} \approx 3.162278$ | $< \infty$ | Abbott–Hanson–Sauer (1972) & [`limits`](../formalizations/complete-graph/CompleteGraph.lean) (this repo); finiteness: OpenAI (Nov 2026) |
 
-For large $n$, [`cube_log`](../formalizations/complete-graph/CompleteGraph/Explicit/Log.lean) lowers the asymptotic cubic upper coefficient to `41.852738838`, and for small $n \ge 3$ the scalar bound $k_n \le 1 + 2\sqrt{n - 2}$ also holds. In particular $k_n > 3$ for all $n \ge 20$.
+For large $n$, [`cube_log`](../formalizations/complete-graph/CompleteGraph/Explicit/Log.lean) lowers the asymptotic cubic upper coefficient to `41.852738838`, and for small $n \ge 3$ the scalar bound $k_n \le 1 + 2\sqrt{n - 2}$ also holds. For the four-vertex base case $2.441271042380505 < k_4 < 3.494075659390222$, see [k4.md](k4.md).
 
 ### How the bounds are proved
 
@@ -34,6 +31,7 @@ On the lower side, finite-alphabet quotient constructions and weighted sunflower
 
 ### Connections and transfers
 
+- **Four-vertex case ($K_4^{(3)}$):** See [k4.md](k4.md) for the dedicated bounds and transfers ($2\,\Theta(K_4^{(3)}) \le \Theta(C_3)^2$, `sunflower_of_four`).
 - **Weighted sunflower cutoff:** $c_3 = \min\{v \ge 1 : \Theta(S_2; v, 1) = v\}$ (see [sunflowers.md](sunflowers.md)).
 - **Ordered unique-maximum variant:** The ordered relation $O_n$ satisfies $o_n \le k_n \le (1 + 1/n)^n o_n$ and converges to the same constant $\lim_n o_n = c_3$ (see [ordered-maximum.md](ordered-maximum.md)).
 - **Open problem:** Whether $c_3 = \sup_n \Theta(K_n^{(3)}) = \sqrt{10}$ remains open (see [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md)).
