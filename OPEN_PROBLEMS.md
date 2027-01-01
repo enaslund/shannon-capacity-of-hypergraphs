@@ -70,6 +70,8 @@ $\Theta(L_3) < 3$, where $L_3$ is the role-ordered ternary relation on $\mathbb{
 
 ### Conjecture 2.6: Monotonicity in odd primes
 
+The quantity
+
 $$\frac{\Theta(P_{p,3})}{p}$$
 
 is a decreasing function of $p$, for odd primes $p$.
