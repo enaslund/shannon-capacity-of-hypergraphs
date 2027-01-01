@@ -2,7 +2,7 @@
 
 [All problems & bounds](CONTENTS.md) · [Open problems](OPEN_PROBLEMS.md) · [Notes](notes/) · [History](HISTORY.md)
 
-In this repository, we study upper and lower bounds for a number of Shannon Capacity problems for Hypergraphs. In particular, the result most highlighting are that for the **capset hypergraph** $C_3$ and the **Erdős–Szemerédi sunflower hypergraph** $S_2$, we prove
+In this repository, we study upper and lower bounds for a large number of Shannon capacity problems for hypergraphs, see the CONTENTS.md above. In particular, for the **capset hypergraph** $C_3$ and the **Erdős–Szemerédi sunflower hypergraph** $S_2$, we prove
 
 $$
 \Theta(C_3) > 2.24540232
