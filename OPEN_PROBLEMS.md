@@ -54,7 +54,7 @@ $$r_3(\mathbb{Z}/N\mathbb{Z}) = N\exp\Bigl(-\bigl(2\sqrt{2\ln(1/c_{\mathbb{T}})}
 
 The Ellenberg–Gijswijt bound is not tight for any odd prime $p$, nor in the large-$p$ limit. 
 
-That is, $\Theta(P_{p,3}) < p J_p$ for every odd prime $p \ge 3$ and $\limsup_{p \to \infty} \Theta(P_{p,3})/p < J_\infty \approx 0.841434$. [torus-and-large-p.md](problems/3-term-aps/torus-and-large-p.md)).
+That is, $$\Theta(P_{p,3}) < p J_p$$ for every odd prime $p \ge 3$ and $$\limsup_{p \to \infty} \Theta(P_{p,3})/p < J_\infty = 0.841434\dots.$$ [torus-and-large-p.md](problems/3-term-aps/torus-and-large-p.md)).
 
 ### Conjecture 2.5: Seva Lev binary-difference 3-APs
 
@@ -62,7 +62,7 @@ $\Theta(L_3) < 3$, where $L_3$ is the role-ordered ternary relation on $\mathbb{
 
 ### Conjecture 2.6: Monotonicity in odd primes
 
-$\Theta(P_{p,3})/p$ is decreasing in odd primes $p$.
+$$\Theta(P_{p,3})/p$$ is decreasing in odd primes $p$.
 
 ## 3. Corners
 
