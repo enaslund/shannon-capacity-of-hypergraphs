@@ -38,6 +38,7 @@ For the upper bound, the Ellenberg–Gijswijt polynomial / slice-rank bound give
   $$
   On the torus itself, constructions in this project reach $c_{\mathbb{T}} \ge 0.583100$ (migration pending), improving on Gu's $0.580518$ row-state sets and Donahue's $0.58064$ folded-seam construction.
 - **Individual small moduli:** $m = 3$ ([capsets.md](../capsets.md)), $m = 4$ ([z4.md](z4.md)), $m = 5$ ([f5.md](f5.md)), $m = 7$ ([f7.md](f7.md)), and $p = 11$ ([f11.md](f11.md)).
+- **Corners counterpart:** See [corners on the torus](../corners/torus-and-large-p.md) and for large $p$ for the two-dimensional corners torus capacity $c_{\mathbb T,\angle}$.
 - **Open questions:** Whether the torus lifting capacity $c_{\mathbb{T}}$ equals $\lim_{p \to \infty} \Theta(P_{p,3})/p$ ([Conjecture 2.2](../../OPEN_PROBLEMS.md#conjecture-22-3-ap-torus-vs-large-p-limit)), whether it gives the sharp Behrend constant ([Conjecture 2.3](../../OPEN_PROBLEMS.md#conjecture-23-sharp-behrend-constant-for-3-aps)), and whether $\limsup_{p \to \infty} \Theta(P_{p,3})/p < J_\infty$ ([Conjecture 2.4](../../OPEN_PROBLEMS.md#conjecture-24-non-tightness-of-slice-rank-bounds-for-3-aps)).
 
 ## History

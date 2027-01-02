@@ -1,0 +1,250 @@
+version: v0.4
+
+project:
+  name: Larger corner-free sets from random lattices
+  description: >-
+    For independent uniform points x and y on a d-dimensional torus,
+    how often can real representatives preserve their sum? We prove
+    that the optimal exponential rate is √3/2, even allowing a common
+    dilation and three different sections. The weaker requirement
+    that only complete corners lift gives a rate between √3/2 and the
+    lower limit of the normalized corner capacities over prime fields.
+
+    We prove bounds for grids and all finite abelian groups, the strict
+    inequality Θ(p)/p² > √3/2 at every prime, an explicit exponentially
+    small gain as p grows, and integer characterizations of both torus rates.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 11B75]
+
+sources:
+  - title: Larger corner-free sets from random lattices
+    type: paper
+    location: notes/corners-torus-and-large-p.tex
+    relationship: formalizes
+    note: The theorem numbers refer to the accompanying version of the paper.
+  - title: Shannon capacity of hypergraphs
+    type: formalization
+    location: |-
+      enaslund/shannon-capacity-of-hypergraphs@3d457f780d6e826870d95b6ebaeb4d0a908fb77f
+      formalizations/torus-and-large-p-3ap
+      formalizations/torus-capacity-note
+    relationship: adapts
+    note: >-
+      The proofs adapt torus, averaging, approximation and Fourier arguments
+      from the two 3-AP developments. All adapted code is included here
+      under Apache-2.0.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex, OpenAI GPT-6]
+      framework: Codex
+      tool_setup: >-
+        Lean and Mathlib check the proofs. Comparator matches the declarations
+        against a separate challenge. No auxiliary data or search program is
+        needed to build the project.
+      prompting_notes: >-
+        Eric Naslund supplied the paper and requested formal proofs of its
+        general prime and torus results. Codex developed the Lean proofs,
+        wrote the supporting documentation and ran the checks.
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    The entry points use Mathlib's corner relation, ZMod p for the prime
+    field, product Haar measure on powers of the unit circle and real
+    powers for roots. The large-prime bound uses the equivalent eventual
+    inequality for every positive epsilon. Several finite results hold
+    also at composite moduli.
+
+    We prove the three-set rearrangement inequality by symmetrization.
+    Lattices are inverse images under linear changes of coordinates
+    followed by reduction modulo one. Averaging explicit shears proves
+    the selector bounds. For the hexagon we give exact half-open edges.
+
+    Weighted word counts give the two discrete entropy inequalities.
+    The Gaussian trial bound uses translated meshes, cyclic conditioning
+    and almost everywhere measurable weights. A binary likelihood test
+    on two lifts proves the odd-modulus inequality. The even prime uses
+    Appendix B's table. Separate small-field records and the open
+    questions in the paper are outside the scope.
+
+review:
+  status: self-assessed
+  notes: >-
+    The review is automated. The challenge contains only the definitions
+    and target statements. The solution imports no challenge declarations.
+    The audit reports only the three standard axioms above. There has been
+    no independent human review of the formalization.
+
+alignment:
+  namespace: Corners
+  statements:
+    - source: Section 1, capacity as a limit
+      lean: Corners.capacity_limit
+      module: Solution
+      status: proved
+    - source: Section 5, transfer from torus blocks to finite powers
+      lean: Corners.transfer
+      module: Solution
+      status: proved
+    - source: Theorem 4, the comparison of capacities
+      lean: Corners.comparison
+      module: Solution
+      status: proved
+    - source: Remark 11, reversing the limits
+      lean: Corners.order_of_limits
+      module: Solution
+      status: proved
+    - source: Section 1, product inequalities with arbitrary dilations
+      lean: Corners.block_products
+      module: Solution
+      status: proved
+    - source: Section 1, limit form for the corner-lifting rate
+      lean: Corners.corner_lifting
+      module: Solution
+      status: proved
+    - source: Theorem 2, both sum-lifting rates
+      lean: Corners.sum_lifting
+      module: Solution
+      status: proved
+    - source: Section 2, fundamental domains and common lifts
+      lean: Corners.lattice_rate
+      module: Solution
+      status: proved
+    - source: Section 2, invariance of the sum probability
+      lean: Corners.change_of_basis
+      module: Solution
+      status: proved
+    - source: Section 2, probability for three different domains
+      lean: Corners.section_probability
+      module: Solution
+      status: proved
+    - source: Section 2, three domains of a common lattice
+      lean: Corners.domain_probability
+      module: Solution
+      status: proved
+    - source: Section 2, truncating measurable lifts
+      lean: Corners.unbounded_lifts
+      module: Solution
+      status: proved
+    - source: Section 2, truncating one common section
+      lean: Corners.unbounded_common
+      module: Solution
+      status: proved
+    - source: Section 2, two-dimensional hexagonal fundamental domain
+      lean: Corners.hexagon
+      module: Solution
+      status: proved
+    - source: Lemma 5, the sharp estimate for three sets
+      lean: Corners.ball_comparison
+      module: Solution
+      status: proved
+    - source: Lemma 7, spherical cap formula
+      lean: Corners.ball_formula
+      module: Solution
+      status: proved
+    - source: Proposition 6 and the ball upper bound
+      lean: Corners.ball_ceiling
+      module: Solution
+      status: proved
+    - source: Lemma 7 and Section 3, estimates in each dimension
+      lean: Corners.sum_bounds
+      module: Solution
+      status: proved
+    - source: Proposition 8, the two lattices and their selector
+      lean: Corners.selector
+      module: Solution
+      status: proved
+    - source: Lemma 9, a layer with short steps
+      lean: Corners.short_layer
+      module: Solution
+      status: proved
+    - source: Section 5, freedom to change the representatives
+      lean: Corners.free_lifts
+      module: Solution
+      status: proved
+    - source: Section 5, consistency on pairs of translated vertices
+      lean: Corners.two_vertices
+      module: Solution
+      status: proved
+    - source: Section 5, sharp one-dimensional values
+      lean: Corners.dimension_one
+      module: Solution
+      status: proved
+    - source: Section 5, a strip separating the two lifting conditions
+      lean: Corners.different_conditions
+      module: Solution
+      status: proved
+    - source: Theorem 3, arbitrary finite abelian groups
+      lean: Corners.finite_group
+      module: Solution
+      status: proved
+    - source: Theorem 3, powers of cyclic groups
+      lean: Corners.finite_dimension
+      module: Solution
+      status: proved
+    - source: Theorem 3, grids and cyclic groups
+      lean: Corners.behrend
+      module: Solution
+      status: proved
+    - source: Corollary 10, the three-player Exactly-N protocol
+      lean: Corners.communication
+      module: Solution
+      status: proved
+    - source: Proposition 12, grid exponent from lifting corners
+      lean: Corners.grid_exponent
+      module: Solution
+      status: proved
+    - source: Lemma 17, the two successive label costs
+      lean: Corners.two_stages
+      module: Solution
+      status: proved
+    - source: Appendix C, the CRT residue costs
+      lean: Corners.residue_cost
+      module: Solution
+      status: proved
+    - source: Lemma 18, normalized Gaussian trial weights
+      lean: Corners.trial_weights
+      module: Solution
+      status: proved
+    - source: Proposition 16, explicit logarithmic improvement
+      lean: Corners.odd_gain
+      module: Solution
+      status: proved
+    - source: Theorem 4, strict improvement for every prime
+      lean: Corners.strict_gain
+      module: Solution
+      status: proved
+    - source: Theorem 4 and Appendix B, explicit binary bound Θ_∠(2) > 3.465
+      lean: Corners.binary_gain
+      module: Solution
+      status: proved
+    - source: Theorem 4, leading term in the large-prime lower bound
+      lean: Corners.large_prime_gain
+      module: Solution
+      status: proved
+    - source: Lemma 15, transfer of three finite colorings
+      lean: Corners.transfer_colors
+      module: Solution
+      status: proved
+    - source: Theorem 14, integer formulation for lifting sums
+      lean: Corners.integer_sum_lifting
+      module: Solution
+      status: proved
+    - source: Theorem 14, integer formulation for lifting corners
+      lean: Corners.integer_corner_lifting
+      module: Solution
+      status: proved

@@ -1,0 +1,14 @@
+Larger corner-free sets from random lattices
+Copyright 2027 Eric Naslund
+
+Parts of the Lean proofs adapt material from the following project
+under the Apache License, Version 2.0.
+
+Shannon capacity of hypergraphs
+Copyright 2026 Eric Naslund
+
+The Apache License, Version 2.0 covers the original Lean development,
+documentation and certificate data in this repository.
+
+The adapted modules come from formalizations/torus-and-large-p-3ap
+and formalizations/torus-capacity-note. See README.md in this directory for details.

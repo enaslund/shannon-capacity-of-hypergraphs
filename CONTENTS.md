@@ -27,6 +27,7 @@ Role-ordered ternary relation on $G \times G$ excluding nontrivial $(x, y), (x +
 |---|---|---|---|---|
 | [**Corners**](problems/corners/f2.md) in $\mathbb F_2^n \times \mathbb F_2^n$ | > 3.53915 (this work) | ≤ 4 ($o(4^n)$: Jaber et al. 2025) | [f2-corners](formalizations/f2-corners/) | 2027-01-01 |
 | [**Corners**](problems/corners/f3.md) in $\mathbb F_3^n \times \mathbb F_3^n$ | > 7.7945850428046 (this work) | ≤ 9 ($o(9^n)$: Jaber et al. 2025) | [f3-corners](formalizations/f3-corners/) | 2027-01-01 |
+| [**Torus & large-p corners**](problems/corners/torus-and-large-p.md) ($\mathbb T^d$, $\mathrm{Corners_p}$) | $c_{\mathbb T,\angle}\ge\sqrt{3}/2$, $\Theta_\angle(p)>(\sqrt{3}/2)p^2$ for every prime (this work) | $c_{\mathbb T,\angle}\le 1$, $\Theta_\angle(p)\le p^2$ ($o(p^{2n})$: Jaber et al. 2025) | [corners-torus-and-large-p](formalizations/corners-torus-and-large-p/) | 2027-01-01 |
 
 ---
 
@@ -74,6 +75,7 @@ Role-ordered 4-ary relation $P_{p,4} = \{(a, a + d, a + 2d, a + 3d) : a, d \in \
 | [formalizations/complete-graph/](formalizations/complete-graph/) | `interval_4` ($2.441271042 < k_4 < 3.494075660$), `limits` ($\sup_n k_n = c_3$), `c₃_eq_ordered` ($\sup_n o_n = c_3$), `bounds_refined`, `cube_uniform`, `cube_log`, `upper_three` ($G$) | [$K_4^{(3)}$](problems/k4.md), [Complete 3-uniform](problems/complete-hypergraph.md), [Ordered unique-maximum](problems/ordered-maximum.md), [Capsets](problems/capsets.md), [Sunflowers](problems/sunflowers.md) |
 | [formalizations/f2-corners/](formalizations/f2-corners/) | `corners_record` (> 3.53915), `large_corner_free_sets`, `corners_bound` (> 3.539106292) | [Corners in $\mathbb F_2^n \times \mathbb F_2^n$](problems/corners/f2.md) |
 | [formalizations/f3-corners/](formalizations/f3-corners/) | `corner_record_improved` (> 7.7945850428046), `corner_record` (> 7.7945842860320), `large_corner_free_sets` | [Corners in $\mathbb F_3^n \times \mathbb F_3^n$](problems/corners/f3.md) |
+| [formalizations/corners-torus-and-large-p/](formalizations/corners-torus-and-large-p/) | `sum_lifting` ($c_{\mathbb T,\angle}^{\mathrm{sum}}=\sqrt{3}/2$), `comparison`, `strict_gain`, `binary_gain` ($\Theta_\angle(2)>3.465$), `large_prime_gain`, `finite_group`, `behrend`, and the [integer characterizations](formalizations/corners-torus-and-large-p/PROPOSITIONS.md) | [Corners on the torus](problems/corners/torus-and-large-p.md) and for large $p$ |
 | [formalizations/z4-3ap/](formalizations/z4-3ap/) | `quotient_bound` (> 3.0278865169), `large_sets`, `rate_tendsto`, `ordered_bound` ($6980^{1/8}$), `eight_blocks`, `finite_bound` | [3-APs in $(\mathbb{Z}/4\mathbb{Z})^n$](problems/3-term-aps/z4.md) |
 | [formalizations/f5-3ap/](formalizations/f5-3ap/) | `f5_3ap_record` (> 3.3414732762), `f5_3ap_growth`, `large_f5_3ap_free`, `f5_singleton_bound`, `f5_nonzero_record` (> 3.3035633513), `f5_nonzero_growth`, `large_f5_nonzero_3ap_free` | [3-APs in $\mathbb F_5^n$](problems/3-term-aps/f5.md) |
 | [formalizations/f7-3ap/](formalizations/f7-3ap/) | `f7_threeAP_record` (> 4.4552977662), `f7_threeAP_rate`, `large_f7_threeAP_free_sets` | [3-APs in $\mathbb F_7^n$](problems/3-term-aps/f7.md) |

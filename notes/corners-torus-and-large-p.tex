@@ -1,0 +1,1377 @@
+% Self-contained. Run pdflatex corners-torus-and-large-p.tex three times from a clean directory.
+\documentclass[11pt,reqno,oneside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.08in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{17,66,111}
+\usepackage[colorlinks,allcolors=inkblue,bookmarksnumbered,
+  pdftitle={Larger corner-free sets from random lattices},
+  pdfauthor={Eric Naslund},
+  pdfsubject={Torus lifting, corners and Shannon capacity}]{hyperref}
+
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem*{gridcor}{Corollary to Theorem~\ref{thm:main}}
+\newtheorem{conj}{Conjecture}
+\renewcommand{\theconj}{3.\arabic{conj}} % Same numbering as OPEN_PROBLEMS.md
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{problem}[thm]{Question}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rc}{r_{\angle}}
+\newcommand{\csum}{c_{\T,\angle}^{\mathrm{sum}}}
+\newcommand{\clift}{c_{\T,\angle}^{\mathrm{lift}}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rep}[1]{\{#1\}}
+\newcommand{\lb}{\log_2}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\DeclareMathOperator{\covol}{covol}
+
+\title{Larger corner-free sets from random lattices}
+\author{Eric Naslund}
+\email{naslund.math@gmail.com}
+\date{}
+
+\begin{document}
+\begin{abstract}
+Choose a representative $s(x)\in\R^d$ for each point of $\T^d$.
+For independent uniform $x,y$, how often can $s(x)+s(y)=s(x+y)$?
+We prove that the supremum of the $d$th root of this probability
+over all dimensions and measurable choices is $\sqrt3/2$.
+Rearrangement gives the upper bound and random lattices give the
+lower bound. The optimum when only complete corners have to lift
+remains open. We obtain corner-free subsets of $[N]^2$ of size
+$\gg N^2(\log_2 N)^{1/4}2^{-2\sqrt{\log_2(4/3)\log_2 N}}$
+and a bound for every finite abelian group. For every prime $p$ the
+Shannon capacity of corners over $\F_p$ strictly exceeds
+$(\sqrt3/2)p^2$. All results in this note are formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\noindent\textbf{AI statement.}
+ChatGPT Sol 5.6 carried out the work and wrote most of this note.
+The note was then re-edited with Astra 6.3.
+
+\section{Introduction and main results}\label{sec:intro}
+
+A \emph{corner} in an abelian group $G$ consists of three points of $G^2$,
+\[
+ P=(x,y),\qquad Q=(x+h,y),\qquad R=(x,y+h),\qquad h\ne0.
+\]
+For finite $G$ let $\rc(G)$ be the largest size of a corner-free
+subset of $G^2$. Write $\rc(N)$ for the corresponding maximum in
+$[N]^2=\{1,\ldots,N\}^2$, allowing integer steps of either sign.
+For a prime $p$ the Shannon capacity of the corner relation
+\cite{christandl2022degenerations} is
+\[
+ \Theta_\angle(p)=\Theta(\mathrm{Corners}_p)
+   =\lim_{n\to\infty}\rc(\F_p^n)^{1/n}
+   =\sup_{n\ge1}\rc(\F_p^n)^{1/n}.
+\]
+Products preserve corner-freeness since a nonzero step is nonzero
+in some block. Thus the limit exists by Fekete's lemma.
+
+\subsection*{Two torus constants}
+Write $\T=\R/\Z$, use Haar probability $\mu$ on tori and their
+products, and let $\rep{t}\in[0,1)^d$ denote the standard representative
+of $t\in\T^d$. As for three-term progressions \cite{naslund2027torus},
+we allow a single integer dilation $q\ge1$ for the entire set.
+
+\begin{defn}[Lifting corners and lifting sums]\label{def:sum}
+Fix $d\ge1$ and let $S\subseteq(\T^d)^2$ be measurable.
+
+\emph{Lifting corners.} Let $w_d$ be the supremum of $\mu(S)$ over
+sets for which some $q$ gives equal real steps on every corner.
+For all $x,y,h\in\T^d$ we require
+\begin{equation*}\label{eq:corner-lift}
+ P,Q,R\in S\quad\Longrightarrow\quad
+ \rep{q(x+h)}-\rep{qx}=\rep{q(y+h)}-\rep{qy}
+ \quad\text{in }\R^d.                                      \tag{L}
+\end{equation*}
+The \emph{corners torus constant} is
+$\clift=\sup_{d\ge1}w_d^{1/d}$.
+
+\emph{Lifting sums.} A lift of the dilation $q$ is a bounded measurable
+map $s:\T^d\to\R^d$ with $s(t)\equiv qt\pmod{\Z^d}$ for every $t$.
+Let $v_d$ be the supremum of $\mu(S)$ over sets for which some $q$
+and three lifts $a,b,c$ of $q$ satisfy
+\begin{equation*}\label{eq:sum-lift}
+ a(x)+b(y)=c(x+y)\quad\text{in }\R^d
+ \qquad\text{for every }(x,y)\in S.                        \tag{S}
+\end{equation*}
+The \emph{sum-lifting torus constant} is
+$\csum=\sup_{d\ge1}v_d^{1/d}$.
+\end{defn}
+
+The points $Q$ and $R$ have the same sum $x+y+h$. Condition
+\eqref{eq:sum-lift} forces their lifted sums to agree even if the
+base $P$ is missing. Condition \eqref{eq:corner-lift} tests only
+complete corners. Allowing arbitrary lifts of the two coordinates in
+\eqref{eq:corner-lift} leaves its exponential rate unchanged
+(Section~\ref{sec:remarks}).
+
+\begin{thm}[Torus constants for corners]\label{thm:ball-ceiling-main}
+The two rates satisfy
+\[
+ \clift=\lim_{d\to\infty}w_d^{1/d}\ge\frac{\sqrt3}{2},
+ \qquad
+ \csum=\lim_{d\to\infty}v_d^{1/d}=\frac{\sqrt3}{2}.
+\]
+Restricting \eqref{eq:sum-lift} to $q=1$ and $a=b=c$ leaves $\csum$ unchanged.
+\end{thm}
+
+The centred cube $[-1/2,1/2)^d$ gives a common lift satisfying
+\eqref{eq:sum-lift} with probability $(3/4)^d$. Random lattice domains
+improve the rate to $\beta=\sqrt3/2$. Rearrangement proves optimality
+for \eqref{eq:sum-lift}. Whether $\clift=\beta$ remains open.
+
+\begin{thm}[Grids and finite abelian groups]\label{thm:main}
+For every $\varepsilon>0$ and all sufficiently large $N$,
+\[
+ \rc(N)\ge\rc(\Z/N\Z)\ge N^2\,2^{-(\kappa+\varepsilon)\sqrt{\lb N}},
+ \qquad \kappa=2\sqrt{2\lb(1/\clift)}.
+\]
+If $d\ge2$ and the finite abelian group $G$ can be generated by at most
+$d$ elements, then, with an absolute implied constant,
+\begin{equation}\label{eq:finite-n}
+ \rc(G)\gg |G|^2\beta^d\,\frac{\sqrt d}{d+|G|^{2/d}}.
+\end{equation}
+In particular, $\rc((\Z/m\Z)^n)\gg m^{2n}\beta^n\sqrt n/(n+m^2)$
+for $m,n\ge2$.
+\end{thm}
+
+\begin{gridcor}
+Theorem~\ref{thm:ball-ceiling-main} gives
+$\kappa\le c_0:=2\sqrt{\lb(4/3)}=1.288468\ldots$, so
+\[
+ \rc(N)\ge\rc(\Z/N\Z)\ge N^2\,2^{-(c_0+o(1))\sqrt{\lb N}}.
+\]
+Optimizing \eqref{eq:finite-n} for $G=\Z/N\Z$ gives the stronger bound
+\begin{equation}\label{eq:behrend-shape}
+ \rc(N)\ge\rc(\Z/N\Z)\gg N^2(\lb N)^{1/4}\,2^{-c_0\sqrt{\lb N}}\qquad(N\ge2).
+\end{equation}
+\end{gridcor}
+
+\begin{thm}[Shannon capacity of corners]\label{thm:finite-field}
+For every prime $p$,
+\begin{equation}\label{eq:strict-capacity}
+ \Theta_\angle(p)>\frac{\sqrt3}{2}\,p^2.
+\end{equation}
+For $p=2$ we have $\Theta_\angle(2)>3.465>2\sqrt3$.
+For every odd prime $p$ and every real $v>0$,
+\[
+ \ln\frac{\Theta_\angle(p)}{\beta p^2}
+ \ge 4e^{-3\pi^2v}\int_{p/2}^{p}
+      \frac{e^{-t^2/(2v)}}{\sqrt{2\pi v}}\,dt>0 .
+\]
+As $p\to\infty$ through the primes,
+\begin{equation}\label{eq:large-prime-gain}
+ \frac{\Theta_\angle(p)}{p^2}\ge\frac{\sqrt3}{2}
+ +\left(\frac{6\sqrt3}{6^{1/4}}+o(1)\right)
+ \frac{e^{-\pi\sqrt{3/2}\,p}}{\sqrt p}.
+\end{equation}
+The two torus constants satisfy
+\begin{equation}\label{eq:capacity-chain}
+ \frac{\sqrt3}{2}=\csum\le\clift
+ \le\liminf_{p\to\infty}\frac{\Theta_\angle(p)}{p^2}
+ \le\limsup_{p\to\infty}\frac{\Theta_\angle(p)}{p^2}\le1.
+\end{equation}
+\end{thm}
+
+\subsection*{Conjectures}
+The numbering follows
+\href{https://github.com/enaslund/shannon-capacity-of-hypergraphs/blob/master/OPEN_PROBLEMS.md\#3-corners}{\emph{Open Problems}, \S 3},
+where $c_{\T,\angle}$ denotes $\clift$.
+
+\begin{conj}[Fixed primes]\label{conj:fixed}
+We have $\Theta_\angle(p)<p^2$ for every prime $p$, including $2$ and $3$.
+\end{conj}
+
+\begin{conj}[Torus constant and large primes]\label{conj:limit}
+The limit through primes exists and satisfies
+\[
+ \lim_{p\to\infty}\frac{\Theta_\angle(p)}{p^2}
+   =\clift=\frac{\sqrt3}{2}.
+\]
+\end{conj}
+
+\begin{conj}[Sharp Behrend constant for corners]\label{conj:behrend}
+As $N\to\infty$,
+\[
+ \rc(\Z/N\Z)=N^2\exp\!\left(
+  -\bigl(2\sqrt{2\ln(1/\clift)}+o(1)\bigr)\sqrt{\ln N}\right).
+\]
+\end{conj}
+
+The gain in \eqref{eq:large-prime-gain} tends to zero, so it is
+consistent with Conjecture~\ref{conj:limit}. Theorem~\ref{thm:main}
+gives the lower bound in Conjecture~\ref{conj:behrend} after changing
+the base of the logarithms. The matching upper bound is open.
+
+\subsection*{Earlier work}
+Behrend's progression-free sets \cite{behrend1946progressions}
+give the exponent constant $2\sqrt2$ by restricting $x-y$.
+Linial and Shraibman \cite{linial2021corners} improved this constant,
+and Green \cite{green2021corners} obtained $2\sqrt{2\lb(4/3)}$.
+Hunter \cite{hunter2022torus} gave a torus construction with the
+same constant and a factor $(\lb N)^{1/4}$. The improvement here
+comes from replacing the interval's $3/4$ by $\sqrt{3/4}$.
+Hunter also used Euclidean balls in the triangle removal problem
+\cite{hunter2025removal}.
+
+Dylan Strijker independently discovered the improved bounds for
+corners. His grid paper \cite[Sections 2 and 4]{strijker2026corners}
+gives the same $c_0$ with a factor $(\lb N)^{-1/4}$ and identifies
+the sharp exponential rate for the sum condition by rearrangement;
+Theorem~\ref{thm:ball-ceiling-main} extends this ceiling to three
+distinct lifts and arbitrary dilations $q\ge1$.
+His finite-group paper \cite[Theorem 1.1 and Section 4]{strijker2026finite}
+gives the lower bound $\beta m^2$ for the exponential rate over
+$\Z/m\Z$ for every $m\ge2$ and discusses the same limitation.
+
+In his \href{https://github.com/dhrstrijker/finite-corners-diamond/blob/e8be3a935a5e402b79e8f91dbe0b87df85e87ef2/paper/main.tex\#L362-L364}{first open problem}
+\cite[Section 4]{strijker2026finite}, Strijker asks whether any
+construction can beat $2\sqrt3$ for binary corners. Theorem~\ref{thm:finite-field}
+answers this question affirmatively, since his $\theta(\F_2)$ is
+our $\Theta_\angle(2)$. Appendix~\ref{sec:binary} gives a short
+self-contained proof of $\Theta_\angle(2)>3.465$; dedicated
+constructions in the companion Lean~4 bundles reach
+$\Theta_\angle(2)>3.53915$ \cite{naslund2026binary} and
+$\Theta_\angle(3)>7.79458$ \cite{naslund2026ternary}. Our construction
+uses arbitrarily long blocks and does not decide whether
+$\rc(\F_2^4)\ge145$ (written $M_2(\F_2^4)$ in \cite{strijker2026finite}),
+the four-dimensional test he proposes. All results of this note are
+formalized in Lean~4 in the companion repository
+(\href{https://github.com/enaslund/shannon-capacity-of-hypergraphs/tree/master/formalizations/corners-torus-and-large-p}{\texttt{formalizations/corners-torus-and-large-p}}).
+
+We use Strijker's observation that one can keep only points isolated
+in their lattice cosets. Restricting three radii to a thin annulus
+saves a factor of $d$ in the passage to a spherical layer.
+Using two nested lattices gives \eqref{eq:finite-n} and answers
+the mixed-moduli question in \cite[Section 4]{strijker2026finite}.
+For $G=\prod_{i=1}^d\Z/m_i\Z$, the quantity $|G|^{1/d}$ is the
+geometric mean of the $m_i$, hence at most $\max_i m_i$.
+
+\subsection*{Proof outline}
+The limits in Theorem~\ref{thm:ball-ceiling-main} follow from Fekete's
+lemma. Given two sets with dilations $q_1,q_2$, pull back each set and
+its lifts by multiplication by the other dilation. This preserves measure
+and gives a common dilation $q_1q_2$. Taking products yields
+$w_{d+e}\ge w_dw_e$ and $v_{d+e}\ge v_dv_e$.
+
+Sections~\ref{sec:ball-rate} and~\ref{sec:ball-ceiling} determine $\csum$.
+Section~\ref{sec:transference} gives the finite-group bound and
+Section~\ref{sec:remarks} proves the transfers from $\clift$.
+Appendix~\ref{sec:integer} gives integer formulations of both constants.
+Appendices~\ref{sec:binary} and~\ref{sec:odd} prove the strict gain for
+binary and odd prime fields, respectively.
+
+\clearpage
+\section{The upper bound for lifting sums}\label{sec:ball-rate}
+
+For measurable sets of finite volume in $\R^d$ put
+\[
+ I(A,B,C)=\iint \ind_A(u)\ind_B(v)\ind_C(u+v)\,du\,dv,\qquad
+ \Gamma(A)=\frac{I(A,A,A)}{|A|^2}
+\]
+when $|A|>0$. Let $B_d$ be the closed unit ball, $\omega_d=|B_d|$, and
+$b_d=\Gamma(B_d)$. Thus $b_d$ is the probability that two independent
+uniform points in a ball centred at the origin have sum in the ball.
+An invertible linear change of variables leaves $\Gamma$ unchanged.
+
+\subsection*{Fundamental domains}
+For $q=1$ the image of a lift meets each coset of $\Z^d$ exactly
+once. Conversely, such a bounded measurable fundamental domain gives
+a lift by taking the representative in it. A fundamental domain has
+volume one and a uniform torus point has a uniform representative
+there, as one sees by cutting the domain along integer translates of
+$[0,1)^d$. For images $A,B,C$ the full set in \eqref{eq:sum-lift}
+therefore has measure $I(A,B,C)$. In particular a common domain $K$
+gives $\Gamma(K)$.
+The same description works on $\R^d/\Lambda$ for any full rank lattice
+$\Lambda$ by a linear change of basis, with $I$ divided by
+$\covol(\Lambda)^2$.
+In particular, if
+\[
+ \alpha_d=\sup_{\Lambda,K}\Gamma(K)^{1/d}
+\]
+over lattices of covolume one and their bounded measurable fundamental
+domains, then $\alpha_d$ is the supremum of $\mu(S)^{1/d}$ in
+\eqref{eq:sum-lift} with $q=1$ and one common lift.
+Boundedness costs nothing in the supremum. Replacing a lift outside
+a large ball by standard representatives changes the sum probability
+by at most the sum of the three exceptional measures.
+
+\subsection*{A two-dimensional example}
+The hexagon $K=\{(u,v):|u|,|v|,|u+v|\le1\}$ has area three.
+Up to boundary choices it is a fundamental domain for
+$\{(i,j)\in\Z^2:i\equiv j\pmod3\}$. Indeed the lattice has covolume
+three and its only point in the interior of $2K$ is zero.
+For $a,b\ge0$ with $a+b\le1$, the intersection $K\cap(K-(a,b))$
+is a rectangle of sides $2-a,2-b$ with two triangles of area $1/2$
+removed. Permuting $a,b,-a-b$ and reversing signs gives six sectors
+of equal contribution. Hence
+\begin{equation}\label{prop:hexagon-triple}
+ \Gamma(K)=\frac69\int_0^1\int_0^{1-a}
+       \big((2-a)(2-b)-1\big)\,db\,da=\frac7{12}>
+             \left(\frac34\right)^2 .
+\end{equation}
+
+\subsection*{Comparison with a ball}
+
+\begin{lem}\label{thm:riesz}
+For any $A,B,C$ as above,
+\begin{equation}\label{eq:three-volumes}
+ I(A,B,C)\le b_d\,\big(|A||B||C|\big)^{2/3}.
+\end{equation}
+\end{lem}
+\begin{proof}
+By the Riesz rearrangement inequality
+\cite{riesz1930inegalite,lieb2001analysis} we can replace the sets
+by centred balls of the same volumes. Write $J(r,s,t)$ for the
+integral with radii $r,s,t$. It is symmetric, as one sees by writing
+the relation as $u+v+w=0$. We claim that replacing any two radii
+by their geometric mean can only increase $J$.
+
+For $r\ge s>0$ and a unit vector $e$, differentiation in polar
+coordinates gives
+\[
+ r\,\partial_r J=d\omega_d(rs)^d
+      \int_{B_d}\ind_{\{\norm{re+sz}\le t\}}\,dz .
+\]
+Interchanging $r,s$ gives $s\,\partial_s J$. For $z\in B_d$,
+\[
+ \norm{re+sz}^2-\norm{se+rz}^2=(r^2-s^2)(1-\norm z^2)\ge0.
+\]
+Hence $r\,\partial_r J\le s\,\partial_s J$, proving the claim by
+moving $r,s$ towards one another at fixed product. Repeatedly
+averaging the largest and smallest logarithmic radii makes all three
+radii converge to $(rst)^{1/3}$. Continuity and scaling now give
+\eqref{eq:three-volumes}. The zero-volume case is immediate.
+\end{proof}
+
+\begin{prop}\label{prop:dilations}
+For every $d$ we have $v_d\le b_d$, including all dilations $q$.
+\end{prop}
+\begin{proof}
+We explain how to keep the information lost under multiplication by
+$q$. Write $D=\{i\in\T^d:qi=0\}$. For a lift $a$ record
+\[
+     u=a(x)/q,\qquad i=x-u\pmod{\Z^d}\in D.
+\]
+Let $A_i$ be the set of $u$ recorded with index $i$. On each of
+finitely many pieces of the unit cube the map $x\mapsto u$ is a
+translation, since $a$ is bounded and $u-x\in q^{-1}\Z^d$.
+The pair $(u,i)$ determines $x$, so $\sum_i|A_i|=1$ and the
+distribution on each copy of $\R^d$ is Lebesgue measure restricted
+to $A_i$. Define $B_j,C_k$ likewise.
+In \eqref{eq:sum-lift} both the real vectors and the indices add.
+Consequently
+\[
+ \mu(S)\le\sum_{i,j\in D} I(A_i,B_j,C_{i+j})
+ \le b_d \sum_{i,j\in D} (|A_i||B_j||C_{i+j}|)^{2/3}\le b_d .
+\]
+The last step is H\"older's inequality applied to the cube roots
+of $|A_i||B_j|$, $|B_j||C_{i+j}|$, $|C_{i+j}||A_i|$.
+Each of these three products sums to one over $i,j$.
+\end{proof}
+
+\begin{lem}\label{lem:ball-triple-rate}
+For $d\ge2$,
+\[
+ b_d=3\frac{\omega_{d-1}}{\omega_d}
+       \int_{1/2}^1(1-t^2)^{(d-1)/2}\,dt
+     \asymp \frac{\beta^d}{\sqrt d}.
+\]
+\end{lem}
+\begin{proof}
+Split the triples $u,v,-u-v\in B_d$ according to which vector has
+largest norm. The three parts have the same volume and ties are null.
+When $u$ is largest, fixing $u$ of length $r$ leaves $v$ in the
+intersection of two radius-$r$ balls whose centres are distance $r$
+apart. Cutting halfway between the centres gives two equal caps of
+total volume
+\[
+ 2r^d\omega_{d-1}\int_{1/2}^1(1-t^2)^{(d-1)/2}\,dt.
+\]
+Since $\int_{B_d}\norm u^d\,du=\omega_d/2$, the formula follows.
+Inserting a factor $t$ in the integral changes it by at most a
+factor two and gives $(3/4)^{(d+1)/2}/(d+1)$. Finally
+$\omega_{d-1}/\omega_d\asymp\sqrt d$ by Stirling's formula.
+\end{proof}
+
+\section{A ball and two random lattices}\label{sec:ball-ceiling}
+
+We need many triples in a ball with two additional properties. Each
+of the three vectors should be the unique point of the ball in its
+coset, and their squared lengths should be close to one. The first
+property gives lifts. The second saves a factor of order $d$ when we
+pass to a spherical layer. To handle a finite abelian group $G$ at
+the same time, we realize it as a subgroup of the torus whose
+nonzero elements stay away from the origin.
+
+\begin{prop}\label{thm:selector-domain-rigorous}
+Let $d\ge2$ and let $G$ be a finite abelian group of order $M$
+generated by at most $d$ elements. There are lattices
+$\Lambda\subseteq\Lambda'$ in $\R^d$ with
+\[
+ \covol(\Lambda)=8\omega_d,\qquad \Lambda'/\Lambda\simeq G,\qquad
+ \min_{0\ne w\in\Lambda'}\norm w>M^{-1/d},
+\]
+and a measurable set $E\subset B_d$ such that
+\begin{enumerate}
+\item the quotient map $\pi:\R^d\to\R^d/\Lambda$ is injective on $E$,
+\item $e^{-6/d}\le\norm u^2\le1$ for $u\in E$, and
+\item $I(E,E,E)\ge \tfrac14\omega_d^2 b_d$.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Let $B=B_d$ and $A=B\setminus e^{-3/d}B$. By
+\eqref{eq:three-volumes}, the proportion of ball triples with
+$u\in e^{-3/d}B$ is at most $e^{-2}$, and the same holds for $v$
+and $u+v$. It follows that
+\begin{equation}\label{eq:annulus}
+ I(A,A,A)\ge(1-3e^{-2})\,\omega_d^2 b_d
+             >\tfrac12\omega_d^2 b_d.
+\end{equation}
+Choose $\Lambda$ with the invariant probability law on lattices
+of covolume $8\omega_d$. Given $\Lambda$, choose $\Lambda'$ uniformly
+among the lattices containing $\Lambda$ with quotient $G$.
+The list is nonempty by writing $G$ as a product of $d$ cyclic groups,
+allowing trivial factors, and dividing the corresponding basis vectors
+by their orders. It is finite since $\Lambda'\subseteq M^{-1}\Lambda$.
+The group $\mathrm{SL}_d(\R)$ carries each list bijectively to the
+list for the transformed lattice. Thus $\Lambda'$ also has the
+invariant probability law, now at covolume $8\omega_d/M$.
+
+Siegel's mean value theorem \cite{siegel1945mean} gives, for either
+lattice $L$ and every bounded Borel set $W$,
+\begin{equation}\label{thm:siegel}
+ \E\,\#\big((L\setminus\{0\})\cap W\big)
+        =\frac{|W|}{\covol(L)}.
+\end{equation}
+For each pair counted in \eqref{eq:annulus}, the probability that
+$\Lambda$ has a nonzero point in $(B-u)\cup(B-v)\cup(B-u-v)$ is at
+most $3/8$. The probability that $\Lambda'$ has a nonzero point in
+$M^{-1/d}B$ is at most $1/8$. With probability at least $1/2$ neither
+event occurs. Then $u,v,u+v$ are each alone in their coset inside $B$
+and $\Lambda'$ has the required minimum length.
+
+When $\Lambda'$ has this minimum length take
+\begin{equation}\label{lem:selector-rigorous}
+ E=\{u\in A:(u+\Lambda)\cap B=\{u\}\},
+\end{equation}
+and take $E=\varnothing$ otherwise. These tests are measurable since
+one can enumerate the lattice vectors in a basis. Integrating the
+preceding probability over the triples in $A$ gives
+$\E I(E,E,E)\ge I(A,A,A)/2$. Choose a pair of lattices attaining
+at least this mean.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ball-ceiling-main} for sums]
+Apply Proposition~\ref{thm:selector-domain-rigorous} with the trivial
+group. Complete $E$ to a bounded fundamental domain $K$ by adding the points
+of a half-open fundamental parallelepiped whose cosets miss $E$.
+This is measurable since $E+\Lambda$ is a countable union of
+measurable sets. For a common lift with image $K$ we obtain
+\[
+ \frac{b_d}{256}\le
+ \frac{I(E,E,E)}{(8\omega_d)^2}\le \Gamma(K)\le
+                 \alpha_d^d\le v_d\le b_d .
+\]
+Here we have identified $\R^d/\Lambda$ with $\T^d$ by a lattice basis.
+Taking $d$th roots and using Lemma~\ref{lem:ball-triple-rate} gives
+\[
+    \lim_{d\to\infty}\alpha_d
+        =\lim_{d\to\infty}v_d^{1/d}=\frac{\sqrt3}{2}.
+\]
+Since $v_d^{1/d}$ tends to its supremum, this is also an upper bound
+in every dimension. Even $b_d^{1/d}\le\beta$, since rearranging the
+product of $k$ copies of $B_d$ gives $b_d^k\le b_{kd}$.
+\end{proof}
+
+\section{From the torus to corner-free sets}\label{sec:transference}
+
+Here is the reason for lifting sums. Suppose the three vertices of
+a corner belong to $S$ in \eqref{eq:sum-lift}. Applying the equation
+to $Q,R$ gives
+\begin{equation}\label{lem:no-wrap-parallelogram}
+ a(x+h)+b(y)=c(x+y+h)=a(x)+b(y+h).
+\end{equation}
+Thus $w=a(x+h)-a(x)=b(y+h)-b(y)$ represents $qh$. For
+$\Phi(x,y)=a(x)-b(y)$ the three values of $\Phi$ are
+$\Phi(P),\Phi(P)+w,\Phi(P)-w$. The same holds under
+\eqref{eq:corner-lift} with the standard representatives.
+Putting $H=\norm\Phi^2$, we obtain
+\begin{equation}\label{lem:shell-small-step}
+ H(Q)+H(R)-2H(P)=2\norm w^2 .
+\end{equation}
+This is the spherical layer argument of Green and Hunter
+\cite{green2021corners,hunter2022torus}.
+
+\begin{lem}[A layer with small steps]\label{lem:large-shell-rigorous}
+Let $S\subseteq(\T^d)^2$ be measurable and let $a,b:\T^d\to\R^d$ be
+measurable maps such that $a(x+h)-a(x)=b(y+h)-b(y)=:w$ whenever
+$P,Q,R\in S$. If $H(x,y)=\norm{a(x)-b(y)}^2$ ranges over an interval
+of length $L$ on $S$, then for any $\eta>0$ there is a measurable
+$P_\eta\subseteq S$ with
+\[
+  \mu(P_\eta)\ge\frac{\mu(S)}{1+L/\eta^2}
+\]
+such that every corner in $P_\eta$ has $\norm w<\eta$.
+\end{lem}
+\begin{proof}
+Starting at the lower endpoint, partition the range into half-open
+intervals of width $\eta^2$ and keep a largest preimage. The left
+side of \eqref{lem:shell-small-step} is strictly less than $2\eta^2$
+on that preimage.
+\end{proof}
+
+\subsection*{The thin annulus}
+Use the set $E$ and the lattices of Proposition~\ref{thm:selector-domain-rigorous}.
+Take
+\[
+  S=\{(\pi u,\pi v):u,v,u+v\in E\}\subseteq(\R^d/\Lambda)^2 .
+\]
+By injectivity and the proof of Theorem~\ref{thm:ball-ceiling-main},
+$\mu(S)\ge b_d/256$. We use the Euclidean norm in these lattice
+coordinates, so $w$ represents $h$ modulo $\Lambda$. The identity
+\[
+ H(\pi u,\pi v)=\norm{u-v}^2
+       =2\norm u^2+2\norm v^2-\norm{u+v}^2
+\]
+puts $H$ in an interval of length at most $5(1-e^{-6/d})\le30/d$.
+Thus the same set $S$ gives, for any $\eta>0$, a layer with
+\begin{equation}\label{eq:thin-layer}
+ \mu(P_\eta)\gg\frac{\beta^d}{\sqrt d\,\big(1+30/(d\eta^2)\big)} .
+\end{equation}
+
+\subsection*{Finite groups and grids}
+\begin{proof}[Proof of Theorem~\ref{thm:main} and its corollary]
+Taking representatives in $[N]^2$ preserves corner-freeness since
+every nonzero grid step has magnitude less than $N$. Thus
+$\rc(N)\ge\rc(\Z/N\Z)$. Proposition~\ref{thm:lattice-domain-main}
+below gives the bound with exponent $\kappa+\varepsilon$, and
+$\clift\ge\beta$ gives the exponent $c_0$.
+
+Take $G$ of order $M$ as in Proposition~\ref{thm:selector-domain-rigorous}
+and identify it with the subgroup $\Lambda'/\Lambda$ of $\R^d/\Lambda$.
+Use the layer \eqref{eq:thin-layer} with $\eta=M^{-1/d}$.
+Every representative of a nonzero element of $G$ belongs to
+$\Lambda'\setminus\{0\}$ and hence has length greater than $\eta$.
+Thus every translate of $G^2$ meets the layer in a corner-free set.
+Averaging over uniform translations gives
+\begin{equation}\label{thm:finite-parameter-lattice}
+ \rc(G)\ge M^2\mu(P_\eta)\gg
+             M^2\beta^d\,\frac{\sqrt d}{d+M^{2/d}},
+\end{equation}
+proving \eqref{eq:finite-n}.
+
+Take $G=\Z/N\Z$, which allows any $d\ge2$.
+Write $M_0=\lb N$ and $a=\lb(1/\beta)$. Choose $d$ nearest to
+$d_*=\sqrt{2M_0/a}$. Then $N^{2/d}/d\to\infty$ and
+\[
+ ad+2M_0/d=2\sqrt{2aM_0}+a(d-d_*)^2/d .
+\]
+Consequently $\rc(\Z/N\Z)\gg N^2\sqrt d\,2^{-2\sqrt{2aM_0}}$.
+This proves \eqref{eq:behrend-shape}.
+\end{proof}
+
+\begin{cor}\label{cor:nof}
+The deterministic three-player number-on-the-forehead communication
+cost of Exactly-$N$ \cite{chandra1983multiparty} is at most
+$c_0\sqrt{\lb N}+O(\log\log N)$ bits.
+\end{cor}
+\begin{proof}
+Uniform random translates of a largest corner-free set in
+$(\Z/N\Z)^2$ cover the whole group with positive probability using
+$O(N^2\log N/\rc(\Z/N\Z))$ translates, by a union bound.
+Assign each pair in $[N]^2$ the colour of the first translate to cover
+it. For inputs $x,y,z\in[N]$ the players see the pairs needed to
+compute $(N-y-z,y)$, $(x,N-x-z)$ and $(x,y)$ respectively. They
+reject if a point lies outside the grid. Otherwise one player sends
+a colour and the others each report agreement. The three points
+coincide if $x+y+z=N$ and form a corner otherwise, so agreement
+decides the problem. Taking the logarithm of the number of colours
+gives the bound.
+\end{proof}
+
+\section{Which capacity?}\label{sec:remarks}
+
+Up to null sets, \eqref{eq:sum-lift} is equivalent to requiring
+$a(x+h)+b(y)=a(x)+b(y+h)$ whenever $Q,R\in S$, even if $P\notin S$.
+Indeed, define $c(t)$ as the average of $a(x)+b(t-x)$ over
+$\{x:(x,t-x)\in S\}$ whenever this set is measurable of positive
+measure. The integrand is constant there. By Fubini, taking the
+standard lift elsewhere loses at most a null set of pairs.
+
+Write $\norm t_\infty$ for the largest circle distance to zero among
+the coordinates of $t\in\T^n$.
+
+\begin{proof}[Proof of \eqref{eq:capacity-chain} and completion of Theorem~\ref{thm:ball-ceiling-main}]
+For the first comparison in \eqref{eq:capacity-chain} we prove a
+little more. Allowing arbitrary lifts $a,b$ in \eqref{eq:corner-lift}
+does not change $\clift$. Indeed, suppose only that
+$a(x+h)-a(x)=b(y+h)-b(y)$ whenever $P,Q,R\in S$. This holds in
+particular under \eqref{eq:sum-lift}. Fix $0<\eta<1/2$ and apply
+Lemma~\ref{lem:large-shell-rigorous} to $S^k$ in dimension $n=kd$.
+If the original height has range of length $L$, the product height
+has range of length at most $kL$. We obtain a set of measure at
+least $\mu(S)^k/(1+kL/\eta^2)$ on which all corner steps satisfy
+$\norm{qh}_\infty<\eta$. This step condition survives translation.
+Intersect a uniform translate with
+\[
+ \big\{(x,y):\rep{qx},\rep{qy}\in[0,1-\eta)^n\big\}.
+\]
+Some translate retains at least a fraction $(1-\eta)^{2n}$.
+The two differences in \eqref{eq:corner-lift} represent the same
+$qh$ and have all coordinates of magnitude less than $1-\eta$.
+There is only one such lift since $\norm{qh}_\infty<\eta$.
+This proves \eqref{eq:corner-lift} on the intersection. Taking
+$n$th roots and letting $k\to\infty$, then $\eta\downarrow0$, gives
+$\clift\ge\mu(S)^{1/d}$.
+
+For the second comparison fix $S,d,q$ in \eqref{eq:corner-lift} and a prime
+$p\nmid q$. On $S^k$ the standard representatives give $0\le H<n$.
+Use the layer lemma with $\eta=1/p$. A nonzero step on the
+$p$-torsion grid has $\norm{qh}_\infty\ge1/p$, so averaging over
+translates as above gives
+\begin{equation}\label{eq:fixed-p}
+ \rc(\F_p^{kd})\ge p^{2kd}\,\frac{\mu(S)^k}{1+kdp^2}.
+\end{equation}
+Take $(kd)$th roots and let $k\to\infty$ with $p$ fixed. Since
+only finitely many primes divide this $q$, we can take the prime
+liminf and then the supremum over $S,d,q$. The last inequality in
+\eqref{eq:capacity-chain} counts all points. (Note that taking $G=\F_p^n$
+with $d=n$ in \eqref{eq:finite-n} directly gives $\Theta_\angle(p)\ge\beta p^2$
+for every prime; Appendices~\ref{sec:binary} and~\ref{sec:odd} establish the
+strict improvements in Theorem~\ref{thm:finite-field}.)
+\end{proof}
+
+\begin{rem}\label{rem:quantifiers}
+The order of limits matters. The density bound of Jaber, Liu,
+Lovett, Ostuni and Sawhney \cite{jaber2025quasipolynomial} implies
+$\rc(\F_p^n)=o(p^{2n})$ at fixed $n$ as $p\to\infty$.
+Thus $\rc(\F_p^n)^{1/n}/p^2$ tends to zero in this order.
+If we omit the $n$th root, $\rc(\F_p^n)/p^2$ tends to zero for
+$n=1$ and to infinity for each fixed $n\ge2$. Indeed, products
+and \eqref{eq:behrend-shape} give
+$\rc(\F_p^n)\ge\rc(\Z/p\Z)^n\ge p^{2n-o(1)}$.
+\end{rem}
+
+\subsection*{The two conditions in dimension one}
+Both give maximum measure $3/4$ for $d=1$. For \eqref{eq:corner-lift},
+divide the circle by whether $\rep{qx}$ lies in $[0,1/2)$ or
+$[1/2,1)$, and denote the four relative densities of $S$ by
+$s_{00},s_{01},s_{10},s_{11}$. Choose $P$ uniformly in cell $01$
+and put $h=1/(2q)$. Then $Q$ is uniform in cell $11$ and $R$ is
+uniform in cell $00$. The lifted steps are $1/2$ and $-1/2$, so at
+most two vertices belong to $S$. Thus $s_{01}+s_{11}+s_{00}\le2$,
+and $s_{10}\le1$ gives $\mu(S)\le3/4$. For \eqref{eq:sum-lift} use
+$v_1\le b_1=3/4$. The set $1/2\le\rep x+\rep y<3/2$ attains both
+bounds with $q=1$ and the sum represented in $[1/2,3/2)$.
+
+The conditions can nevertheless differ on a particular set.
+Consider the strip
+\[
+ S=\{(x,y)\in(0,3/4)^2:|x-y|<1/8\}
+\]
+in the standard square. Both real steps of any corner in $S$ have
+magnitude less than $1/4$, so they agree and \eqref{eq:corner-lift}
+holds with $q=1$. Suppose \eqref{eq:sum-lift} holds with any $q$.
+Choose $m>\max(8,q)$ and set $x_j=1/8+j/(2m)$ for $0\le j\le m$.
+Comparing $(x_{j+1},x_j)$ with $(x_j,x_{j+1})$ shows that the
+increments of $a$ and $b$ agree. Comparing $(x_{j+1},x_{j-1})$
+with $(x_j,x_j)$ shows that successive increments agree. Call their
+common value $D$. Since $2x_m=2x_0$ on the circle, the two endpoint
+sums give $2mD=0$ in $\R$. But $D\equiv q/(2m)\pmod1$, a
+contradiction.
+
+\subsection*{The grid bound from lifting corners}
+\begin{prop}\label{thm:lattice-domain-main}
+For $r(N)=\min\{\rc(N),\rc(\Z/N\Z)\}$ we have
+\[
+ \limsup_{N\to\infty}
+ \frac{\lb(N^2/r(N))}{\sqrt{\lb N}}
+ \le 2\sqrt{2\lb(1/\clift)} .
+\]
+\end{prop}
+\begin{proof}
+Fix $S,d,q$ satisfying \eqref{eq:corner-lift} with
+$0<a=\mu(S)^{1/d}<1$. For $n=kd$ take $\eta=N^{-1/n}/4$.
+A uniform $\alpha\in\T^n$ has
+$\norm{qj\alpha}_\infty<\eta$ for some $1\le j\le N$ with
+probability at most $N(2\eta)^n=2^{-n}$. Choose $\alpha$ avoiding
+these events.
+Apply the layer lemma to $S^k$ and keep $(r,s)\in[N]^2$ when
+$(\xi+r\alpha,\zeta+s\alpha)$ belongs to the resulting layer.
+The choice of $\alpha$ rules out every nonzero corner step.
+Averaging over the shifts $\xi,\zeta$ gives
+\[
+ \rc(N)\ge\frac{N^2a^n}{1+16nN^{2/n}}.
+\]
+Take $n$ to be the multiple of $d$ nearest to
+$\sqrt{2\lb N/\lb(1/a)}$ and then let $a$ approach $\clift$.
+For the cyclic bound embed $[\lceil N/2\rceil]^2$ in $(\Z/N\Z)^2$.
+Both integer steps lie in $(-N/2,N/2)$, so congruence forces equality.
+\end{proof}
+
+\begin{problem}[Equivalent form of Conjecture~\ref{conj:limit}]
+Can one prove the upper bound
+\[
+ \limsup_{p\to\infty}\frac{\Theta_\angle(p)}{p^2}
+ =\limsup_{p\to\infty}\lim_{n\to\infty}
+    \frac{\rc(\F_p^n)^{1/n}}{p^2}\le\frac{\sqrt3}{2}\,?
+\]
+\end{problem}
+By \eqref{eq:capacity-chain}, this single inequality would determine
+both the prime limit and $\clift$. It would also imply
+Conjecture~\ref{conj:fixed} for all sufficiently large primes.
+Rearrangement bounds sets of pairs for which the sum has a prescribed
+lift. It gives no such upper bound on arbitrary corner-free sets.
+
+\appendix
+\section{An integer formulation}\label{sec:integer}
+
+There are corresponding distinctions on the integers. Call
+$\theta\in\T^n$ generic if its multiples are dense, and write
+$\operatorname{dens}(A)=\lim_{M\to\infty}|A\cap[-M,M]^2|/(2M+1)^2$
+for asymptotic density in the squares $[-M,M]^2$ (lower density gives
+the same theorem). Consider two conditions on a set
+$A\subseteq\Z^2$ and a generic $\theta$.
+\begin{enumerate}
+\item[(i)] There are bounded $f,g,k:\Z\to\R^n$, each representing
+$j\theta$ at $j$, with $f(r)+g(s)=k(r+s)$ on $A$.
+\item[(ii)] Every corner in $A$ of step $j$ has
+$\norm{j\theta}_\infty<\delta$.
+\end{enumerate}
+
+\begin{thm}\label{thm:integer}
+For each condition take the largest $\lambda\in[0,1]$ such that
+for every $0<\delta<\lambda$ and all sufficiently large $n$ there
+are $A,\theta$ as above with $\operatorname{dens}(A)\ge
+(\lambda-\delta)^n$. For (i) the answer is $\csum$. For (ii)
+it is $\clift$.
+\end{thm}
+
+\subsection*{From the torus to the integers}
+For a set $S$ as in \eqref{eq:sum-lift} in dimension $n$, choose
+generic $\alpha\in\T^n$. For almost every $\xi,\zeta$ the set
+\[
+ A=\{(r,s)\in\Z^2:(\xi+r\alpha,\zeta+s\alpha)\in S\}
+\]
+has density $\mu(S)$ by the pointwise ergodic theorem for the two
+independent rotations \cite{lindenstrauss2001pointwise}. Take
+$\theta=q\alpha$ and subtract fixed real
+representatives of $q\xi,q\zeta$ from the first two lifts and their
+sum from the third. This gives (i), and $v_n^{1/n}\to\csum$.
+For \eqref{eq:corner-lift} take $n=kd+s$ with $0\le s<d$ and use
+$S^k$ with $s$ extra coordinate pairs restricted by
+$\rep{qx_i},\rep{qy_i}<1/2$. Their two real steps lie in
+$(-1/2,1/2)$ and hence agree. Use the layer of width $\delta^2$
+before pulling back. We obtain (ii) with density at least
+$\mu(S)^k4^{-s}/(1+n/\delta^2)$, whose $n$th root tends to
+$\mu(S)^{1/d}$.
+
+\subsection*{Transferring three colourings}
+The reverse direction will use the following fact about the three
+arguments $r,s,r+s$. It allows us to remember where each colour
+occurs on the torus.
+
+\begin{lem}\label{lem:colours}
+Let $C_j$ be finite cyclic groups and $\pi_j:C_j\to\T^n$ homomorphisms
+whose uniform image measures converge weakly to Haar measure.
+Colour three copies of $C_j$ from fixed finite palettes. Each colour
+has a prescribed closed subset of $\T^n$ containing the images of
+all points of that colour. Fix a list of allowed colour triples.
+Suppose at least a proportion $b$ of pairs $r,s\in C_j$ have allowed
+colours at $r,s,r+s$.
+
+For every $\varepsilon>0$ there are measurable colourings of three
+copies of $\T^n$ with allowed proportion at least $b-\varepsilon$
+at $x,y,x+y$. The prescribed sets now contain the respective phases
+\[
+       \xi+qx,\qquad \zeta+qy,\qquad \xi+\zeta+q(x+y)
+\]
+for some $\xi,\zeta\in\T^n$ and integer $q\ge1$. We may leave points
+uncoloured, in which case all triples through them are disallowed.
+\end{lem}
+\begin{proof}
+Use normalized Fourier coefficients. For each $j$, append to $\pi_j$
+all characters of $C_j$ at which any colour indicator has coefficient
+of magnitude greater than $\tau>0$. Parseval bounds their number in
+terms of $\tau$ and the palettes. Padding with zeros gives maps into
+one fixed torus. Pass to a subsequence on which the image measures
+of uniform measure and of each colour restriction converge weakly.
+
+The limiting uniform measure is Haar on a closed subgroup $H$.
+Indeed at each frequency the Fourier coefficients of the finite
+image measures are zeros or ones and converge, so they stabilize.
+The frequencies with limiting coefficient one form a
+subgroup of the character group, and its annihilator has precisely
+this Haar measure. The coordinate projection $\pi:H\to\T^n$ is onto
+by hypothesis. The limiting colour measures have Borel densities in $[0,1]$
+summing to one almost everywhere in each palette. We take them
+to vanish off the preimages of their prescribed closed sets.
+
+For any three indicators $f,g,h$ the proportion of their triple is
+\[
+ \E_{r,s}f(r)g(s)h(r+s)
+   =\sum_\chi \widehat f(\chi)\widehat g(\chi)
+                               \overline{\widehat h(\chi)}.
+\]
+The same formula applies to the three limiting densities on $H$.
+In either sum the contribution outside the appended characters is
+at most $\tau$ in absolute value by Cauchy--Schwarz and Parseval.
+To see this on $H$, extend a character to the ambient torus
+by Smith normal form.
+If it differs on $H$ from all appended coordinates, it eventually
+differs from each on the finite images, by the zero-one property
+above. Its limiting coefficient is therefore at most $\tau$ in
+magnitude. The same property makes coincidences among appended
+characters stabilize, and their coefficients converge by weak
+convergence. Summing over the allowed triples and taking $\tau$
+small gives an allowed proportion at least $b-\varepsilon$ on $H$,
+with the densities used as colour probabilities.
+
+The identity component $H^0$ is a torus and still maps onto $\T^n$,
+since $H/H^0$ is finite. Clearing denominators in a rational right
+inverse of the integer matrix of $\pi|_{H^0}$ gives a homomorphism
+$L:\T^n\to H^0$ with $\pi L=qI_n$. Pull back the three palettes
+along $u+Lx,v+Ly,u+v+L(x+y)$ for independent uniform $u,v\in H$.
+Use one independent uniform number in $[0,1)$ per palette to sample
+from its cumulative probabilities, leaving exceptional null sets
+uncoloured. For each fixed pair the first two arguments are
+independent uniform points of $H$ and the third is their sum.
+Averaging gives the assertion with $\xi=\pi u,\zeta=\pi v$.
+\end{proof}
+
+\subsection*{From the integers to the torus}
+Suppose $A$ has density $b>0$. Choose integers $m\to\infty$ with
+$\norm{m\theta}_\infty\to0$. On $C=\Z/m\Z$ use the homomorphism
+$\pi_m(j)=j\theta_m$, where $m\theta_m=0$ and
+$\norm{\theta_m-\theta}_\infty=o(1/m)$. Its uniform images tend to
+Haar measure, since every fixed nontrivial character is nontrivial
+there eventually by genericity. Keep the pairs of $A$ with
+$|r|,|s|\le\lfloor(m-1)/4\rfloor$. Their proportion in $C^2$ is
+$b/4+o(1)$, and $r,s,r+s$ all have unambiguous integer representatives.
+
+For (i), colour the three arguments by the boxes of a finite mesh
+containing $f(r),g(s),k(r+s)$, with side length $\rho<1/20$.
+Make unused points a separate colour. Allow triples realized by a
+kept pair. After passing to a subsequence the list is fixed.
+Prescribe the closed boxes enlarged by $\rho$ on each side
+and projected modulo one, which accommodates $\theta_m-\theta$.
+The unused colour has no restrictions and occurs in no allowed triple.
+Passing to sufficiently large $m$ to absorb the $o(1)$ slack and applying
+Lemma~\ref{lem:colours}, lift each shifted phase into its
+enlarged real box. On an allowed triple the first two lifts minus
+the third give an integer vector of sup norm at most $9\rho<1$,
+by comparison with a realizing pair. Hence they add exactly.
+Subtract the shifts as before, filling unused lifts arbitrarily.
+Thus $v_n\ge b/4$ on letting $\varepsilon\downarrow0$.
+
+For (ii), make a tripartite graph on three copies of $C$. Each kept
+pair contributes the triangle $(r,s,r+s)$, and these triangles are
+edge-disjoint. Any graph triangle $(r,s,t)$ gives a possibly trivial
+corner
+\[
+       (r,s),\quad(t-s,s),\quad(r,t-r)\in A,
+\]
+so $\norm{\pi_m(t-r-s)}_\infty\le\delta+o(1)$. Here all three
+arguments use the integer representatives just specified.
+
+Partition each part by boxes of phase diameter at most $\rho$.
+Refine by Szemer\'edi's regularity lemma \cite{szemeredi1978regular}
+and delete edges meeting exceptional vertices, edges in irregular
+pairs and edges in pairs of density less than $3\varepsilon$.
+This uses boundedly many cells for fixed
+$n,\rho,\varepsilon$ and deletes $O(\varepsilon m^2)$ edges.
+Every triangle of surviving cell pairs contains an original triangle.
+Indeed in its first cell all but a $2\varepsilon$ fraction of vertices
+have relative degree at least $2\varepsilon$ to both other cells,
+and regularity gives an edge between the two neighbourhoods.
+
+Colour vertices by their regularity cells, assigning exceptional
+vertices an unrestricted unused colour that occurs in no allowed
+triple, and allow all triangles of surviving cell pairs.
+By edge-disjointness the allowed proportion is at least
+$b/4-O(\varepsilon)-o(1)$. Pass to a subsequence
+fixing the cell graph and phase boxes (and sufficiently large $m$ to
+absorb the $o(1)$ slack). On every allowed triple
+of closed boxes the third phase minus the first two has norm at
+most $\delta+3\rho$, by comparison with an original triangle.
+Apply Lemma~\ref{lem:colours} and let $S$ consist of the allowed
+pairs. For a corner in $S$, the cells at $x,y,x+y+h$ form a triangle.
+The edges joining the first two, the first and third, and the last two
+come from $P,R,Q$, respectively. Cancelling the
+shifts gives $\norm{qh}_\infty\le\delta+3\rho$.
+
+For $\delta+3\rho<1/2$ use the translated cube restriction in the
+proof of \eqref{eq:capacity-chain} (uniqueness on $[0,1-\eta)^n$ also
+holds for the non-strict bound $\norm{qh}_\infty\le\eta<1/2$, since
+differences in $[0,1-\eta)$ have magnitude strictly less than $1-\eta$).
+Sending $\varepsilon,\rho$
+to zero gives $\clift\ge (1-\delta)^2(b/4)^{1/n}$.
+In both (i) and (ii), taking $b\ge(\lambda-\delta)^n$ and letting
+$n\to\infty$, then $\delta\downarrow0$, gives the reverse inequality
+in Theorem~\ref{thm:integer}.
+
+\clearpage
+\section{Binary corners}\label{sec:binary}
+
+We prove $\Theta_\angle(2)>3.465$ by a short version of the
+label recycling argument in \cite{naslund2026binary}. We encode
+a row and a column in one block, then use the next block to check
+their colour. This lets us read a corner in two directions.
+
+\subsection*{Six rows and five columns}
+Number the rows and columns from zero. Write $h(i)\in\F_2^2$ for
+the last two binary digits of $i$. Colour cell $(u,v)$ by
+$K_{uv}=h(u)+h(v)$, identifying bit pairs with $0,1,2,3$.
+Here are the counts $C$, colours $K$ and deletion rounds $D$.
+Dots mark unused cells.
+\[
+ C=\begin{pmatrix}
+ 7&\cdot&15&\cdot&\cdot\\
+ 6&10&\cdot&\cdot&\cdot\\
+ \cdot&22&26&\cdot&4\\
+ 29&49&56&34&\cdot\\
+ \cdot&12&\cdot&8&\cdot\\
+ \cdot&\cdot&19&11&3
+ \end{pmatrix}
+ \quad
+ K=\begin{pmatrix}
+ 0&\cdot&2&\cdot&\cdot\\
+ 1&0&\cdot&\cdot&\cdot\\
+ \cdot&3&0&\cdot&2\\
+ 3&2&1&0&\cdot\\
+ \cdot&1&\cdot&3&\cdot\\
+ \cdot&\cdot&3&2&1
+ \end{pmatrix}
+ \quad
+ D=\begin{pmatrix}
+ 1&\cdot&2&\cdot&\cdot\\
+ 2&3&\cdot&\cdot&\cdot\\
+ \cdot&4&4&\cdot&1\\
+ 3&4&4&3&\cdot\\
+ \cdot&2&\cdot&1&\cdot\\
+ \cdot&\cdot&3&2&2
+ \end{pmatrix}.
+\]
+Let $P,Q,R$ be words in the 16 occupied cells, with each cell
+occurring the same number of times in all three words.
+Suppose $P,R$ agree in their rows,
+$P,Q$ in their columns and $Q,R$ in their colours, position by
+position. Then $P=Q=R$. Indeed, no colour repeats in a row or
+column. In round $j$, ignore cells with $D<j$. For each cell with
+$D=j$ the other colours in its row and the other colours in its
+column are disjoint, as one checks from the tables. For instance,
+at $(0,0)$ these sets are $\{2\}$ and $\{1,3\}$ in the first round.
+Thus wherever $P$ uses a cell of round $j$, all three words agree.
+Equal counts exhaust all occurrences of these cells in $Q,R$ too.
+Delete these positions and repeat for $j=1,2,3,4$.
+
+\subsection*{Encoding successive blocks}
+Let $(U,V)$ have law $C/m$ with $m=311$. Write $\mathcal H$ for
+entropy with natural logarithms. We have
+\[
+ \max\{\mathcal H(U),\mathcal H(V)\}<\log 4,\qquad
+ \mathcal H(U,V)>2\log(3.465).
+\]
+Indeed, let $F(B)$ be the product of $t^t$ over the positive entries
+$t$ of $B$. For the row and column sums $r=(22,16,52,168,20,33)$
+and $c=(42,93,116,53,7)$ these are the integer comparisons
+\[
+ 4^m\min\{F(r),F(c)\}>m^m,\qquad
+ (200^2m)^m>693^{2m}F(C).
+\]
+For $m\mid s$ let $\mathcal W_s$ consist of the words in which
+cell $(u,v)$ occurs $sC_{uv}/m$ times. By the multinomial formula
+$|\mathcal W_s|=\exp(s\mathcal H(U,V)+o(s))$. There are at most
+$\exp(s\mathcal H(U))<4^s$ row words and similarly for columns.
+Choose injections $A,B$ of the row and column words, respectively,
+into $(\F_2^2)^s$. Apply $h$ to words coordinatewise.
+
+Choose $L$ words $(u_j,v_j)\in\mathcal W_s$ independently and
+form a point $(x,y)$ in $(\F_2^{2s(L+1)})^2$ with blocks
+\[
+ \begin{aligned}
+ x&=\big(A(u_1),\,h(u_1)+A(u_2),\,\ldots,\,h(u_{L-1})+A(u_L),\,h(u_L)\big),\\
+ y&=\big(B(v_1),\,h(v_1)+B(v_2),\,\ldots,\,h(v_{L-1})+B(v_L),\,h(v_L)\big).
+ \end{aligned}
+\]
+Reading forwards recovers all row words from $x$ and all column
+words from $y$, proving injectivity. In a corner $P,Q,R$ this
+gives the row and column agreements above for every $j$. Now read
+backwards. Equality of $x+y$ for $Q,R$ gives the colour agreement
+at $j=L$, so all three last words coincide. Subtracting their common
+$A(u_L)+B(v_L)$ from the preceding sum block gives the colour
+agreement at $j=L-1$. Continuing gives $P=Q=R$. Thus
+$\rc(\F_2^{2s(L+1)})\ge|\mathcal W_s|^L$. Letting $L\to\infty$
+and then $s\to\infty$ proves
+\[
+ \Theta_\angle(2)\ge\exp\big(\mathcal H(U,V)/2\big)>
+ \frac{693}{200}=3.465>2\sqrt3.
+\]
+
+\section{A strict inequality for fixed odd primes}\label{sec:odd}
+
+We adapt the two-stage construction for ternary corners
+\cite{naslund2026ternary}. A residue of one coordinate gives
+information about the lift of another. We first use this to
+prove strictness for every odd prime, then choose weights to
+obtain \eqref{eq:large-prime-gain}. We continue to use natural
+logarithms.
+
+\begin{prop}\label{prop:strict}
+For every odd prime $p$ and $v>0$, writing
+$f_v(t)=(2\pi v)^{-1/2}\exp(-t^2/(2v))$, we have
+\[
+ \log\frac{\Theta_\angle(p)}{\beta p^2}
+       \ge 4e^{-3\pi^2v}\int_{p/2}^p f_v(t)\,dt>0 .
+\]
+\end{prop}
+
+\subsection*{Two successive choices of labels}
+Represent a point by $(x,y,-x-y)$. Three such points $P,Q,R$ form
+a possibly trivial corner exactly when
+$P_1=R_1$, $P_2=Q_2$ and $Q_3=R_3$. Call these the three matches.
+
+\begin{lem}\label{lem:two-stages}
+Let $T=(T_1,T_2,T_3)$ be a random triple in $(\Z^k)^3$ with
+$T_1+T_2+T_3=0$ and finite entropy. Write $X_i=T_i\bmod p$.
+Assign to each triple $T$ three integer labels $L=(L_1,L_2,L_3)$
+summing to zero. Then
+\begin{equation}\label{eq:two-stages}
+ k\log\Theta_\angle(p)\ge \mathcal H(T)
+ -2\max_i\mathcal H(L_i\mid X_i)
+ -2\max_i\mathcal H(T_i\mid X_i,L).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+First take a finitely supported rational law. For large multiples $m$
+of its denominator, list all words of length $m$ with this empirical
+distribution. Their number is $\exp(m\mathcal H(T)+o(m))$ by the
+multinomial formula. Denote the two maximum conditional entropies
+by $a,b$. Over a fixed $X_i$-word there are at most $e^{ma}$ possible
+$L_i$-words, by applying the multinomial bound separately on each
+symbol. Likewise, fixing an $X_i$-word and the full $L$-word leaves
+at most $e^{mb}$ possible $T_i$-words.
+
+For the first lists choose one random linear map on label words
+over a fixed prime field large enough to distinguish the individual
+integer symbols. Choose its target size $D$ to be the smallest power
+of that prime at least $6e^{ma}$. Two distinct words agree under
+the map with probability $1/D$. For each candidate, discard it if
+any of its three labels collides with a different word on its list.
+A union bound shows that some map keeps at least half the candidates.
+Fix the three images, losing at most a factor $D^2$ since they sum
+to zero. Now agreement on $X_i$ forces agreement on $L_i$.
+Repeat on the second lists with the vector words $T_i$ and $b$ in
+place of $a$. Agreement on $X_i$ and the full $L$ now forces agreement
+on $T_i$. The combined loss is at most $\exp(2m(a+b)+O(1))$.
+
+If three surviving words have the three matches on $X$, they have
+them on $L$. For integer labels of sum zero, the matches give a
+corner on the first two labels. All words have the same empirical
+distribution, hence the same squared norm of the difference of these
+two label words. By \eqref{lem:shell-small-step} the step vanishes.
+Thus all three $L$-words coincide. The same argument on $T$ gives
+three identical candidates. This also rules out duplicate projections
+by allowing a repeated candidate. We have proved
+\[
+  \rc(\F_p^{km})\ge\exp\big(m(\mathcal H(T)-2a-2b)+o(m)\big),
+\]
+which gives \eqref{eq:two-stages}. Approximate finite laws by rational
+ones, then truncate countable laws. All entropies converge since every
+variable is a function of $T$ and $\mathcal H(T)<\infty$.
+\end{proof}
+
+\subsection*{Using many coprime moduli}
+For each prime $\ell\ne p$, choose a permutation-invariant law
+of finite entropy on integer triples $W=(W_1,W_2,W_3)$ of sum zero.
+Write
+\[
+ X_i=W_i\bmod p,\qquad A_i=W_i\bmod\ell,\qquad U_i=W_i\bmod p\ell .
+\]
+Use independent triples for $k$ distinct primes $\ell$ as the
+coordinates of $T$ in Lemma~\ref{lem:two-stages}. By the Chinese
+remainder theorem encode the $k$ residues on each of axes one and two
+as a single integer $L_i$ between zero and the product of the primes
+minus one. Put $L_3=-L_1-L_2$. It encodes the third residues with
+at most two possible lifts per residue vector. Thus the first maximum
+in \eqref{eq:two-stages} is at most $\sum_\ell\mathcal H(A_1\mid X_1)
++\log 2$, and the second is at most
+$\sum_\ell\mathcal H(W_1\mid U_1,A_2)$ by symmetry and independence.
+Since $U_1$ is equivalent to $(A_1,X_1)$, we have
+$\mathcal H(A_1\mid X_1)=\mathcal H(U_1)-\mathcal H(X_1)$. Putting
+\[
+ C_\ell=\mathcal H(U_1)+\mathcal H(W_1\mid U_1,A_2),
+\]
+the total lower bound in \eqref{eq:two-stages} before dividing by $k$ is
+\begin{multline*}
+ \sum_\ell\Bigl[\mathcal H(W_1,W_2)
+   -2\bigl(\mathcal H(U_1)-\mathcal H(X_1)\bigr)
+   -2\mathcal H(W_1\mid U_1,A_2)\Bigr]-2\log 2\\
+ =\sum_\ell\bigl(\mathcal H(W_1,W_2)+2\mathcal H(X_1)-2C_\ell\bigr)-2\log 2.
+\end{multline*}
+Packing all $k$ residues into one integer means the carry cost $2\log 2$
+is paid once rather than once per prime. Taking all primes sufficiently
+large and then letting $k\to\infty$ removes the term $2\log 2/k$ and gives
+\begin{equation}\label{eq:residue-cost}
+ \log\Theta_\angle(p)\ge\liminf_{\ell\to\infty}
+ \big(\mathcal H(W_1,W_2)+2\mathcal H(X_1)-2C_\ell\big).
+\end{equation}
+The saving comes from knowing $A_2$ when choosing a lift of $U_1$.
+
+\subsection*{Weighting the lifts}
+Let $G$ be the centred Gaussian law on $T_1+T_2+T_3=0$ with
+variances $v$ and pairwise covariance $-v/2$. Its density is
+\[
+ dG=\beta^{-1}\prod_{i=1}^3 f_v(t_i)^{2/3}\,dt_1\,dt_2,\qquad
+ t_3=-t_1-t_2.
+\]
+Write $u_i=T_i\bmod p\in[0,p)$ and $a_i=T_i\bmod1\in\T$.
+We will weight a lift $T_i$ using $a_j$ for $j\ne i$.
+
+\begin{lem}\label{lem:trial-weights}
+Let $r:\R\times\T\to(0,\infty)$ be bounded above and away from zero
+and continuous except possibly where $t\in p\Z$. Suppose
+$r(t,a)=r(t,-t-a)$ and, for all $u\in[0,p)$ and $a\in\T$,
+\begin{equation}\label{eq:normalise-lifts}
+ \sum_{t\in u+p\Z} f_v(t)r(t,a)=\sum_{t\in u+p\Z} f_v(t).
+\end{equation}
+Then, writing $r_i=r(T_i,a_j)$ for either $j\ne i$, we have
+\begin{equation}\label{eq:trial-weights}
+ \frac{\Theta_\angle(p)}{\beta p^2}
+ \ge \E_G\prod_{i=1}^3 r_i^{2/3}.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Put $g_\ell(w)=f_v(w/\ell)/\sum_{z\in\Z}f_v(z/\ell)$.
+On integer triples of sum zero take the symmetric law
+\[
+ \Pr(W=w)=N_\ell^{-1}\prod_{i=1}^3
+ \big[g_\ell(w_i)r(w_i/\ell,w_j/\ell\bmod1)\big]^{2/3},
+\]
+where each $j\ne i$ can be chosen either way by the reflection
+symmetry. Write $B_i$ for the corresponding bracket at $W$.
+For each fixed $A_j$, the sum of $B_i$ over $W_i$ in a given class
+$U_i$ equals the $g_\ell$-mass of that class by
+\eqref{eq:normalise-lifts}. Use these masses as trial probabilities
+for $U_i$, and divide $B_i$ by the mass of its class to get trial
+probabilities for $W_i$ given $U_i,A_j$. Entropy is at most cross
+entropy, so the two bounds add to $C_\ell\le-\E\log B_i$.
+Consequently
+\[
+ \mathcal H(W_1,W_2)-2C_\ell
+ \ge \mathcal H(W_1,W_2)+\tfrac23\sum_i\E\log B_i=\log N_\ell .
+\]
+Since $\sum_z f_v(z/\ell)\sim\ell$, Riemann sums give
+$N_\ell\to\beta\,\E_G\prod_i r_i^{2/3}$. Restricting $w_1$ to
+any one class modulo $p$ gives $1/p$ times the same limit, so
+$\mathcal H(X_1)\to\log p$. The integrands are piecewise continuous
+with Gaussian tails for fixed $p,v$. Apply \eqref{eq:residue-cost}.
+\end{proof}
+
+\subsection*{The parity of a lift}
+All expectations below are under $G$. Set
+\[
+ S_i=(-1)^{(T_i-u_i)/p},\qquad m(u_i)=\E[S_i\mid u_i],\qquad
+ Z_i=\cos(2\pi a_j+\pi u_i)\quad(j\ne i).
+\]
+The two choices of $j$ give the same cosine. Given $T_i$, the
+variable $T_j$ is Gaussian with mean $-T_i/2$ and variance $3v/4$.
+Since $p$ is odd, its Fourier transform gives, with $b=e^{-3\pi^2v/2}$,
+\begin{equation}\label{eq:parity-moments}
+ \E[Z_i\mid T_i]=bS_i,\qquad
+ \E[Z_i^2\mid T_i]=(1+b^4)/2.
+\end{equation}
+Thus $a_j$ gives information about the parity of the lift even
+after $u_i$ is known. Put $V=\E[(S_i-m(u_i))^2]$. Keeping just the
+lifts $u,u-p$ and minimizing their two weighted squares over the
+common value of $m(u)$ gives
+\begin{equation}\label{eq:parity-overlap}
+ V\ge 4\int_0^p\frac{f_v(u)f_v(u-p)}{f_v(u)+f_v(u-p)}\,du
+ \ge 4\int_{p/2}^p f_v(u)\,du>0.
+\end{equation}
+The second inequality uses symmetry about $u=p/2$ and
+$st/(s+t)\ge\min(s,t)/2$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:strict}]
+Take $r_i$ to be the ratio of the conditional densities of $a_j$
+given $T_i$ and given $u_i$, evaluated at $a_j$. The denominator
+averages the numerator over the possible lifts with weights
+proportional to $f_v$, giving \eqref{eq:normalise-lifts}. These
+densities are sums or mixtures of translates of the same positive
+continuous wrapped Gaussian density. They are bounded above and
+away from zero, and reflection about $-T_i/2$ preserves both since
+all lifts agree modulo one. By \eqref{eq:trial-weights}, Jensen's
+inequality and Pinsker's inequality for the two conditional laws
+with test function $Z_i\in[-1,1]$,
+\[
+ \log\frac{\Theta_\angle(p)}{\beta p^2}\ge 2\E\log r_i
+ \ge \E\big[(\E[Z_i\mid T_i]-\E[Z_i\mid u_i])^2\big]=b^2 V .
+\]
+Now use \eqref{eq:parity-overlap}.
+\end{proof}
+
+\subsection*{The size of the gain}
+To prove \eqref{eq:large-prime-gain}, choose
+$v=p/(2\pi\sqrt6)$ and use the weights
+\[
+ D_i=(S_i-m(u_i))Z_i,\qquad r_i=1+\lambda D_i,\qquad \lambda=6b .
+\]
+For fixed $u_i,a_j$ the weighted mean of $S_i$ over the lifts is
+$m(u_i)$, so \eqref{eq:normalise-lifts} holds. The weights satisfy
+the reflection symmetry and are positive for large $p$ since
+$|D_i|\le2$. By \eqref{eq:parity-moments},
+\[
+ \E D_i=b V,\qquad \E D_i^2=\tfrac12(1+b^4)V .
+\]
+The substitution $x=p(u-p/2)/(2v)$ in \eqref{eq:parity-overlap} gives
+\begin{equation}\label{eq:overlap-asymptotic}
+ V\ge \frac{4\sqrt v}{p\sqrt{2\pi}} e^{-p^2/(8v)}
+ \int_{-p^2/(4v)}^{p^2/(4v)}\frac{e^{-2vx^2/p^2}}{\cosh x}\,dx
+ =\left(\frac{2}{6^{1/4}}+o(1)\right)
+ \frac{e^{-p^2/(8v)}}{\sqrt p},
+\end{equation}
+since the integral tends to $\int_\R dx/\cosh x=\pi$.
+
+For $i\ne j$ we claim that $\E|D_iD_j|=o(V)$. Draw $T_i'$ afresh
+given $u_i$, with corresponding sign $S_i'$. Then
+$|D_i|\le 2\Pr(S_i'\ne S_i\mid T_i)$. If $|T_i|<0.45p$, a different sign requires $|T_i'|>0.55p$. Using
+$|D_j|\le 2$ and averaging over $u_i$, the event $|T_i|<0.45p$
+contributes at most $4\Pr(|T_i'|>0.55p)=4\Pr(|T_i|>0.55p)$, and
+similarly for $j$. If both $|T_i|,|T_j|\ge0.45p$, one of
+$|T_i\pm T_j|$ is at least $0.9p$. Both sums and differences have
+variance at most $3v$. The Gaussian tail bound therefore gives
+\[
+ \E|D_iD_j|\ll e^{-0.55^2p^2/(2v)}+e^{-0.9^2p^2/(6v)}=o(V)
+\]
+by \eqref{eq:overlap-asymptotic}, since both exponents have
+coefficient greater than $1/8$.
+
+Use $(1+x)^{2/3}=1+\tfrac23x-\tfrac19x^2+O(|x|^3)$ in
+\eqref{eq:trial-weights}. The mixed quadratic terms are
+$o(\lambda^2 V)$ in expectation, and the remainder is bounded by
+$O(\lambda^3\sum_i D_i^2)$. Hence
+\[
+ \frac{\Theta_\angle(p)}{\beta p^2}
+ \ge 1+2\lambda b V-\frac{\lambda^2}{6}(1+b^4)V
+      +o(\lambda^2 V)
+ =1+(6+o(1))b^2 V .
+\]
+Substituting \eqref{eq:overlap-asymptotic} and
+$3\pi^2v+p^2/(8v)=\pi\sqrt{3/2}\,p$ proves
+\eqref{eq:large-prime-gain} and completes Theorem~\ref{thm:finite-field}.
+
+\begin{thebibliography}{99}
+
+\bibitem{behrend1946progressions}
+F.~A. Behrend, \emph{On sets of integers which contain no three terms
+in arithmetical progression}, Proc. Nat. Acad. Sci. U.S.A. \textbf{32}
+(1946), 331--332.
+
+\bibitem{chandra1983multiparty}
+A.~K. Chandra, M.~L. Furst and R.~J. Lipton, \emph{Multi-party protocols},
+STOC (1983), 94--99.
+
+\bibitem{christandl2022degenerations}
+M. Christandl, O. Fawzi, H. Ta and J. Zuiddam,
+\emph{Larger corner-free sets from combinatorial degenerations},
+ITCS (2022), Paper 48, \arxiv{2111.08262}.
+
+\bibitem{green2021corners}
+B. Green, \emph{Lower bounds for corner-free sets},
+New Zealand J. Math. \textbf{51} (2021), 1--2, \arxiv{2102.11702}.
+
+\bibitem{hunter2022torus}
+Z. Hunter, \emph{Corner-free sets via the torus} (2022),
+\arxiv{2209.10012}.
+
+\bibitem{hunter2025removal}
+Z. Hunter, \emph{An improved construction for the triangle removal
+lemma} (2025), \arxiv{2507.05231}.
+
+\bibitem{jaber2025quasipolynomial}
+M. Jaber, Y.~P. Liu, S. Lovett, A. Ostuni and M. Sawhney,
+\emph{Quasipolynomial bounds for the corners theorem} (2025),
+\arxiv{2504.07006}.
+
+\bibitem{lieb2001analysis}
+E.~H. Lieb and M. Loss, \emph{Analysis}, 2nd ed., Graduate Studies
+in Mathematics \textbf{14}, AMS, 2001, Theorem 3.7.
+
+\bibitem{lindenstrauss2001pointwise}
+E. Lindenstrauss, \emph{Pointwise theorems for amenable groups},
+Invent. Math. \textbf{146} (2001), 259--295.
+
+\bibitem{linial2021corners}
+N. Linial and A. Shraibman, \emph{Larger corner-free sets from better
+NOF Exactly-$N$ protocols}, Discrete Anal. (2021), Paper 19,
+\arxiv{2102.00421}.
+
+\bibitem{naslund2026binary}
+E. Naslund, \emph{Corners in $\F_2^n\times\F_2^n$},
+companion Lean~4 formalization in \emph{Shannon capacity of hypergraphs}
+(\href{https://github.com/enaslund/shannon-capacity-of-hypergraphs/tree/master/formalizations/f2-corners}{\texttt{formalizations/f2-corners}}),
+2026--2027.
+
+\bibitem{naslund2026ternary}
+E. Naslund, \emph{Corners in $\F_3^n\times\F_3^n$},
+companion Lean~4 formalization in \emph{Shannon capacity of hypergraphs}
+(\href{https://github.com/enaslund/shannon-capacity-of-hypergraphs/tree/master/formalizations/f3-corners}{\texttt{formalizations/f3-corners}}),
+2026--2027.
+
+\bibitem{naslund2027torus}
+E. Naslund, \emph{Torus capacity for three-term arithmetic progressions}
+(2027), companion note in \emph{Shannon capacity of hypergraphs}
+(\href{https://github.com/enaslund/shannon-capacity-of-hypergraphs/blob/master/notes/torus-capacity.md}{\texttt{notes/torus-capacity.md}}).
+See also \href{https://github.com/teorth/optimizationproblems/issues/1732}
+{Optimization Problems, issue 1732}.
+
+\bibitem{riesz1930inegalite}
+F. Riesz, \emph{Sur une in\'egalit\'e int\'egrale},
+J. London Math. Soc. \textbf{5} (1930), 162--168.
+
+\bibitem{siegel1945mean}
+C.~L. Siegel, \emph{A mean value theorem in geometry of numbers},
+Ann. of Math. (2) \textbf{46} (1945), 340--347.
+
+\bibitem{strijker2026corners}
+D. Strijker, \emph{A $\sqrt2$ improvement in the lower bound for
+corner-free sets in $[N]^2$} (2026),
+\href{https://github.com/dhrstrijker/corners-diamond/blob/main/paper/main.tex}
+{\texttt{corners-diamond}},
+\href{https://doi.org/10.5281/zenodo.24733795}{doi:10.5281/zenodo.24733795}.
+
+\bibitem{strijker2026finite}
+D. Strijker, \emph{Corner-free sets in finite abelian groups beyond
+FunSearch: elementary lattice transfer and Lean~4 verification} (2026),
+\href{https://github.com/dhrstrijker/finite-corners-diamond/blob/main/paper/main.tex}
+{\texttt{finite-corners-diamond}},
+\href{https://doi.org/10.5281/zenodo.24733799}{doi:10.5281/zenodo.24733799}.
+
+\bibitem{szemeredi1978regular}
+E. Szemer\'edi, \emph{Regular partitions of graphs},
+Probl\`emes combinatoires et th\'eorie des graphes,
+Colloq. Internat. CNRS \textbf{260} (1978), 399--401.
+\end{thebibliography}
+\end{document}

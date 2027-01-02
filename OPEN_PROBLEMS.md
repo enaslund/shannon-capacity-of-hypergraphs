@@ -88,25 +88,27 @@ is a decreasing function of $p$, for odd primes $p$.
 
 ### Conjecture 3.1: Fixed-p corners
 
-$\Theta(\mathrm{Corners}_p) < p^2$ for every fixed prime $p$—in particular for $p = 2$ and $p = 3$ ([f2.md](problems/corners/f2.md), [f3.md](problems/corners/f3.md)).
+$\Theta(\mathrm{Corners_p}) < p^2$ for every fixed prime $p$—in particular for $p = 2$ and $p = 3$ ([f2.md](problems/corners/f2.md), [f3.md](problems/corners/f3.md), [general primes](problems/corners/torus-and-large-p.md)).
 
 ### Conjecture 3.2: Torus corners capacity and large-p limit
 
-The corners torus capacity satisfies $c_{\mathbb{T},\angle} = \sqrt{3}/2$, and the large-$p$ limit of the finite-field capacities exists and equals it:
+The corners torus capacity satisfies $c_{\mathbb T,\angle} = \sqrt{3}/2$, and the large-$`p`$ limit of the finite-field capacities exists and equals it:
 
 $$
-\lim_{p \to \infty} \frac{\Theta(\mathrm{Corners}_p)}{p^2} = c_{\mathbb{T},\angle} = \frac{\sqrt{3}}{2}
+\lim_{p \to \infty} \frac{\Theta(\mathrm{Corners_p})}{p^2} = c_{\mathbb T,\angle} = \frac{\sqrt{3}}{2}
 $$
 
-([f2.md](problems/corners/f2.md), [f3.md](problems/corners/f3.md)).
+Here $c_{\mathbb T,\angle}$ requires [lifting complete corners](problems/corners/torus-and-large-p.md#problem). The [note](notes/corners-torus-and-large-p.pdf) proves $c_{\mathbb T,\angle}^{\mathrm{sum}}=\sqrt{3}/2$ for lifting sums and gives the [known inequalities](problems/corners/torus-and-large-p.md#current-bounds).
 
 ### Conjecture 3.3: Sharp Behrend constant for corners
 
-The corners torus capacity $c_{\mathbb{T},\angle}$ determines the exact sharp Behrend-type constant for corner-free subsets of $(\mathbb{Z}/N\mathbb{Z})^2$:
+The corners torus capacity $c_{\mathbb T,\angle}$ determines the exact sharp Behrend-type constant for corner-free subsets of $(\mathbb{Z}/N\mathbb{Z})^2$:
 
 $$
-r_{\angle}\bigl((\mathbb{Z}/N\mathbb{Z})^2\bigr) = N^2\exp\Bigl(-\bigl(2\sqrt{2\ln(1/c_{\mathbb{T},\angle})} + o(1)\bigr)\sqrt{\ln N}\Bigr).
+r_{\angle}(\mathbb{Z}/N\mathbb{Z}) = N^2\exp\Bigl(-\bigl(2\sqrt{2\ln(1/c_{\mathbb T,\angle})} + o(1)\bigr)\sqrt{\ln N}\Bigr).
 $$
+
+The [lower bound](problems/corners/torus-and-large-p.md#connections-and-transfers) follows from Proposition 12 of the [note](notes/corners-torus-and-large-p.pdf).
 
 ## 4. Open Questions
 

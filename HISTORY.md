@@ -3,6 +3,7 @@
 Chronological log of repository releases, catalogue additions, and Lean 4 formalization bundles. For the mathematical timeline of each constant, see the `History` section of its page in [`problems/`](problems/).
 
 ## 2027-01-01
+- Added [corners on the torus](problems/corners/torus-and-large-p.md) and for large $p$, the [paper](notes/corners-torus-and-large-p.pdf) ([LaTeX](notes/corners-torus-and-large-p.tex)), and [39 Lean 4 statements and proofs](formalizations/corners-torus-and-large-p/). The rate for lifting sums is $\sqrt{3}/2$, and $\Theta_\angle(p)/p^2>\sqrt{3}/2$ for every prime $p$ (including $\Theta_\angle(2)>3.465$).
 - Standardized $k$-sunflower notation to $\mathrm{SF}_k$ (so 3-sunflowers are $\mathrm{SF_3}$) across the documentation, reformatted [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md), and updated all cross-references.
 - Split $K_4^{(3)}$ into its own problem page ([problems/k4.md](problems/k4.md)) separate from general $K_n^{(3)}$ ([problems/complete-hypergraph.md](problems/complete-hypergraph.md)), and cleaned up bound attributions across [CONTENTS.md](CONTENTS.md).
 - Added problem pages for [problems/cyclic3.md](problems/cyclic3.md) ($\mathrm{Cyclic_3}$) and [problems/ordered-maximum.md](problems/ordered-maximum.md) ($O_n$).
