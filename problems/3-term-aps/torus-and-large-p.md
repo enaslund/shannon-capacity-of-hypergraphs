@@ -4,7 +4,7 @@
 
 ## Problem
 
-For an odd integer $m \ge 3$ (in particular an odd prime $p$), let $P_m$ be the **role-ordered** ternary relation $x + z = 2y$ on $\mathbb Z/m\mathbb Z$ with fixed midpoint slot $y$. Write $\Theta(P_m) = \lim_{n \to \infty} r_3((\mathbb Z/m\mathbb Z)^n)^{1/n}$ ([`Shannon.cyclic_rate`](../../formalizations/torus-and-large-p-3ap/Challenge.lean#L277)).
+For an odd integer $m \ge 3$ (in particular an odd prime $p$), let $P_m$ be the **ordered capacity 3-graph** on $\mathbb Z/m\mathbb Z$ whose edges are the non-diagonal triples $(x, y, z)$ with $x + z = 2y$ (keeping the midpoint slot $y$ fixed across coordinates). Write $\Theta(P_m) = \lim_{n \to \infty} r_3((\mathbb Z/m\mathbb Z)^n)^{1/n}$ ([`Shannon.cyclic_rate`](../../formalizations/torus-and-large-p-3ap/Challenge.lean#L277)).
 
 The central asymptotic quantity is the normalized exponential growth rate as $p \to \infty$:
 

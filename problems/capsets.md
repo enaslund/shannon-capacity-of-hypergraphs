@@ -6,7 +6,7 @@
 
 A **capset** in $\mathbb F_3^n$ is a subset containing no three distinct collinear points—equivalently, no nonconstant solution to $x + y + z = 0$ (or $x + z = 2y$).
 
-As a symmetric ternary hypergraph $C_3$ on $\mathbb F_3$, a triple $(a, b, c)$ is weak if $a + b + c = 0$. The Shannon capacity $\Theta(C_3) = \sup_{n \ge 1} \alpha(C_3^n)^{1/n} = \lim_{n \to \infty} r_3(\mathbb F_3^n)^{1/n}$ is the exponential growth rate of the largest capset in $\mathbb F_3^n$.
+As a symmetric capacity 3-graph $C_3 = (\mathbb F_3, \mathrm{Sym}(0, 1, 2))$, the edges are the non-diagonal triples $(a, b, c)$ with $a + b + c = 0$. Independent sets in the strong power $C_3^{\boxtimes n}$ are precisely capsets in $\mathbb F_3^n$, and the Shannon capacity $\Theta(C_3) = \sup_{n \ge 1} \alpha(C_3^{\boxtimes n})^{1/n} = \lim_{n \to \infty} r_3(\mathbb F_3^n)^{1/n}$ is the exponential growth rate of the largest capset in $\mathbb F_3^n$.
 
 ## Current bounds
 

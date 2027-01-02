@@ -4,10 +4,9 @@
 
 ## Problem
 
-For an integer $k \ge 1$, the **admissible hypergraph** $A_k$ has alphabet $\lbrace 0, 1, \dots, k \rbrace$. A triple $(a, b, c)$ is weak if:
-- all three entries are equal ($a = b = c$),
-- all three entries are nonzero ($a, b, c \ne 0$), or
-- one entry is $0$ and the other two entries agree (permutations of $`(0, i, i)`$).
+For an integer $k \ge 1$, the **admissible hypergraph** $A_k$ is the symmetric capacity 3-graph on vertex set $\lbrace 0, 1, \dots, k \rbrace$ whose edge set is the $S_3$-symmetrization of the ordered patterns:
+- one $0$ together with two equal positive symbols: $(0, a, a)$ ($1 \le a \le k$), and
+- non-diagonal triples of positive symbols: $(a, b, c)$ ($1 \le a, b, c \le k$, not all equal).
 
 For $k = 2$, independent sets in powers of $A_2$ are the **admissible sets** used in Edel's extended product construction for capsets: their zero-support sets form an antichain, and every triple of distinct words has a coordinate matching $(0, 0, 1)$, $(0, 0, 2)$, or $(0, 1, 2)$ up to permutation.
 
@@ -22,7 +21,7 @@ For $k = 2$, independent sets in powers of $A_2$ are the **admissible sets** use
 
 ### How the bounds are proved
 
-For every $k \ge 1$, the zero-positions of a word uniquely determine it in an $A_k$-code (two distinct words with identical zero-support form a weak triple $(u, u, v)$ in every coordinate), giving the immediate upper bound $\Theta(A_k) \le 2$. For $k \ge 3$, an iterated square recursion $F(2m, p) \ge F(m, p^2) F(m, 2p/(1 + p))$ drives the weighted lower bound all the way to $2$, proving $\Theta(A_k) = 2$ in [`Shannon.admissible`](../formalizations/2026-12-28-capset-sunflower-bound/Challenge.lean#L68).
+For every $k \ge 1$, the zero-positions of a word uniquely determine it in an independent set of $A_k^{\boxtimes n}$ (two distinct words with identical zero-support differ only at positive coordinates, forming an edge $(u, u, v)$ of $A_k^{\boxtimes n}$), giving the immediate upper bound $\Theta(A_k) \le 2$. For $k \ge 3$, an iterated square recursion $F(2m, p) \ge F(m, p^2) F(m, 2p/(1 + p))$ drives the weighted lower bound all the way to $2$, proving $\Theta(A_k) = 2$ in [`Shannon.admissible`](../formalizations/2026-12-28-capset-sunflower-bound/Challenge.lean#L68).
 
 For $A_2$, an elementary two-coordinate square gives $\Theta(A_2)^2 \ge 2 + \sqrt{2}$ ($\Theta(A_2) \ge \sqrt{2 + \sqrt{2}} \approx 1.84776$). The Lean 4 bound `> 1.929389206...` in [2026-12-28-capset-sunflower-bound](../formalizations/2026-12-28-capset-sunflower-bound/README.md) stacks quotient recursions with parity classes, marked letters, and a rational dual certificate.
 

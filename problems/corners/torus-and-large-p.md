@@ -4,7 +4,7 @@
 
 ## Problem
 
-For an abelian group $G$, a **corner** in $G \times G$ is a triple $(x, y), (x + h, y), (x, y + h)$ with $h \ne 0$. For a prime $p$, let $r(p, n) = r_\angle(\mathbb F_p^n)$ be the maximum size of a corner-free subset of $\mathbb F_p^n \times \mathbb F_p^n$. As a **role-ordered** ternary relation on $\mathbb F_p \times \mathbb F_p$ (allowing $h = 0$), its [Shannon capacity](../../formalizations/corners-torus-and-large-p/Challenge.lean#L41-L42) is
+For an abelian group $G$, a **corner** in $G \times G$ is a triple $(x, y), (x + h, y), (x, y + h)$ with $h \ne 0$. For a prime $p$, let $r(p, n) = r_\angle(\mathbb F_p^n)$ be the maximum size of a corner-free subset of $\mathbb F_p^n \times \mathbb F_p^n$. Viewing corners as an **ordered capacity 3-graph** on $\mathbb F_p \times \mathbb F_p$ (with edges $((x, y), (x + h, y), (x, y + h))$ for $h \ne 0$), its [Shannon capacity](../../formalizations/corners-torus-and-large-p/Challenge.lean#L41-L42) is
 
 $$
 \Theta_\angle(p) = \Theta(\mathrm{Corners_p}) = \lim_{n \to \infty} r(p, n)^{1/n} = \sup_{n \ge 1} r(p, n)^{1/n},

@@ -4,13 +4,13 @@
 
 ## Problem
 
-The **capflower** hypergraph $CF$ is the symmetric ternary hypergraph on $\mathbb F_3 = \lbrace 0, 1, 2 \rbrace$ whose weak triples satisfy
+The **capflower** hypergraph $CF$ is the symmetric capacity 3-graph on vertex set $\mathbb F_3 = \lbrace 0, 1, 2 \rbrace$ whose edge set is the $S_3$-symmetrization of the patterns
 
 $$
-a + b + c \ne 2 \pmod{3}
+(0, 1, 2), \qquad (0, 0, 1), \qquad (1, 1, 2), \qquad (2, 2, 0).
 $$
 
-(equivalently, $a + b + c \in \lbrace 0, 1 \rbrace$). Its weak triples consist of the diagonals, the permutations of $(0, 1, 2)$ (the capset orbit), and the permutations of $(0, 0, 1)$, $(1, 1, 2)$, and $(2, 2, 0)$ (one cyclic family of sunflower-type degenerate orbits).
+Equivalently, its edges are the non-diagonal triples satisfying $a + b + c \ne 2 \pmod{3}$ (i.e., $a + b + c \in \lbrace 0, 1 \rbrace$): the capset orbit together with one cyclic family of sunflower-type partially degenerate edge orbits.
 
 $CF$ was introduced in this project (Dec 2026) as a minimal self-similar hybrid of $C_3$ and $\mathrm{SF_3}$: it lifts into $C_3^2$ via a parabolic block lift and recurses onto itself inside $CF^4$.
 

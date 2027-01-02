@@ -19,7 +19,7 @@ The Erdős–Rado 3-sunflower constant equals $\sqrt{10}$; that is, $c_3 = \sup_
 
 ### Conjecture 1.3: Asymptotics of k-sunflowers
 
-Let $\mathrm{SF}_k$ denote the $k$-sunflower $k$-uniform hypergraph on $\lbrace 0, 1 \rbrace$, whose weak $k$-tuples have sum in $\lbrace 0, 1, k \rbrace$. Then
+Let $\mathrm{SF}_k$ denote the $k$-sunflower capacity $k$-graph on $\lbrace 0, 1 \rbrace$, whose edge set is $\mathrm{Sym}(1, 0, \dots, 0)$ (the $k$-tuples of sum $1$). Then
 
 $$\Theta(\mathrm{SF}_k) = 2 - \frac{1}{k} + o\left(\frac{1}{k}\right) \qquad \text{as } k \to \infty.$$
 
@@ -79,7 +79,7 @@ $$
 
 ### Conjecture 2.5: Seva Lev binary-difference 3-APs
 
-$\Theta(L_3) < 3$, where $L_3$ is the role-ordered ternary relation on $\mathbb F_3$ with the six weak triples $\lbrace (0,0,0), (1,1,1), (2,2,2), (0,1,2), (1,2,0), (2,0,1) \rbrace$ (forbidding $x, x + d, x + 2d$ with $d \in \lbrace 0, 1 \rbrace^n \setminus \lbrace 0 \rbrace$, a boundary case where slice rank gives only the trivial bound $3$; [seva-lev-f3.md](problems/3-term-aps/seva-lev-f3.md)).
+$\Theta(L_3) < 3$, where $L_3$ is the ordered capacity 3-graph on $\mathbb F_3$ with the three edges $\lbrace (0, 1, 2), (1, 2, 0), (2, 0, 1) \rbrace$ (forbidding $x, x + d, x + 2d$ with $d \in \lbrace 0, 1 \rbrace^n \setminus \lbrace 0 \rbrace$, a boundary case where slice rank gives only the trivial bound $3$; [seva-lev-f3.md](problems/3-term-aps/seva-lev-f3.md)).
 
 ### Conjecture 2.6: Monotonicity in odd primes
 

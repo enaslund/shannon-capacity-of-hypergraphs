@@ -4,9 +4,7 @@
 
 ## Problem
 
-For $n \ge 3$, the **complete 3-uniform hypergraph** $K_n^{(3)}$ on alphabet $\lbrace 1, \dots, n \rbrace$ has weak triples consisting of:
-- constant (diagonal) triples $(a, a, a)$, and
-- triples $(a, b, c)$ with all three entries pairwise distinct.
+For $n \ge 3$, the **complete 3-uniform hypergraph** $K_n^{(3)}$ is the symmetric capacity 3-graph on $\lbrace 1, \dots, n \rbrace$ whose edges are all triples $(a, b, c)$ with pairwise distinct entries (so its reflexive closure $E^\bullet(K_n^{(3)})$ consists of the totally diagonal triples and the all-distinct triples).
 
 Equivalently, a code in $(K_n^{(3)})^d$ is a set of words over $\lbrace 1, \dots, n \rbrace$ in which every triple of distinct words has at least one coordinate with **exactly two** equal letters—equivalently, a 3-sunflower-free family of $d$-element transversal sets in $[d] \times [n]$. Write $k_n = \Theta(K_n^{(3)}) = \sup_{d \ge 1} \alpha_d(n)^{1/d}$.
 

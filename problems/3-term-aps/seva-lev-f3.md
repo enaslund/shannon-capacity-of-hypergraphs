@@ -12,13 +12,13 @@ $$
 
 By Cartesian products and Fekete's lemma, the asymptotic growth rate $\Theta(L_3) = \lim_{n \to \infty} r_{L_3}(n)^{1/n} = \sup_{n \ge 1} r_{L_3}(n)^{1/n}$ exists.
 
-As a **role-ordered** ternary relation $L_3$ on $\mathbb F_3$, the six weak triples are the three diagonals and the three positively oriented cyclic progressions:
+As an **ordered capacity 3-graph** $L_3$ on $\mathbb F_3$, the edge set consists of the three positively oriented cyclic progressions:
 
 $$
-L_3 = \lbrace (0, 0, 0),\quad (1, 1, 1),\quad (2, 2, 2),\quad (0, 1, 2),\quad (1, 2, 0),\quad (2, 0, 1) \rbrace.
+E(L_3) = \lbrace (0, 1, 2),\quad (1, 2, 0),\quad (2, 0, 1) \rbrace
 $$
 
-Keeping the roles fixed across coordinates is essential: allowing coordinatewise reversal collapses $L_3$ to the symmetric capset hypergraph $C_3$. The problem was raised by Vsevolod (Seva) Lev and recorded as the first question of Ben Green's *100 Open Problems* (Problem 17).
+(so its reflexive closure $E^\bullet(L_3) = E(L_3) \cup \Delta_{\mathbb F_3}$ has six triples). Keeping the coordinate order fixed in the strong product is essential: symmetrizing $E(L_3)$ collapses $L_3$ to the capset hypergraph $C_3$. The problem was raised by Vsevolod (Seva) Lev and recorded as the first question of Ben Green's *100 Open Problems* (Problem 17).
 
 ## Current bounds
 
@@ -35,7 +35,7 @@ Mapping each pair of coordinates $(a, b) \in \mathbb F_3^2$ to its sum $a + b$ s
 
 The stronger transfer $\Theta(L_3)^8 \ge 7 \cdot 3^3\thinspace\Theta(C_3)^3 = 189\thinspace\Theta(C_3)^3$ (`2027-01-01-seva-lev`, strictly beating $\sqrt{3\thinspace\Theta(C_3)}$ whenever $\Theta(C_3) < 7/3$) splits each 8-trit block into $(a, b) \in (\mathbb F_3^4)^2$ via two linear maps $A(a, b) = (\sum a_j, \sum b_j) \in \mathbb F_3^2$ and $B(a, b) = p(a) + p(b) \in \mathbb F_3^3$, where $p(a) = (a_4 - a_1, a_4 - a_2, a_4 - a_3)$. Any nonzero binary vector with $A(d) = 0$ maps under $B$ into $D = \pm(\lbrace 0, 1 \rbrace^3 \setminus \lbrace 0 \rbrace)$. Deleting two points from $\mathbb F_3^2$ leaves a 21-point set $S \subset \mathbb F_3^3$ with a balanced 3-coloring in which every line in $S$ with direction in $D$ sees all three colors. Constraining $A$-blocks to a capset in $\mathbb F_3^{2N}$ and $B$-colors to a capset in $\mathbb F_3^N$ gives $r_{L_3}(8N) \ge 189^N r_3(\mathbb F_3^{2N})\thinspace r_3(\mathbb F_3^N)$.
 
-On the upper side, slice rank alone cannot yield an exponential saving below $3^n$: the uniform distribution on the six weak triples has uniform marginals on $\mathbb F_3$ (equivalently, the support is tight under the injective role labellings $\alpha = (0, 1, 3)$, $\beta = (0, 2, -1)$, $\gamma = (0, -3, -2)$, which sum to zero on every weak triple), so the asymptotic slice rank is $3$.
+On the upper side, slice rank alone cannot yield an exponential saving below $3^n$: the uniform distribution on the six triples of the reflexive closure $E^\bullet(L_3) = E(L_3) \cup \Delta_{\mathbb F_3}$ has uniform marginals on $\mathbb F_3$ (equivalently, the support is tight under the injective role labellings $\alpha = (0, 1, 3)$, $\beta = (0, 2, -1)$, $\gamma = (0, -3, -2)$, which sum to zero on every triple in $`E^\bullet(L_3)`$), so the asymptotic slice rank is $3$.
 
 ### Connections and transfers
 

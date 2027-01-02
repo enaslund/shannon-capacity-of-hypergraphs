@@ -1,70 +1,70 @@
 # Contents
 
-This catalogue maps each hypergraph Shannon capacity problem to its overview page in [`problems/`](problems/) and to the Lean 4 formalizations in [`formalizations/`](formalizations/). Because coupled quotient-recursion constructions often bound several hypergraphs in one valuation, a single formalization bundle can cover multiple problems, and a single problem can link to multiple bundles.
+This catalogue maps each hypergraph Shannon capacity problem to its overview page in [`problems/`](problems/) and to the Lean 4 formalizations in [`formalizations/`](formalizations/). Following the conventions of our capacity-hypergraph framework, a **capacity $r$-graph** $H = (V, E)$ has edge set $E \subseteq V^r \setminus \Delta_V$ (excluding totally diagonal tuples while allowing partially degenerate edges); in the strong product $H^{\boxtimes n}$, a non-diagonal $r$-tuple of words is an edge iff every coordinate lies in the reflexive closure $E^\bullet(H) = E \cup \Delta_V$. Because coupled quotient-recursion constructions often bound several hypergraphs in one valuation, a single formalization bundle can cover multiple problems, and a single problem can link to multiple bundles.
 
 ---
 
-## Symmetric hypergraphs
+## Symmetric capacity hypergraphs
 
-| Problem | Weak triples | Lower bound | Upper bound | Formalization(s) | Updated |
+| Problem | Edges ($E \subseteq V^3 \setminus \Delta_V$) | Lower bound | Upper bound | Formalization(s) | Updated |
 |---|---|---|---|---|---|
-| [**Capsets**](problems/capsets.md) ($C_3$) | $a + b + c = 0$ in $\mathbb F_3$ | > 2.24540232 (this work) | < 2.755104614 (Ellenberg–Gijswijt 2017) | [capset-sunflower](formalizations/capset-sunflower/), [2026-12-28](formalizations/2026-12-28-capset-sunflower-bound/), [complete-graph](formalizations/complete-graph/) | 2027-01-01 |
-| [**Sunflowers**](problems/sunflowers.md) ($\mathrm{SF_3}$) | $a + b + c \ne 2$ in $\lbrace 0, 1 \rbrace$ | > 1.58629136 (this work) | < 1.850449507 (Della Fiore 2026) | [capset-sunflower](formalizations/capset-sunflower/), [2026-12-28](formalizations/2026-12-28-capset-sunflower-bound/) | 2027-01-01 |
-| [**Admissible sets**](problems/admissible.md) ($A_2, A_k$) | diagonal, all nonzero, or $(0, i, i)$ | $A_2 > 1.9293892$, $A_{k \ge 3} = 2$ (this work) | ≤ 2 (trivial) | [2026-12-28](formalizations/2026-12-28-capset-sunflower-bound/) | 2027-01-01 |
-| [**Complete 3-uniform on 4 vertices**](problems/k4.md) ($K_4^{(3)}$) | constant or all distinct | > 2.441271042380505 (this work) | < 3.494075659390222 (this work) | [complete-graph](formalizations/complete-graph/) | 2027-01-01 |
-| [**Complete 3-uniform**](problems/complete-hypergraph.md) ($K_n^{(3)}$, general $n$) | constant or all distinct | $c_3 \ge \sqrt{10}$ (Abbott–Hanson–Sauer 1972); finite-$`n`$ envelope (this work) | $< (41.9847n - 0.1)^{1/3}$ (this work); $c_3 < \infty$ (OpenAI 2026) | [complete-graph](formalizations/complete-graph/) | 2027-01-01 |
-| [**Ordered unique-maximum**](problems/ordered-maximum.md) ($O_n$) | constant or unique max | $O_2 = \mathrm{SF_3}$, $O_3 > 1.9300289$, $\lim_n o_n = c_3$ (this work) | $O_3 < 2.683447$ (Costa–Della Fiore 2026); $o_n \le k_n$ | [complete-graph](formalizations/complete-graph/) | 2027-01-01 |
-| [**Capflower**](problems/capflower.md) ($CF$) | $a + b + c \ne 2$ in $\mathbb F_3$ | > 1.609310288 (this work) | ≤ 1.889881575 (this work) | [capflower](formalizations/capflower/) | 2027-01-01 |
-| [**Cyclic3**](problems/cyclic3.md) ($\mathrm{Cyclic_3}$) | diagonal or $a + b + c \equiv 1$ in $\mathbb F_3$ | ≥ 1.7320508 ($\sqrt{3}$, elementary) | ≤ 2 (Calderbank et al. 1993; Blokhuis 1993) | [capflower](formalizations/capflower/) | 2027-01-01 |
+| [**Capsets**](problems/capsets.md) ($C_3$) | $\mathrm{Sym}(0, 1, 2)$ ($a + b + c = 0$ in $\mathbb F_3$, non-diagonal) | > 2.24540232 (this work) | < 2.755104614 ([Ellenberg–Gijswijt 2017][eg17]) | [capset-sunflower](formalizations/capset-sunflower/), [2026-12-28](formalizations/2026-12-28-capset-sunflower-bound/), [complete-graph](formalizations/complete-graph/) | 2027-01-01 |
+| [**Sunflowers**](problems/sunflowers.md) ($\mathrm{SF_3}$) | $\mathrm{Sym}(1, 0, 0)$ ($a + b + c = 1$ in $\lbrace 0, 1 \rbrace$) | > 1.58629136 (this work) | < 1.850449507 ([Della Fiore 2026][df26]) | [capset-sunflower](formalizations/capset-sunflower/), [2026-12-28](formalizations/2026-12-28-capset-sunflower-bound/) | 2027-01-01 |
+| [**Admissible sets**](problems/admissible.md) ($A_2, A_k$) | $\mathrm{Sym}(0, a, a)$ or non-diagonal positive $(a, b, c)$ | $A_2 > 1.9293892$, $A_{k \ge 3} = 2$ (this work) | ≤ 2 (trivial) | [2026-12-28](formalizations/2026-12-28-capset-sunflower-bound/) | 2027-01-01 |
+| [**Complete 3-uniform on 4 vertices**](problems/k4.md) ($K_4^{(3)}$) | all three entries pairwise distinct | > 2.441271042380505 (this work) | < 3.494075659390222 (this work) | [complete-graph](formalizations/complete-graph/) | 2027-01-01 |
+| [**Complete 3-uniform**](problems/complete-hypergraph.md) ($K_n^{(3)}$, general $n$) | all three entries pairwise distinct | $c_3 \ge \sqrt{10}$ ([Abbott–Hanson–Sauer 1972][ahs72]); finite-$`n`$ envelope (this work) | $< (41.9847n - 0.1)^{1/3}$ (this work); $c_3 < \infty$ ([OpenAI 2026][openai26]) | [complete-graph](formalizations/complete-graph/) | 2027-01-01 |
+| [**Ordered unique-maximum**](problems/ordered-maximum.md) ($O_n$) | unique maximum (one strictly largest entry) | $O_2 = \mathrm{SF_3}$, $O_3 > 1.9300289$, $\lim_n o_n = c_3$ (this work) | $O_3 < 2.683447$ ([Costa–Della Fiore 2026][cdf26]); $o_n \le k_n$ | [complete-graph](formalizations/complete-graph/) | 2027-01-01 |
+| [**Capflower**](problems/capflower.md) ($CF$) | $\mathrm{Sym}$ of $(0, 1, 2), (0, 0, 1), (1, 1, 2), (2, 2, 0)$ | > 1.609310288 (this work) | ≤ 1.889881575 (this work) | [capflower](formalizations/capflower/) | 2027-01-01 |
+| [**Cyclic3**](problems/cyclic3.md) ($\mathrm{Cyclic_3}$) | $\mathrm{Sym}$ of $(0, 0, 1), (1, 1, 2), (2, 2, 0)$ ($a + b + c \equiv 1$ in $\mathbb F_3$) | ≥ 1.7320508 ($\sqrt{3}$, elementary) | ≤ 2 ([Calderbank et al. 1993][cfgls93]; [Blokhuis 1993][blok93]) | [capflower](formalizations/capflower/) | 2027-01-01 |
 
 ---
 
-## Corners (role-ordered)
+## Corners (ordered capacity 3-graphs)
 
-Role-ordered ternary relation on $G \times G$ excluding nontrivial $(x, y), (x + d, y), (x, y + d)$.
+Ordered capacity 3-graph on $G \times G$ with edges $((x, y), (x + d, y), (x, y + d))$ for $d \ne 0$.
 
 | Problem | Lower bound | Upper bound | Formalization(s) | Updated |
 |---|---|---|---|---|
-| [**Corners**](problems/corners/f2.md) in $\mathbb F_2^n \times \mathbb F_2^n$ | > 3.53915 (this work) | ≤ 4 ($o(4^n)$: Jaber et al. 2025) | [f2-corners](formalizations/f2-corners/) | 2027-01-01 |
-| [**Corners**](problems/corners/f3.md) in $\mathbb F_3^n \times \mathbb F_3^n$ | > 7.7945850428046 (this work) | ≤ 9 ($o(9^n)$: Jaber et al. 2025) | [f3-corners](formalizations/f3-corners/) | 2027-01-01 |
-| [**Torus & large-p corners**](problems/corners/torus-and-large-p.md) ($\mathbb T^d$, $\mathrm{Corners_p}$) | $c_{\mathbb T,\angle}\ge\sqrt{3}/2$, $\Theta_\angle(p)>(\sqrt{3}/2)p^2$ for every prime (this work) | $c_{\mathbb T,\angle}\le 1$, $\Theta_\angle(p)\le p^2$ ($o(p^{2n})$: Jaber et al. 2025) | [corners-torus-and-large-p](formalizations/corners-torus-and-large-p/) | 2027-01-01 |
+| [**Corners**](problems/corners/f2.md) in $\mathbb F_2^n \times \mathbb F_2^n$ | > 3.53915 (this work) | ≤ 4 ($o(4^n)$: [Jaber et al. 2025][jllos25]) | [f2-corners](formalizations/f2-corners/) | 2027-01-01 |
+| [**Corners**](problems/corners/f3.md) in $\mathbb F_3^n \times \mathbb F_3^n$ | > 7.7945850428046 (this work) | ≤ 9 ($o(9^n)$: [Jaber et al. 2025][jllos25]) | [f3-corners](formalizations/f3-corners/) | 2027-01-01 |
+| [**Torus & large-p corners**](problems/corners/torus-and-large-p.md) ($\mathbb T^d$, $\mathrm{Corners_p}$) | $c_{\mathbb T,\angle}\ge\sqrt{3}/2$, $\Theta_\angle(p)>(\sqrt{3}/2)p^2$ for every prime (this work) | $c_{\mathbb T,\angle}\le 1$, $\Theta_\angle(p)\le p^2$ ($o(p^{2n})$: [Jaber et al. 2025][jllos25]) | [corners-torus-and-large-p](formalizations/corners-torus-and-large-p/) | 2027-01-01 |
 
 ---
 
-## 3-term arithmetic progressions (role-ordered)
+## 3-term arithmetic progressions (ordered capacity 3-graphs)
 
-Role-ordered ternary relation $x + z = 2y$ on $\mathbb{Z}/m\mathbb{Z}$ with fixed midpoint role $y$ (forbidding distinct endpoints $x \ne z$ for even $m$, and nonconstant triples for odd $m$; for $p = 3$, this reduces to [capsets.md](problems/capsets.md)).
+Ordered capacity 3-graph on $\mathbb{Z}/m\mathbb{Z}$ with edges $(x, y, z)$ satisfying $x + z = 2y$ (non-diagonal for odd $m$, and with $x \ne z$ for even $m$; for $p = 3$, this reduces to [capsets.md](problems/capsets.md)).
 
 | Problem | Lower bound | Upper bound | Formalization(s) | Updated |
 |---|---|---|---|---|
-| [**3-APs**](problems/3-term-aps/z4.md) in $(\mathbb{Z}/4\mathbb{Z})^n$ ($P_{4,3}$) | > 3.0278865169 (this work) | < 3.610718614 (Croot–Lev–Pach 2017) | [z4-3ap](formalizations/z4-3ap/) | 2027-01-01 |
-| [**3-APs**](problems/3-term-aps/f5.md) in $\mathbb F_5^n$ ($P_{5,3}$) | > 3.3414732762 (this work) | < 4.461577766 (Ellenberg–Gijswijt 2017) | [f5-3ap](formalizations/f5-3ap/) | 2027-01-01 |
-| [**3-APs**](problems/3-term-aps/f7.md) in $\mathbb F_7^n$ ($P_{7,3}$) | > 4.4552977662 (this work) | < 6.156204864 (Ellenberg–Gijswijt 2017) | [f7-3ap](formalizations/f7-3ap/) | 2027-01-01 |
-| [**3-APs**](problems/3-term-aps/f11.md) in $\mathbb F_{11}^n$ ($P_{11,3}$) | > 6.7219410381 (this work) | < 9.533685393 (Ellenberg–Gijswijt 2017) | [f11-3ap](formalizations/f11-3ap/) | 2027-01-01 |
-| [**Seva Lev 3-APs**](problems/3-term-aps/seva-lev-f3.md) ($`\{0, 1\}`$-diff. in $\mathbb F_3^n$, $L_3$) | > 2.6079126 (this work) | ≤ 3 ($o(3^n)$: Furstenberg–Katznelson 1991) | — | 2027-01-01 |
-| [**Torus & large-p 3-APs**](problems/3-term-aps/torus-and-large-p.md) ($\mathbb T^d$, $P_m$) | $\Theta(P_m) > 0.584400\thinspace m$, $c_{\mathbb T} > 0.583100$ (this work) | $\limsup_{p \to \infty} \Theta(P_p)/p \le 0.8414343724$ (Ellenberg–Gijswijt 2017; Blasiak et al. 2017) | [torus-and-large-p-3ap](formalizations/torus-and-large-p-3ap/) | 2027-01-02 |
+| [**3-APs**](problems/3-term-aps/z4.md) in $(\mathbb{Z}/4\mathbb{Z})^n$ ($P_{4,3}$) | > 3.0278865169 (this work) | < 3.610718614 ([Croot–Lev–Pach 2017][clp17]) | [z4-3ap](formalizations/z4-3ap/) | 2027-01-01 |
+| [**3-APs**](problems/3-term-aps/f5.md) in $\mathbb F_5^n$ ($P_{5,3}$) | > 3.3414732762 (this work) | < 4.461577766 ([Ellenberg–Gijswijt 2017][eg17]) | [f5-3ap](formalizations/f5-3ap/) | 2027-01-01 |
+| [**3-APs**](problems/3-term-aps/f7.md) in $\mathbb F_7^n$ ($P_{7,3}$) | > 4.4552977662 (this work) | < 6.156204864 ([Ellenberg–Gijswijt 2017][eg17]) | [f7-3ap](formalizations/f7-3ap/) | 2027-01-01 |
+| [**3-APs**](problems/3-term-aps/f11.md) in $\mathbb F_{11}^n$ ($P_{11,3}$) | > 6.7219410381 (this work) | < 9.533685393 ([Ellenberg–Gijswijt 2017][eg17]) | [f11-3ap](formalizations/f11-3ap/) | 2027-01-01 |
+| [**Seva Lev 3-APs**](problems/3-term-aps/seva-lev-f3.md) ($`\{0, 1\}`$-diff. in $\mathbb F_3^n$, $L_3$) | > 2.6079126 (this work) | ≤ 3 ($o(3^n)$: [Furstenberg–Katznelson 1991][fk91]) | — | 2027-01-01 |
+| [**Torus & large-p 3-APs**](problems/3-term-aps/torus-and-large-p.md) ($\mathbb T^d$, $P_m$) | $\Theta(P_m) > 0.584400\thinspace m$, $c_{\mathbb T} > 0.583100$ (this work) | $\limsup_{p \to \infty} \Theta(P_p)/p \le 0.8414343724$ ([Ellenberg–Gijswijt 2017][eg17]; [Blasiak et al. 2017][bccgnsu17]) | [torus-and-large-p-3ap](formalizations/torus-and-large-p-3ap/) | 2027-01-02 |
 
 ---
 
-## 4-term arithmetic progressions (role-ordered)
+## 4-term arithmetic progressions (ordered capacity 4-graphs)
 
-Role-ordered 4-ary relation $P_{p,4} = \lbrace (a, a + d, a + 2d, a + 3d) : a, d \in \mathbb F_p \rbrace$ for primes $p \ge 5$.
+Ordered capacity 4-graph $P_{p,4}$ on $\mathbb F_p$ with edges $\lbrace (a, a + d, a + 2d, a + 3d) : a \in \mathbb F_p, d \ne 0 \rbrace$ for primes $p \ge 5$.
 
 | Problem | Lower bound | Upper bound | Formalization(s) | Updated |
 |---|---|---|---|---|
-| [**4-APs**](problems/4-term-aps/f5.md) in $\mathbb F_5^n$ ($P_{5,4}$) | > 3.8487917777 (this work) | ≤ 5 ($O(5^n / n^c)$: Green–Tao 2009) | [f5-4ap](formalizations/f5-4ap/) | 2027-01-02 |
-| [**4-APs**](problems/4-term-aps/f7.md) in $\mathbb F_7^n$ ($P_{7,4}$) | > 5.1582062477 (this work) | ≤ 7 ($O(7^n / n^c)$: Green–Tao 2009) | [f7-4ap](formalizations/f7-4ap/) | 2027-01-02 |
+| [**4-APs**](problems/4-term-aps/f5.md) in $\mathbb F_5^n$ ($P_{5,4}$) | > 3.8487917777 (this work) | ≤ 5 ($O(5^n / n^c)$: [Green–Tao 2009][gt09]) | [f5-4ap](formalizations/f5-4ap/) | 2027-01-02 |
+| [**4-APs**](problems/4-term-aps/f7.md) in $\mathbb F_7^n$ ($P_{7,4}$) | > 5.1582062477 (this work) | ≤ 7 ($O(7^n / n^c)$: [Green–Tao 2009][gt09]) | [f7-4ap](formalizations/f7-4ap/) | 2027-01-02 |
 
 ---
 
-## 5-term arithmetic progressions (role-ordered)
+## 5-term arithmetic progressions (ordered capacity 5-graphs)
 
-Role-ordered 5-ary relation $`P_{p,5} = \{(a + id)_{i=0}^4 : a, d \in \mathbb F_p\}`$ for primes $p \ge 5$ (for $p = 5$, avoiding $P_{5,5}$ coincides with line-free sets in $\mathbb F_5^n$).
+Ordered capacity 5-graph $P_{p,5}$ on $\mathbb F_p$ with edges $`\{(a + id)_{i=0}^4 : a \in \mathbb F_p, d \ne 0\}`$ for primes $p \ge 5$ (for $p = 5$, independent sets in $P_{5,5}^{\boxtimes n}$ coincide with line-free sets in $\mathbb F_5^n$).
 
 | Problem | Lower bound | Upper bound | Formalization(s) | Updated |
 |---|---|---|---|---|
-| [**5-APs (lines)**](problems/5-term-aps/f5.md) in $\mathbb F_5^n$ ($P_{5,5}$) | > 4.3633294466 (this work) | ≤ 5 ($o(5^n)$: Szemerédi 1975; quantitative $U^4$: Milićević 2024) | [f5-5ap](formalizations/f5-5ap/) | 2027-01-02 |
-| [**5-APs**](problems/5-term-aps/f7.md) in $\mathbb F_7^n$ ($P_{7,5}$) | > 5.7672411121 (this work) | ≤ 7 ($o(7^n)$: Szemerédi 1975; quantitative $U^4$: Milićević 2024) | [f7-5ap](formalizations/f7-5ap/) | 2027-01-02 |
+| [**5-APs (lines)**](problems/5-term-aps/f5.md) in $\mathbb F_5^n$ ($P_{5,5}$) | > 4.3633294466 (this work) | ≤ 5 ($o(5^n)$: [Szemerédi 1975][sz75]; quantitative $U^4$: [Milićević 2024][mil24]) | [f5-5ap](formalizations/f5-5ap/) | 2027-01-02 |
+| [**5-APs**](problems/5-term-aps/f7.md) in $\mathbb F_7^n$ ($P_{7,5}$) | > 5.7672411121 (this work) | ≤ 7 ($o(7^n)$: [Szemerédi 1975][sz75]; quantitative $U^4$: [Milićević 2024][mil24]) | [f7-5ap](formalizations/f7-5ap/) | 2027-01-02 |
 
 ---
 
@@ -101,3 +101,18 @@ Role-ordered 5-ary relation $`P_{p,5} = \{(a + id)_{i=0}^4 : a, d \in \mathbb F_
 | [formalizations/2026-12-28-capset-sunflower-bound/](formalizations/2026-12-28-capset-sunflower-bound/) | `capset_record` (> 2.2453769), `sunflower_record` (> 1.5860541), `capset_transfer`, `admissible_two_record` (> 1.9293892), `admissible` ($\Theta(A_{k \ge 3}) = 2$) | [Capsets](problems/capsets.md), [Sunflowers](problems/sunflowers.md), [Admissible](problems/admissible.md) |
 
 See also [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md), [HISTORY.md](HISTORY.md), and [notes/](notes/).
+
+[ahs72]: https://doi.org/10.1016/0097-3165(72)90103-3
+[sz75]: https://doi.org/10.4064/aa-27-1-199-245
+[fk91]: https://doi.org/10.1007/BF03041066
+[cfgls93]: https://doi.org/10.1023/A:1022424630332
+[blok93]: https://doi.org/10.1023/A:1022455407000
+[gt09]: https://arxiv.org/abs/math/0509560
+[clp17]: https://arxiv.org/abs/1605.01506
+[bccgnsu17]: https://arxiv.org/abs/1605.06702
+[eg17]: https://arxiv.org/abs/1605.09223
+[mil24]: https://arxiv.org/abs/2410.08966
+[jllos25]: https://arxiv.org/abs/2504.07006
+[openai26]: https://github.com/openai/math/tree/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026
+[df26]: https://doi.org/10.5281/zenodo.25411724
+[cdf26]: https://arxiv.org/abs/2612.41326

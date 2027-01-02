@@ -4,11 +4,9 @@
 
 ## Problem
 
-For an integer $n \ge 1$, the **ordered unique-maximum hypergraph** $O_n$ is the symmetric ternary hypergraph on $\lbrace 0, 1, \dots, n - 1 \rbrace$ whose weak triples consist of:
-- constant (diagonal) triples $(x, x, x)$, and
-- triples $(x, y, z)$ with a **unique maximum** (strictly one largest letter among $x, y, z$).
+For an integer $n \ge 1$, the **ordered unique-maximum hypergraph** $O_n$ is the symmetric capacity 3-graph on $\lbrace 0, 1, \dots, n - 1 \rbrace$ whose edges are the triples $(x, y, z)$ with a **unique maximum** (strictly one largest letter among $x, y, z$, so $E^\bullet(O_n)$ consists of the totally diagonal triples and the unique-maximum triples).
 
-Equivalently, a separating (non-weak) triple has its largest letter appearing **exactly twice** (for $n = 3$, the separating triples are all permutations of `011`, `022`, and `122`). Write $o_n = \Theta(O_n) = \sup_{d \ge 1} \alpha_d(O_n)^{1/d}$. At $n = 2$, $O_2$ coincides with the 3-sunflower hypergraph $\mathrm{SF_3}$.
+Equivalently, a non-edge (separating) triple outside the diagonal has its largest letter appearing **exactly twice** (for $n = 3$, the non-edges are all permutations of `011`, `022`, and `122`). Write $o_n = \Theta(O_n) = \sup_{d \ge 1} \alpha_d(O_n)^{1/d}$. At $n = 2$, $O_2$ coincides with the 3-sunflower hypergraph $\mathrm{SF_3}$.
 
 ## Current bounds
 
@@ -24,7 +22,7 @@ All structural theorems below are formalized in [formalizations/complete-graph/]
 
 ### How the bounds are proved
 
-Every weak triple of $K_n^{(3)}$ (constant or all-distinct) has a unique maximum when distinct, giving the immediate inclusion $K_n^{(3)} \subseteq O_n$ and hence $o_n \le k_n$ ([`o_le_k`](../formalizations/complete-graph/CompleteGraph/Challenge.lean#L121)). In the other direction, placing the new largest letter $n$ on the `1`-coordinates of an $\mathrm{SF_3}$-code and substituting an $O_n$-code across the `0`-coordinates gives the weighted transfer
+Every edge of $K_n^{(3)}$ (three pairwise distinct letters) has a unique maximum, giving the edge inclusion $E(K_n^{(3)}) \subseteq E(O_n)$ and hence $o_n \le k_n$ ([`o_le_k`](../formalizations/complete-graph/CompleteGraph/Challenge.lean#L121)). In the other direction, placing the new largest letter $n$ on the `1`-coordinates of an $\mathrm{SF_3}$-code and substituting an $O_n$-code across the `0`-coordinates gives the weighted transfer
 
 $$
 o_{n+1} \ge F(o_n) = \Theta(\mathrm{SF_3}; o_n, 1)

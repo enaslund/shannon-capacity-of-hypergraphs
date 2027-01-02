@@ -4,15 +4,13 @@
 
 ## Problem
 
-The **cyclic sunflower** hypergraph $\mathrm{Cyclic_3}$ is the symmetric ternary hypergraph on $\mathbb F_3 = \lbrace 0, 1, 2 \rbrace$ whose weak triples satisfy
+The **cyclic sunflower** hypergraph $\mathrm{Cyclic_3}$ is the symmetric capacity 3-graph on vertex set $\mathbb F_3 = \lbrace 0, 1, 2 \rbrace$ whose edge set is the $S_3$-symmetrization of the partially degenerate patterns $(0, 0, 1)$, $(1, 1, 2)$, and $(2, 2, 0)$—equivalently, the triples satisfying
 
 $$
-a = b = c \qquad \text{or} \qquad a + b + c \equiv 1 \pmod{3}.
+a + b + c \equiv 1 \pmod{3}.
 $$
 
-Equivalently, its weak triples are the diagonals $(0, 0, 0)$, $(1, 1, 1)$, $(2, 2, 2)$ and all permutations of $(0, 0, 1)$, $(1, 1, 2)$, and $(2, 2, 0)$.
-
-$\mathrm{Cyclic_3}$ is the [capflower](capflower.md) $CF$ with the capset rainbow orbit $(0, 1, 2)$ removed—placing a cyclically oriented copy of the sunflower relation $\mathrm{SF_3}$ on each two-letter pair $\lbrace 0, 1 \rbrace$, $\lbrace 1, 2 \rbrace$, and $\lbrace 2, 0 \rbrace$.
+$\mathrm{Cyclic_3}$ is the [capflower](capflower.md) $CF$ with the capset orbit $\mathrm{Sym}(0, 1, 2)$ removed—placing a cyclically oriented copy of the sunflower hypergraph $\mathrm{SF_3}$ on each two-letter pair $\lbrace 0, 1 \rbrace$, $\lbrace 1, 2 \rbrace$, and $\lbrace 2, 0 \rbrace$.
 
 ## Current bounds
 
@@ -24,7 +22,7 @@ $\mathrm{Cyclic_3}$ is the [capflower](capflower.md) $CF$ with the capset rainbo
 
 ### How the bounds are proved
 
-For the lower bound, exhaustive verification shows $\lbrace 02, 11, 20 \rbrace \subset \mathbb F_3^2$ contains no nonconstant weak triple, giving $\alpha_2(\mathrm{Cyclic_3}) = 3$ and $\Theta(\mathrm{Cyclic_3}) \ge \sqrt{3} \approx 1.732051$ (exact small-dimension maxima are $\alpha_1 = 1$, $\alpha_2 = 3$, $\alpha_3 = 4$).
+For the lower bound, exhaustive verification shows $\lbrace 02, 11, 20 \rbrace \subset \mathbb F_3^2$ contains no edge of $\mathrm{Cyclic_3}^{\boxtimes 2}$, giving $\alpha_2(\mathrm{Cyclic_3}) = 3$ and $\Theta(\mathrm{Cyclic_3}) \ge \sqrt{3} \approx 1.732051$ (exact small-dimension maxima are $\alpha_1 = 1$, $\alpha_2 = 3$, $\alpha_3 = 4$).
 
 For the upper bound, [Capflower/Cycle.lean](../formalizations/capflower/Capflower/Cycle.lean#L135-L167) proves $|\mathcal{C}| \le 2^n$ for every $n \ge 1$ using only the two-word condition $\mathrm{Cyclic_3}(w_j, w_j, w_i)$: indexing rows over $\mathbb F_3$ by subsets $S \subseteq \lbrace 1, \dots, n \rbrace$ via $\prod_{a \in S} w_{i,a}$ and pairing with the dual vectors $\prod_{a \notin S} (1 - w_{j,a})$ produces the identity matrix, matching the directed 3-cycle Sperner capacity bound of Calderbank–Frankl–Graham–Li–Shepp (1993) and Blokhuis (1993).
 
