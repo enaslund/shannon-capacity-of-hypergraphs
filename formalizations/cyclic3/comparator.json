@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Shannon.cyclic3_record",
+    "Shannon.cyclic3_sharpened",
+    "Shannon.cyclic3_growth",
+    "Shannon.large_cyclic3_codes",
+    "Shannon.cyclic3_short_code",
+    "Shannon.cyclic3_sqrt",
+    "Shannon.cyclic3_cube_root",
+    "Shannon.cyclic3_radical",
+    "Shannon.cyclic3_family_card",
+    "Shannon.cyclic3_family_triples",
+    "Shannon.cyclic3_no_transversal",
+    "Shannon.valuation_lemma",
+    "Shannon.three_arm_identity",
+    "Shannon.slope_inequality",
+    "Shannon.arm_support",
+    "Shannon.cyclic3_square_bounds",
+    "Shannon.cyclic3_family_prices",
+    "Shannon.cyclic3_one_bit",
+    "Shannon.cyclic3_recursion"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

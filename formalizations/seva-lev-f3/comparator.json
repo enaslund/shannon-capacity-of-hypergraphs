@@ -1,0 +1,34 @@
+{
+  "challenge_module": "SevaLev.Challenge",
+  "solution_module": "SevaLev.Solution",
+  "theorem_names": [
+    "Shannon.seva_lev_transfer",
+    "Shannon.seva_lev_finite",
+    "Shannon.seva_lev_blocks",
+    "Shannon.seva_lev_pair_transfer",
+    "Shannon.seva_lev_pair_finite",
+    "Shannon.isCode_iff_levFree",
+    "Shannon.seva_lev_growth",
+    "Shannon.seva_lev_sunflower",
+    "Shannon.seva_lev_ten_words",
+    "Shannon.seva_lev_ten_masks",
+    "Shannon.seva_lev_design_words",
+    "Shannon.seva_lev_expanded_design",
+    "Shannon.seva_lev_four_rounds",
+    "Shannon.seva_lev_combined",
+    "Shannon.seva_lev_design_transfer",
+    "Shannon.seva_lev_hill",
+    "Shannon.seva_lev_unconditional",
+    "Shannon.large_seva_lev_free",
+    "Shannon.seva_lev_basic_decimal",
+    "Shannon.seva_lev_ten_decimal",
+    "Shannon.seva_lev_design_short",
+    "Shannon.seva_lev_design_decimal",
+    "Shannon.large_seva_lev_free_of_cap"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

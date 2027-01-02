@@ -1,0 +1,207 @@
+version: v0.4
+
+project:
+  name: Progressions with binary differences over the three-element field
+  description: >-
+    Let L be the exponential growth rate of the largest subset of 𝔽₃ⁿ
+    avoiding progressions x, x+d, x+2d with nonzero d in {0,1}ⁿ. Let C
+    be capset capacity. We prove L⁸ ≥ 189 C³ and L² ≥ 3 C, their finite
+    forms, and a weighted binary sunflower transfer.
+
+    A 112-point cap gives L > 2.58729124. The expanded twelve-point
+    design gives L > 2.60900157 if C ≥ 2.24540232 and L > 2.60900193
+    if C ≥ 2.2454031561.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 11B75]
+
+sources:
+  - title: A lower bound for Seva Lev's problem
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, worktree recursion-web-codex-seva-lev
+      findings/2027-01-01-seva-lev.md
+      SHA-256 21e5be2f3be3ddd5ce7256496e8a95294d8a6a2f264cbcde020dfc1d53ac45c7
+    relationship: formalizes
+    note: >-
+      The block construction, the weighted transfer and the two small
+      families through the section on the twelve-point construction.
+
+  - title: Seva Lev construction
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity
+      data/constructions/2027-01-01-seva-lev/
+    relationship: adapts
+    note: Lean gives the coordinate maps and the coloring by formulas.
+
+  - title: Seva Lev lower bounds and verification scope
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity
+      data/certificates/2027-01-01-seva-lev-independent-audit/REPORT.md
+      SHA-256 0af3696950d6e73ab66281dd80206c5ad65902bf81819ddf3635ff70481a88d5
+    relationship: adapts
+    note: The first three comparisons with decimal thresholds rounded down.
+
+  - title: The six-dimensional Hill cap
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity
+      data/constructions/2026-12-04-planar-hill-caps/verify.py, physical_tail
+      SHA-256 0517cf520886a3db226a8f02234180bb055c3a0f9b8e27ac707f2ddfdc4abe4f
+    relationship: adapts
+    note: The ten masks supply the zero sets for the 80 partially supported vectors.
+
+related_formalizations:
+  - id: enaslund/shannon-capacity-of-hypergraphs@b49ebbf0762b6f4d1c155df7e8f2922316e4bc62
+    relationship: builds-on
+    note: >-
+      Codes.lean adapts definitions and elementary proofs from
+      capset-sunflower's Capacity.lean and CodeGrowth.lean. Masks.lean
+      adapts the union test from FlowerGeomMask.lean. The shorter
+      capset input corresponds to that package's numerical bound.
+  - id: enaslund/shannon-capacity-of-hypergraphs@e4466ae086b167153703c12bb906551f11e25abc
+    relationship: builds-on
+    note: The weighted capacity definition follows capflower's Weighted.lean.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6]
+      framework: Codex
+      tool_setup: >-
+        Python prepared the 187 masks and checked rational parameter
+        choices. Lean proves independence, the weight enumerator and
+        the numerical inequalities using kernel reduction and exact
+        arithmetic. Mathlib is the only direct dependency.
+      prompting_notes: >-
+        Eric Naslund specified the problem, source material, results,
+        verification budget and submission format. Codex developed the
+        proofs, adapted the shared definitions and ran local checks.
+
+status:
+  scope: Finite constructions, growth, capacity transfers and numerical lower bounds.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    The proof cancels the auxiliary binary alphabet by repeated substitution
+    and slicing by the final binary word. Positions 5 and 6 are exchanged in
+    the design to make the six split positions consecutive. The two large
+    capset inputs are hypotheses. The weighted tree calculation in the
+    fourth row of the audit is outside this development.
+
+review:
+  status: self-assessed
+  notes: >-
+    Automated local review includes the build, comparison with the
+    Mathlib-only challenge, independent kernel checks, axiom inspection
+    and a check of the 187 masks against the cyclic construction.
+    A separate import test applied the shorter conditional bound to
+    the existing capset theorem. Placeholders occur only in the challenge.
+
+alignment:
+  namespace: Shannon
+  statements:
+    - source: Eight-coordinate capacity transfer
+      lean: Shannon.seva_lev_transfer
+      module: SevaLev.Solution
+      status: proved
+    - source: Finite eight-coordinate transfer
+      lean: Shannon.seva_lev_finite
+      module: SevaLev.Solution
+      status: proved
+    - source: Encoding two arbitrary caps in eight-coordinate blocks
+      lean: Shannon.seva_lev_blocks
+      module: SevaLev.Solution
+      status: proved
+    - source: Pair-sum capacity transfer
+      lean: Shannon.seva_lev_pair_transfer
+      module: SevaLev.Solution
+      status: proved
+    - source: Finite pair-sum construction
+      lean: Shannon.seva_lev_pair_finite
+      module: SevaLev.Solution
+      status: proved
+    - source: Ordered code formulation of the binary-step condition
+      lean: Shannon.isCode_iff_levFree
+      module: SevaLev.Solution
+      status: proved
+    - source: Growth rate of the extremal sizes
+      lean: Shannon.seva_lev_growth
+      module: SevaLev.Solution
+      status: proved
+    - source: Equation (1) of the findings
+      lean: Shannon.seva_lev_sunflower
+      module: SevaLev.Solution
+      status: proved
+    - source: Ten pairwise intersecting triples on six points
+      lean: Shannon.seva_lev_ten_words
+      module: SevaLev.Solution
+      status: proved
+    - source: Substitution of the ten masks
+      lean: Shannon.seva_lev_ten_masks
+      module: SevaLev.Solution
+      status: proved
+    - source: Expansion of the twelve-point family to 998 words
+      lean: Shannon.seva_lev_design_words
+      module: SevaLev.Solution
+      status: proved
+    - source: Weighted inequality for the expanded design
+      lean: Shannon.seva_lev_expanded_design
+      module: SevaLev.Solution
+      status: proved
+    - source: Four substitutions of the ten masks
+      lean: Shannon.seva_lev_four_rounds
+      module: SevaLev.Solution
+      status: proved
+    - source: Three substitutions followed by the expanded design
+      lean: Shannon.seva_lev_combined
+      module: SevaLev.Solution
+      status: proved
+    - source: Rational criterion obtained from equations (1) and (3) and the combined design
+      lean: Shannon.seva_lev_design_transfer
+      module: SevaLev.Solution
+      status: proved
+    - source: The 112-point Hill cap in dimension six
+      lean: Shannon.seva_lev_hill
+      module: SevaLev.Solution
+      status: proved
+    - source: Expanded design applied to the 112-point cap
+      lean: Shannon.seva_lev_unconditional
+      module: SevaLev.Solution
+      status: proved
+    - source: Eventual set sizes from the unconditional bound
+      lean: Shannon.large_seva_lev_free
+      module: SevaLev.Solution
+      status: proved
+    - source: First audit comparison conditional on the rounded capset input
+      lean: Shannon.seva_lev_basic_decimal
+      module: SevaLev.Solution
+      status: proved
+    - source: Second audit comparison conditional on the rounded capset input
+      lean: Shannon.seva_lev_ten_decimal
+      module: SevaLev.Solution
+      status: proved
+    - source: Third comparison conditional on the shorter capset input
+      lean: Shannon.seva_lev_design_short
+      module: SevaLev.Solution
+      status: proved
+    - source: Third audit comparison conditional on the rounded capset input
+      lean: Shannon.seva_lev_design_decimal
+      module: SevaLev.Solution
+      status: proved
+    - source: Eventual set sizes conditional on the rounded capset input
+      lean: Shannon.large_seva_lev_free_of_cap
+      module: SevaLev.Solution
+      status: proved

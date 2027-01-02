@@ -1,0 +1,278 @@
+version: v0.4
+
+project:
+  name: Shannon capacity of the cyclic sunflower hypergraph
+  description: >-
+    A code over three letters forbids a nonconstant reading of three
+    codewords in which each coordinate is constant or has sum 1 modulo
+    three. Repeated codewords count in this test. We prove that the
+    limiting exponential growth rate of the largest codes exceeds
+    1.902864213689987. Combining equal sign frequencies in the same
+    certificate gives the stronger bound 1.902864213691959.
+
+    The proof uses three translates of a family of fifteen words in
+    four coordinates. A common valuation assigns compatible prices to
+    weighted alphabets. We prove its existence, a three-arm identity,
+    a product inequality for the two endpoint slopes and a recursion
+    with a limiting update. Shorter proofs give the rates √3, 6^(1/3)
+    and (9 + 18√(2 + √2))^(1/6).
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 05C65, 94A15]
+
+sources:
+  - title: The cyclic three-letter hypergraph exceeds 1.902864213689987
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, 2 January 2027
+      findings/2027-01-02-cyclic3.md
+      SHA-256 f3e63c7b9c18b66a5d940314ed9fd4961b541efcb40af60ff8392bfd2429039f
+    relationship: formalizes
+    note: >-
+      The definitions, two uses of the square, identities for the arms,
+      four-coordinate family, binary tree construction, parity recursion
+      and limiting update come from these notes. The statements include
+      the strict rational lower bound and the shorter analytic bounds.
+
+  - title: Integer certificate for the cyclic three-letter hypergraph
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, 2 January 2027
+      data/constructions/2027-01-02-cyclic3/certificate.json
+      SHA-256 27520b03606dc2e8fecfdc84d8e6bffa366155be95075ed63957500c4a0b00cc
+    relationship: adapts
+    note: >-
+      We transcribe all 266 frequency triples and 528 comparisons.
+      The five nontrivial trees retain their individual bit orders,
+      marker positions and tag pairs. All 21,351 payments are accounted
+      for in the expansion. The input data needed by Lean are in the
+      project.
+
+  - title: Standalone cyclic three-letter certificate verifier
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, 2 January 2027
+      data/constructions/2027-01-02-cyclic3/verify.py
+      SHA-256 4648b19f4c6a59cf88fd07e59fc05cfdb689e8109d6a0d88b3050cd8b016cb51
+    relationship: background
+    note: >-
+      This program specifies the original indexing, expansion, payments
+      and one-sided numerical comparison. The Lean checker proves its
+      own soundness and uses only Lean data at build time.
+
+  - title: Lower Bounds for Hypergraph Shannon Capacity via Quotient Recursion
+    authors: [Eric Naslund]
+    type: paper
+    location: Unpublished working draft, 23 December 2026.
+    relationship: adapts
+    note: >-
+      The valuation and quotient argument is adapted through the earlier
+      Lean development in the same repository.
+
+related_formalizations:
+  - id: enaslund/shannon-capacity-of-hypergraphs@b49ebbf0762b6f4d1c155df7e8f2922316e4bc62
+    relationship: builds-on
+    note: >-
+      The capset-sunflower project supplies the finite-context valuation
+      proof, compactness and quotient lemmas, integer columns and the
+      concatenation argument. We adapt these locally and extend the
+      valuation laws to empty blocks and all-zero weights.
+
+  - id: enaslund/shannon-capacity-of-hypergraphs@e4466ae086b167153703c12bb906551f11e25abc
+    relationship: builds-on
+    note: >-
+      The capflower project supplies the conventions for weak triples,
+      indexed codes, capacity, the cyclic relation and the arm relations.
+
+automation:
+  methods:
+    - method: agent
+      framework: Codex
+      models: [OpenAI GPT-6]
+      tool_setup: >-
+        Python transcribed the constructions, distributed multiplicities
+        and suggested logarithm bounds. Lean proves the analytic and
+        combinatorial results and checks the finite arithmetic in the
+        kernel. Compile-time evaluation proposes subtotals, each checked
+        by a separate equality proof.
+      prompting_notes: >-
+        Eric Naslund specified the results, source files and Palomar
+        conventions. Codex adapted the earlier Lean machinery, developed
+        the proofs and checker, identified the sharpening from the
+        symmetric section, and prepared the documentation and local checks.
+
+status:
+  scope: >-
+    The strict capacity bounds, their asymptotic interpretation,
+    the three shorter bounds, the valuation lemma, the supporting
+    forms, the translated family and the parity recursion.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    The indexed code definition is the one used in the capflower
+    project. Reflexivity forces injectivity. The weighted valuation proof
+    also works for reflexive relations without symmetry. Every local
+    exclusion that uses symmetry checks it for the given relation.
+
+    The slope proof bounds a binary price increment using subadditivity.
+    For the flow we iterate a fixed supporting form with exact
+    normalization and take limits of two scalar powers. The signed
+    contacts use the common weight of both signs as one coordinate.
+    Its lower bound is the sum of their frequencies, which improves
+    the threshold by 1972 units of 10^(-15).
+
+    Both branches of each marked tree have the same charges. We check
+    both tag assignments and expand their common expression once.
+    We split the multiplicity of a collected term over its occurrences,
+    preserving its exponent sum. The checker uses 28,005 terms before
+    final corrections. It certifies base-two logarithm bounds by exact
+    integer powers. The exponent of the inverse target price remains
+    9,999,999,999,999,034.
+
+review:
+  status: self-assessed
+  notes: >-
+    The project passed lake build with two threads, lake comparator
+    and lake check. The full kernel replay and a separate audit of the
+    forty solution modules found only propext, Classical.choice and
+    Quot.sound. The nineteen deliberate theorem holes are in Challenge.lean.
+
+    Local checks passed for Palomar's protected comparator configuration
+    with the isolated challenge, the core notation audit, the Verso
+    rendering and the HTML sanitizer. Palomar's pinned con-ron in
+    verified mode and the bundled NanoDa accepted the solution export
+    with two workers each. A clean build with only dependencies cached
+    reproduced the export byte for byte.
+
+    The standalone verifier passed for the original bound. All 21,351
+    collected coefficients and all net exponents match its expansion.
+    Repeating its integer calculation with the 72 stronger coordinate
+    bounds gave a product ratio of at least two at the new threshold.
+    Regeneration reproduced both Lean data modules byte for byte.
+
+alignment:
+  namespace: Shannon
+  statements:
+    - source: Boxed result in the construction notes
+      lean: Shannon.cyclic3_record
+      module: Solution
+      status: proved
+      note: Θ(Cyclic₃) > 1902864213689987 / 10^15.
+
+    - source: Symmetric-contact refinement of the integer conclusion
+      lean: Shannon.cyclic3_sharpened
+      module: Solution
+      status: proved
+      note: Θ(Cyclic₃) > 1902864213691959 / 10^15.
+
+    - source: Interpretation of the supremum of finite rates
+      lean: Shannon.cyclic3_growth
+      module: Solution
+      status: proved
+      note: The nth roots of the maximal code sizes tend to capacity.
+
+    - source: Asymptotic consequence of the strict lower bound
+      lean: Shannon.large_cyclic3_codes
+      module: Solution
+      status: proved
+      note: Every sufficiently large length n admits a code larger than 1.902864213689987^n.
+
+    - source: Two-letter-position example in problems/cyclic3.md
+      lean: Shannon.cyclic3_short_code
+      module: Solution
+      status: proved
+      note: The words 02, 11, 20 form a code.
+
+    - source: Elementary rate in problems/cyclic3.md
+      lean: Shannon.cyclic3_sqrt
+      module: Solution
+      status: proved
+      note: √3 ≤ Θ(Cyclic₃).
+
+    - source: Short proof with three arms
+      lean: Shannon.cyclic3_cube_root
+      module: Solution
+      status: proved
+      note: 6^(1/3) ≤ Θ(Cyclic₃).
+
+    - source: Hand calculation on the fifteen words
+      lean: Shannon.cyclic3_radical
+      module: Solution
+      status: proved
+      note: 1.8663267 < (9 + 18√(2 + √2))^(1/6) ≤ Θ(Cyclic₃).
+
+    - source: Four-coordinate construction
+      lean: Shannon.cyclic3_family_card
+      module: Solution
+      status: proved
+      note: Each of the three translates has cardinality fifteen.
+
+    - source: Proper weak triples of the untranslated family
+      lean: Shannon.cyclic3_family_triples
+      module: Solution
+      status: proved
+      note: The explicit five patterns, their permutations and the diagonals exhaust the readings.
+
+    - source: Separation of the three translates
+      lean: Shannon.cyclic3_no_transversal
+      module: Solution
+      status: proved
+      note: Every transversal fails the weak relation in some coordinate.
+
+    - source: Valuation lemma and equation (1)
+      lean: Shannon.valuation_lemma
+      module: Solution
+      status: proved
+      note: A common valuation exact at a chosen target satisfies the block rule and the weight laws.
+
+    - source: Three-arm square and minimization on the unit segment
+      lean: Shannon.three_arm_identity
+      module: Solution
+      status: proved
+      note: Three equal arms have price a+b with a center of weight a and arm weights b.
+
+    - source: Equation (3)
+      lean: Shannon.slope_inequality
+      module: Solution
+      status: proved
+      note: The right derivatives exist, both lie in [1/2,1], and λσ ≥ 1/2.
+
+    - source: Supporting forms on the signed alphabet
+      lean: Shannon.arm_support
+      module: Solution
+      status: proved
+      note: B is a binary face of A and all three endpoint forms are valid.
+
+    - source: The two uses of the square and equation (2)
+      lean: Shannon.cyclic3_square_bounds
+      module: Solution
+      status: proved
+      note: The label and path constructions imply bounds on the second, fourth and sixth powers of t.
+
+    - source: Label reuse and the hand calculation
+      lean: Shannon.cyclic3_family_prices
+      module: Solution
+      status: proved
+      note: The family prices with one and two label coordinates combine with F(1,1)^2 ≥ 2 + √2.
+
+    - source: Equation (6)
+      lean: Shannon.cyclic3_one_bit
+      module: Solution
+      status: proved
+      note: A single normalized binary coordinate yields the nested price inequality.
+
+    - source: Equations (7), (8) and (9)
+      lean: Shannon.cyclic3_recursion
+      module: Solution
+      status: proved
+      note: Both update rules preserve a common invariant implying the fourth-power estimate.

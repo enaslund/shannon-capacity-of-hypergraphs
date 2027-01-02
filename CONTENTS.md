@@ -15,7 +15,7 @@ This catalogue maps each hypergraph Shannon capacity problem to its overview pag
 | [**Complete 3-uniform**](problems/complete-hypergraph.md) ($K_n^{(3)}$, general $n$) | all three entries pairwise distinct | $c_3 \ge \sqrt{10}$ ([Abbott–Hanson–Sauer 1972][ahs72]); finite-$`n`$ envelope (this work) | $< (41.9847n - 0.1)^{1/3}$ (this work); $c_3 < \infty$ ([OpenAI 2026][openai26]) | [complete-graph](formalizations/complete-graph/) | 2027-01-01 |
 | [**Ordered unique-maximum**](problems/ordered-maximum.md) ($O_n$) | unique maximum (one strictly largest entry) | $O_2 = \mathrm{SF_3}$, $O_3 > 1.9300289$, $\lim_n o_n = c_3$ (this work) | $O_3 < 2.683447$ ([Costa–Della Fiore 2026][cdf26]); $o_n \le k_n$ | [complete-graph](formalizations/complete-graph/) | 2027-01-01 |
 | [**Capflower**](problems/capflower.md) ($CF$) | $\mathrm{Sym}$ of $(0, 1, 2), (0, 0, 1), (1, 1, 2), (2, 2, 0)$ | > 1.609310288 (this work) | ≤ 1.889881575 (this work) | [capflower](formalizations/capflower/) | 2027-01-01 |
-| [**Cyclic3**](problems/cyclic3.md) ($\mathrm{Cyclic_3}$) | $\mathrm{Sym}$ of $(0, 0, 1), (1, 1, 2), (2, 2, 0)$ ($a + b + c \equiv 1$ in $\mathbb F_3$) | ≥ 1.7320508 ($\sqrt{3}$, elementary) | ≤ 2 ([Calderbank et al. 1993][cfgls93]; [Blokhuis 1993][blok93]) | [capflower](formalizations/capflower/) | 2027-01-01 |
+| [**Cyclic3**](problems/cyclic3.md) ($\mathrm{Cyclic_3}$) | $\mathrm{Sym}$ of $(0, 0, 1), (1, 1, 2), (2, 2, 0)$ ($a + b + c \equiv 1$ in $\mathbb F_3$) | > 1.902864213691959 (this work) | ≤ 2 ([Calderbank et al. 1993][cfgls93]; [Blokhuis 1993][blok93]) | [cyclic3](formalizations/cyclic3/), [capflower](formalizations/capflower/) | 2027-01-02 |
 
 ---
 
@@ -41,7 +41,7 @@ Ordered capacity 3-graph on $\mathbb{Z}/m\mathbb{Z}$ with edges $(x, y, z)$ sati
 | [**3-APs**](problems/3-term-aps/f5.md) in $\mathbb F_5^n$ ($P_{5,3}$) | > 3.3414732762 (this work) | < 4.461577766 ([Ellenberg–Gijswijt 2017][eg17]) | [f5-3ap](formalizations/f5-3ap/) | 2027-01-01 |
 | [**3-APs**](problems/3-term-aps/f7.md) in $\mathbb F_7^n$ ($P_{7,3}$) | > 4.4552977662 (this work) | < 6.156204864 ([Ellenberg–Gijswijt 2017][eg17]) | [f7-3ap](formalizations/f7-3ap/) | 2027-01-01 |
 | [**3-APs**](problems/3-term-aps/f11.md) in $\mathbb F_{11}^n$ ($P_{11,3}$) | > 6.7219410381 (this work) | < 9.533685393 ([Ellenberg–Gijswijt 2017][eg17]) | [f11-3ap](formalizations/f11-3ap/) | 2027-01-01 |
-| [**Seva Lev 3-APs**](problems/3-term-aps/seva-lev-f3.md) ($`\{0, 1\}`$-diff. in $\mathbb F_3^n$, $L_3$) | > 2.6079126 (this work) | ≤ 3 ($o(3^n)$: [Furstenberg–Katznelson 1991][fk91]) | — | 2027-01-01 |
+| [**Seva Lev 3-APs**](problems/3-term-aps/seva-lev-f3.md) ($`\{0, 1\}`$-diff. in $\mathbb F_3^n$, $L_3$) | > 2.60900157 (this work; > 2.58729124 unconditional) | ≤ 3 ($o(3^n)$: [Furstenberg–Katznelson 1991][fk91]) | [seva-lev-f3](formalizations/seva-lev-f3/) | 2027-01-02 |
 | [**Torus & large-p 3-APs**](problems/3-term-aps/torus-and-large-p.md) ($\mathbb T^d$, $P_m$) | $\Theta(P_m) > 0.584400\thinspace m$, $c_{\mathbb T} > 0.583100$ (this work) | $\limsup_{p \to \infty} \Theta(P_p)/p \le 0.8414343724$ ([Ellenberg–Gijswijt 2017][eg17]; [Blasiak et al. 2017][bccgnsu17]) | [torus-and-large-p-3ap](formalizations/torus-and-large-p-3ap/) | 2027-01-02 |
 
 ---
@@ -76,6 +76,7 @@ Ordered capacity 5-graph $P_{p,5}$ on $\mathbb F_p$ with edges $`\{(a + id)_{i=0
 | $3\thinspace\Theta(CF) \le \Theta(C_3)^2$, $729\thinspace\Theta(C_3) < 728\thinspace\Theta(CF)^2$, $\Theta(CF) > \max\lbrace \frac{4613\Gamma}{2866\Gamma+1}, (85\Gamma/29)^{1/4} \rbrace$ | [`Capflower/Challenge.lean`](formalizations/capflower/Capflower/Challenge.lean) |
 | $\sup_n \Theta(K_n^{(3)}) = \lim_n \Theta(K_n^{(3)}) = \sup_n \Theta(O_n) = c_3$ | [`Shannon.Complete.limits`](formalizations/complete-graph/CompleteGraph.lean) |
 | $\Theta(P_{5,5})^6 \ge 5^5\thinspace\Theta(Z)$ (5-ary zero-sum lift) | [`Shannon.f5_5ap_lift`](formalizations/f5-5ap/F5Lines/Challenge.lean#L57) |
+| $\Theta(L_3)^2 \ge 3\thinspace\Theta(C_3)$, $\Theta(L_3)^8 \ge 189\thinspace\Theta(C_3)^3$, and weighted $\mathrm{SF_3}$ transfer | [`SevaLev/Challenge.lean`](formalizations/seva-lev-f3/SevaLev/Challenge.lean#L85-L117) |
 
 ---
 
@@ -85,6 +86,7 @@ Ordered capacity 5-graph $P_{p,5}$ on $\mathbb F_p$ with edges $`\{(a + id)_{i=0
 |---|---|---|
 | [formalizations/capset-sunflower/](formalizations/capset-sunflower/) | `capset_record` (> 2.24540232), `large_capsets`, `sunflower_record` (> 1.58629136), `large_sunflower_free_families` | [Capsets](problems/capsets.md), [Sunflowers](problems/sunflowers.md) |
 | [formalizations/capflower/](formalizations/capflower/) | `capflower_unconditional` (> 1.60930480), `capflower_of_capset`, `capflower_upper` ($4C^3 \le 27$), `capflower_parabola` ($3C \le \Gamma^2$), `cyclic3_le_two`, and transfer bounds | [Capflower](problems/capflower.md), [Cyclic3](problems/cyclic3.md), [Capsets](problems/capsets.md), [Sunflowers](problems/sunflowers.md) |
+| [formalizations/cyclic3/](formalizations/cyclic3/) | `cyclic3_sharpened` (> 1.902864213691959), `cyclic3_record` (> 1.902864213689987), `cyclic3_radical`, `cyclic3_cube_root`, `cyclic3_recursion`, `three_arm_identity`, `slope_inequality` (19 theorems) | [Cyclic3](problems/cyclic3.md) |
 | [formalizations/complete-graph/](formalizations/complete-graph/) | `interval_4` ($2.441271042 < k_4 < 3.494075660$), `limits` ($\sup_n k_n = c_3$), `c₃_eq_ordered` ($\sup_n o_n = c_3$), `bounds_refined`, `cube_uniform`, `cube_log`, `upper_three` ($G$) | [4-vertex complete](problems/k4.md) ($K_4^{(3)}$), [Complete 3-uniform](problems/complete-hypergraph.md), [Ordered unique-maximum](problems/ordered-maximum.md), [Capsets](problems/capsets.md), [Sunflowers](problems/sunflowers.md) |
 | [formalizations/f2-corners/](formalizations/f2-corners/) | `corners_record` (> 3.53915), `large_corner_free_sets`, `corners_bound` (> 3.539106292) | [Corners](problems/corners/f2.md) in $\mathbb F_2^n \times \mathbb F_2^n$ |
 | [formalizations/f3-corners/](formalizations/f3-corners/) | `corner_record_improved` (> 7.7945850428046), `corner_record` (> 7.7945842860320), `large_corner_free_sets` | [Corners](problems/corners/f3.md) in $\mathbb F_3^n \times \mathbb F_3^n$ |
@@ -93,6 +95,7 @@ Ordered capacity 5-graph $P_{p,5}$ on $\mathbb F_p$ with edges $`\{(a + id)_{i=0
 | [formalizations/f5-3ap/](formalizations/f5-3ap/) | `f5_3ap_record` (> 3.3414732762), `f5_3ap_growth`, `large_f5_3ap_free`, `f5_singleton_bound`, `f5_nonzero_record` (> 3.3035633513), `f5_nonzero_growth`, `large_f5_nonzero_3ap_free` | [3-APs](problems/3-term-aps/f5.md) in $\mathbb F_5^n$ |
 | [formalizations/f7-3ap/](formalizations/f7-3ap/) | `f7_threeAP_record` (> 4.4552977662), `f7_threeAP_rate`, `large_f7_threeAP_free_sets` | [3-APs](problems/3-term-aps/f7.md) in $\mathbb F_7^n$ |
 | [formalizations/f11-3ap/](formalizations/f11-3ap/) | `f11_record` (> 6.7219410381), `f11_rate_tendsto`, `large_f11_three_ap_free` | [3-APs](problems/3-term-aps/f11.md) in $\mathbb F_{11}^n$ |
+| [formalizations/seva-lev-f3/](formalizations/seva-lev-f3/) | `seva_lev_design_short` (> 2.60900157 from $C \ge 2.24540232$), `seva_lev_design_decimal` (> 2.60900193), `seva_lev_unconditional` (> 2.58729124), `seva_lev_transfer` ($L^8 \ge 189 C^3$), `seva_lev_sunflower` (23 theorems) | [Seva Lev 3-APs](problems/3-term-aps/seva-lev-f3.md), [Capsets](problems/capsets.md), [Sunflowers](problems/sunflowers.md) |
 | [formalizations/torus-and-large-p-3ap/](formalizations/torus-and-large-p-3ap/) | `odd_capacity` ($\Theta(P_m) > 0.584400\thinspace m$), `large_prime_lower`, `torus_lower` ($c_{\mathbb T} > 0.583100$), `behrend_sets` (< 2.495091), `dyadic_conditional`, `prime_upper_bounds` ($J_\infty$) (50 theorems) | [3-APs on the torus](problems/3-term-aps/torus-and-large-p.md) & for large $p$ |
 | [formalizations/f5-4ap/](formalizations/f5-4ap/) | `f5_4ap_record` (> 3.8487917777), `f5_4ap_growth`, `large_f5_4ap_free`, `f5_4ap_norm_graph`, `f5_4ap_norm_powers`, `f5_4ap_norm_bound` ($5^{5/6}$), `f5_4ap_improvement` | [4-APs](problems/4-term-aps/f5.md) in $\mathbb F_5^n$ |
 | [formalizations/f7-4ap/](formalizations/f7-4ap/) | `f7_4ap_record` (> 5.1582062477), `f7_4ap_growth`, `large_f7_4ap_free`, `f7_4ap_plane` ($\sqrt{26}$), `f7_4ap_matrix`, `f7_4ap_exact` ($`r^{238} = \rho(A(r))`$) (10 theorems) | [4-APs](problems/4-term-aps/f7.md) in $\mathbb F_7^n$ |
