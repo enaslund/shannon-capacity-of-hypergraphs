@@ -19,7 +19,7 @@ The Erdős–Rado 3-sunflower constant equals $\sqrt{10}$; that is, $c_3 = \sup_
 
 ### Conjecture 1.3: Asymptotics of k-sunflowers
 
-Let $\mathrm{SF}_k$ denote the $k$-sunflower $k$-uniform hypergraph on $\{0, 1\}$, whose weak $k$-tuples have sum in $\{0, 1, k\}$. Then
+Let $\mathrm{SF}_k$ denote the $k$-sunflower $k$-uniform hypergraph on $\lbrace 0, 1 \rbrace$, whose weak $k$-tuples have sum in $\lbrace 0, 1, k \rbrace$. Then
 
 $$\Theta(\mathrm{SF}_k) = 2 - \frac{1}{k} + o\left(\frac{1}{k}\right) \qquad \text{as } k \to \infty.$$
 
@@ -33,8 +33,13 @@ Let $\Theta(P_{p,k})= \lim_{n \to \infty} r_k(\mathbb F_p^n)^{1/n}.$
 
 ### Conjecture 2.1: 4-term arithmetic progressions implies an exponential bound
 
-For $\Theta(P_{p,4}) = \lim_{n \to \infty} r_4(\mathbb F_p^n)^{1/n}$, we have an exponential upper bound, that is we have 
-$$\Theta(P_{p,4}) < p$$ for every prime $p \ge 5$. ([f5.md](problems/4-term-aps/f5.md)).
+For $\Theta(P_{p,4}) = \lim_{n \to \infty} r_4(\mathbb F_p^n)^{1/n}$, we have an exponential upper bound, that is we have
+
+$$
+\Theta(P_{p,4}) < p
+$$
+
+for every prime $p \ge 5$ ([f5.md](problems/4-term-aps/f5.md), [f7.md](problems/4-term-aps/f7.md)).
 
 ### Conjecture 2.2: 3-AP torus vs. large-p limit
 
@@ -48,7 +53,7 @@ $$
 
 ### Conjecture 2.3: Sharp Behrend constant for 3-APs
 
-The torus capacity $c_{\mathbb{T}}$ determines the exact sharp Behrend constant for 3-AP-free subsets of $\mathbb{Z}/N\mathbb{Z}$ (equivalently $\{1, \dots, N\}$):
+The torus capacity $c_{\mathbb{T}}$ determines the exact sharp Behrend constant for 3-AP-free subsets of $\mathbb{Z}/N\mathbb{Z}$ (equivalently $\lbrace 1, \dots, N \rbrace$):
 
 $$
 r_3(\mathbb{Z}/N\mathbb{Z}) = N\exp\Bigl(-\bigl(2\sqrt{2\ln(1/c_{\mathbb{T}})} + o(1)\bigr)\sqrt{\ln N}\Bigr).
@@ -56,7 +61,7 @@ $$
 
 ### Conjecture 2.4: Non-tightness of slice-rank bounds for 3-APs
 
-The Ellenberg–Gijswijt bound is not tight for any odd prime $p$, nor in the large-$p$ limit. 
+The Ellenberg–Gijswijt bound is not tight for any odd prime $p$, nor in the large-$`p`$ limit. 
 
 That is, 
 
@@ -74,7 +79,7 @@ $$
 
 ### Conjecture 2.5: Seva Lev binary-difference 3-APs
 
-$\Theta(L_3) < 3$, where $L_3$ is the role-ordered ternary relation on $\mathbb F_3$ with the six weak triples $\{(0,0,0), (1,1,1), (2,2,2), (0,1,2), (1,2,0), (2,0,1)\}$ (forbidding $x, x + d, x + 2d$ with $d \in \{0, 1\}^n \setminus \{0\}$, a boundary case where slice rank gives only the trivial bound $3$; [seva-lev-f3.md](problems/3-term-aps/seva-lev-f3.md)).
+$\Theta(L_3) < 3$, where $L_3$ is the role-ordered ternary relation on $\mathbb F_3$ with the six weak triples $\lbrace (0,0,0), (1,1,1), (2,2,2), (0,1,2), (1,2,0), (2,0,1) \rbrace$ (forbidding $x, x + d, x + 2d$ with $d \in \lbrace 0, 1 \rbrace^n \setminus \lbrace 0 \rbrace$, a boundary case where slice rank gives only the trivial bound $3$; [seva-lev-f3.md](problems/3-term-aps/seva-lev-f3.md)).
 
 ### Conjecture 2.6: Monotonicity in odd primes
 
@@ -120,4 +125,4 @@ Is $\Theta(A_2) = 2$? ([admissible.md](problems/admissible.md); currently $1.929
 
 ### Question 4.2: Supermultiplicativity of capsets and sunflowers
 
-Is $\Theta(C_3 \boxtimes \mathrm{SF_3}) > \Theta(C_3)\,\Theta(\mathrm{SF_3})$? ([capsets.md](problems/capsets.md), [sunflowers.md](problems/sunflowers.md).)
+Is $\Theta(C_3 \boxtimes \mathrm{SF_3}) > \Theta(C_3)\thinspace\Theta(\mathrm{SF_3})$? ([capsets.md](problems/capsets.md), [sunflowers.md](problems/sunflowers.md).)

@@ -55,7 +55,7 @@ F(v+e_i)-F(v)\le F(v)-F(v-e_i).
 $$
 
 The gaps telescope along each line of a lattice cube.
-[Averaging](Shannon/Valuation.lean) over $N^2e_T+\{1,\ldots,N\}^d$
+[Averaging](Shannon/Valuation.lean) over $N^2e_T+\lbrace 1,\ldots,N \rbrace^d$
 gives a point with all gaps small. The $N^2$ copies of $T$ force its
 increment to tend to $F(e_T)$. Along a common subsequence, the limiting
 increments add on products. Exponentiating and applying
@@ -275,10 +275,7 @@ distributions and multipliers for the combined collection.
   multiplicity is omitted. The inequality holds for every split, so
   rounding the estimates cannot invalidate the proof.
 * To evaluate the logarithms we use the rational estimate
-  $$
-  \log t\ge\frac{(t-1)(10t^2+19t+1)}{3t(t^2+6t+3)}
-  \qquad (t>0).
-  $$
+  $\log t\ge\frac{(t-1)(10t^2+19t+1)}{3t(t^2+6t+3)}$ for $t>0$.
   Both sides vanish at one. The derivative of their difference has
   the sign of $(t-1)^5$, so the error is smallest there.
   [FlowerLog](Shannon/FlowerLog.lean) uses this estimate to check a

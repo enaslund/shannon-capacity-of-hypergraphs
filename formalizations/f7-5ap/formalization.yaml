@@ -1,0 +1,167 @@
+version: v0.4
+
+project:
+  name: Five-term progression-free sets over the seven-element field
+  description: >-
+    Let r₅(n) be the largest size of a subset of 𝔽₇ⁿ containing no
+    nonconstant progression a, a+d, a+2d, a+3d, a+4d. We prove that
+    the limit of r₅(n)^(1/n) is the role-ordered Shannon capacity
+    Θ(P₇,₅) and exceeds 5.767241112198. This strengthens the target
+    5.767117060902. We prove the quartic inequality for a single
+    block and its strict bound 5.76530 separately.
+
+    On the cube with all coordinates nonzero we identify the analogous
+    limit and prove a lower bound of the cube root of 169. Lean checks
+    the finite score certificates, the scalar construction and all
+    numerical comparisons.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 11B75]
+
+sources:
+  - title: Five-term progressions over the field of seven elements
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, worktree recursion-web-codex-f7-5ap
+      findings/2027-01-01-f7-five.md
+      data/constructions/2027-01-01-f7-five/README.md
+    relationship: adapts
+    note: >-
+      The construction supplies the stated bounds, the quartic and
+      scalar arguments and the address method. The proof here uses
+      33 symmetric marks, two possible high positions on a mixed
+      reading, a fixed set of ten addresses and 131 blocks.
+
+  - title: Score certificates for the plane, the two tables of triples and the addresses
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, data/constructions/2027-01-01-f7-five/
+      plane.txt, colors.txt, punctured.txt, quadratic.txt (row 01679FGHST)
+    relationship: formalizes
+    note: >-
+      Plane.lean uses all 49 rows to check the 21 marks and their scores.
+      Tables.lean includes the 169 rows for the nonzero alphabet and
+      the 310 rows for the colors. Address.lean includes the ten indicated
+      points and their scores. The project README records source hashes.
+
+  - title: Standalone verification of the projective construction
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, data/certificates/2027-01-01-f7-five-check/
+      verify.py, weights.py, planes.cpp
+    relationship: background
+    note: >-
+      The independent checks explain the file formats and the
+      original finite tests. The Lean proofs have no external
+      computation as a premise.
+
+related_formalizations:
+  - id: enaslund/shannon-capacity-of-hypergraphs@b49ebbf0762b6f4d1c155df7e8f2922316e4bc62
+    relationship: related
+    note: >-
+      The capset-sunflower project in the same repository illustrates
+      the indexed code model and growth-rate argument for three roles.
+      This project develops the five-role version directly over Mathlib.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6]
+      framework: Codex
+      tool_setup: >-
+        Python and linear programming were used to search for the
+        symmetric marks and scores, transcribe witnesses and cross-check
+        calculations. The Lean kernel checks all the witnesses.
+      prompting_notes: >-
+        Eric Naslund supplied the target results, paths to the construction
+        and certificates and repository conventions. Codex developed the
+        symmetric variant, wrote the Lean proofs and guide and ran local
+        verification.
+
+status:
+  scope: Four capacity bounds, one quartic inequality, two limits and an existence theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    The five ordered roles refer to the same five words in every
+    coordinate. Both capacity definitions are identified with limits of
+    maximum set sizes. All decimal statements use the exact rationals.
+
+    The single-block inequality uses the 21 marks and both sets of
+    scores from section 3. The stronger bound uses 33 symmetric marks
+    with the same two high levels −3 and −5 as the source. There may
+    now be two high flags in a mixed reading. We take both plane
+    components nonzero and restrict the cubic norm to 1, 4 or 5 at
+    the eligible block. A fixed address table and 131 blocks replace
+    the original weighted recursion and enumeration of affine orbits.
+    This gives the stronger numerical bound in addition to the target.
+
+review:
+  status: self-assessed
+  notes: >-
+    The clean build, sandboxed comparator and local Palomar rendering
+    checks passed. The pinned Con-Ron checker accepted the solution
+    export and justified all eight challenge placeholders. Only propext,
+    Classical.choice and Quot.sound occur as axioms in the proof modules.
+    The solution does not import F7AP.Challenge.
+
+alignment:
+  namespace: Shannon
+  statements:
+    - source: Main bound in the findings of 1 January 2027
+      lean: Shannon.f7_5ap_record
+      module: F7AP.Solution
+      status: proved
+      note: Θ(P₇,₅) > 5.767117060902.
+
+    - source: Symmetric variant developed for this formalization
+      lean: Shannon.f7_5ap_improved
+      module: F7AP.Solution
+      status: proved
+      note: Θ(P₇,₅) > 5.767241112198 with 131 blocks.
+
+    - source: Full-alphabet growth rate in section 1
+      lean: Shannon.f7_5ap_growth
+      module: F7AP.Solution
+      status: proved
+      note: The nth roots of the maximum sizes tend to Θ(P₇,₅).
+
+    - source: Set-size consequence of the main bound
+      lean: Shannon.large_f7_5ap_free
+      module: F7AP.Solution
+      status: proved
+      note: The strict size bound holds in every sufficiently large dimension.
+
+    - source: Single-block inequality in section 3
+      lean: Shannon.f7_5ap_quartic
+      module: F7AP.Solution
+      status: proved
+      note: x^13 ≥ (7^9 − 21·7^5)x^3 + 310·21·7^5.
+
+    - source: Numerical consequence of the single block
+      lean: Shannon.f7_5ap_quartic_bound
+      module: F7AP.Solution
+      status: proved
+      note: Θ(P₇,₅) > 5.76530.
+
+    - source: Unweighted punctured alphabet in section 2
+      lean: Shannon.f7_5ap_nonzero
+      module: F7AP.Solution
+      status: proved
+      note: The capacity of the nonzero alphabet is at least 169^(1/3).
+
+    - source: Growth rate in sections 1 and 2 restricted to nonzero letters
+      lean: Shannon.f7_5ap_nonzero_growth
+      module: F7AP.Solution
+      status: proved
+      note: Every coordinate of every vector must be nonzero.

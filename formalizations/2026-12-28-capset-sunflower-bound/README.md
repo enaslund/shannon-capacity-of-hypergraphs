@@ -195,7 +195,7 @@ $$
 On four positions write $G$ for the odd masks' price and $W$ for
 the nonempty even masks' price. Then $B\ge S(G,W)$. The
 [additional estimates](Shannon/FlowerRates.lean) include signed products
-on $G$, [comparisons on $W$](Shannon/FlowerGeomPairs.lean) and
+on $G$, [comparisons](Shannon/FlowerGeomPairs.lean) on $W$ and
 [crossed orders](Shannon/FlowerGeometry.lean) on eight positions.
 A [seven-position quotient](Shannon/FlowerGeomNest.lean) also allows
 unequal weights, using symmetry to average the last two roles of $H$.

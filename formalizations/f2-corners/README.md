@@ -38,7 +38,7 @@ prices directly, so the search need not be reproduced.
 Draw a triple $V=(V_x,V_y,V_z)$ from the [weighted table](F2Corners/Data.lean).
 Each row `xx_yy_zz_mmmmmmmm` gives three symbols and an integer
 multiplicity. The 1,536 multiplicities sum to $10^8$. Each symbol
-$v\in\{0,\ldots,95\}$ has color $\lfloor v/6\rfloor$ written in four
+$v\in\lbrace 0,\ldots,95 \rbrace$ has color $\lfloor v/6\rfloor$ written in four
 bits and token $v\bmod 6$. The colors $C_x,C_y,C_z$ satisfy
 $C_x+C_y=C_z$ in $\mathbb F_2^4$. Write $b_j$ for the low bit of $C_j$.
 
@@ -68,7 +68,7 @@ axis $j$. The [entropy bound](F2Corners/Entropy.lean) uses
 $$
 \begin{aligned}
 \eta &= \sum_j \bigl(H(V)-H(V_{-j})\bigr), &
-L &= H(V)-\eta,\\
+L &= H(V)-\eta,\cr
 A &= \sum_j H(V_j)-\eta, &
 D &= H(b_y)+H(C_z)-H(b_z).
 \end{aligned}

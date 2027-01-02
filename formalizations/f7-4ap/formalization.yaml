@@ -1,0 +1,165 @@
+version: v0.4
+
+project:
+  name: Four-term progression-free sets over the field of seven elements
+  description: >-
+    We prove that the nth root of the largest size of a subset of 𝔽₇ⁿ
+    with no four-term arithmetic progression of nonzero difference
+    tends to Θ(P₇,₄), and that this capacity exceeds
+    5.158206247714531362619060397353.
+
+    A plane alphabet first gives the lower bound √26. A two-state
+    construction in 238 coordinates gives the stronger lower bound
+    defined by the unique positive solution of x²³⁸ = ρ(A(x)).
+    We prove the determinant and spectral radius inequalities and
+    check the strict decimal bound by exact rational arithmetic.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 11B75]
+
+sources:
+  - title: A two-state construction for four-term progressions over seven
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity (working copy recursion-web-codex-f7-4ap)
+      data/constructions/2027-01-01-f7-4ap/selector.md
+      SHA-256 f6b6348da714040e725b4119ceef6f0ad95c558342fb545c096fa53c57599f47
+    relationship: formalizes
+    note: >-
+      The plane alphabets, the two rules with groups of length 18,
+      the spacings 2, 3, 3 and the growth argument give the stated bounds.
+
+  - title: An integer certificate for four-term progressions in F_7^n
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity (working copy recursion-web-codex-f7-4ap)
+      data/certificates/2027-01-01-f7-4ap-check/selector.py
+      SHA-256 3398e444737547ce1f2aa21086e8849f2d41ad43ca5cf76d36a6c70d03703f5d
+    relationship: adapts
+    note: >-
+      F7AP.Plane encodes the four grids and verifies the required
+      finite tests in Lean. F7AP.Determinant checks the rational signs.
+
+related_formalizations:
+  - id: enaslund/shannon-capacity-of-hypergraphs@b49ebbf0762b6f4d1c155df7e8f2922316e4bc62
+    relationship: adapts
+    note: >-
+      F7AP.Basic adapts the indexed codes, concatenation and limit
+      arguments of Shannon.Capacity, Shannon.CodeGrowth and
+      Shannon.RateLimit in formalizations/capset-sunflower to four
+      ordered roles. The only direct package dependency is Mathlib.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6]
+      framework: Codex
+      tool_setup: >-
+        Python assisted with transcription and cross-checking against
+        the standalone certificate. Lean contains all witness data and
+        verifies the finite claims and numerical comparisons.
+      prompting_notes: >-
+        Eric Naslund supplied the target, construction and certificate
+        locations and the Palomar conventions. Codex wrote the proofs
+        and guide and ran the local checks.
+
+status:
+  scope: >-
+    The plane bound, the period inequalities, the strict and exact
+    lower bounds and their consequences for maximum set sizes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    A price gives uniform code sizes with arbitrarily small exponential
+    loss. Grouping label words by total score proves addition of prices.
+    We build the suffixes backwards from a fixed final state. Induction
+    on marked groups proves separation for every positive group length
+    and replaces the certificate's enumeration at length four.
+
+    The direct determinant proof chooses a positive column whose two
+    entries grow strictly too fast if the determinant is negative.
+    Entrywise scaling then gives the rational bound. We also identify
+    the larger characteristic root with Mathlib's complex spectral
+    radius and prove existence and uniqueness of the positive crossing.
+
+review:
+  status: self-assessed
+  notes: >-
+    Local checks passed for lake build, lake comparator, lake comparator
+    --paranoid, the isolated challenge, the notation audit, the Verso
+    preview and Palomar's pinned con-ron in verified mode. Lean reports
+    the three listed axioms for all ten theorems. Only F7AP.Challenge
+    contains statement placeholders.
+
+alignment:
+  namespace: Shannon
+  statements:
+    - source: Strict bound at the start of selector.md
+      lean: Shannon.f7_4ap_record
+      module: F7AP.Solution
+      status: proved
+      note: Θ(P₇,₄) > 5.158206247714531362619060397353.
+
+    - source: Ordered choices and their prices
+      lean: Shannon.f7_4ap_growth
+      module: F7AP.Solution
+      status: proved
+      note: The nth root of the maximum set size tends to Θ(P₇,₄).
+
+    - source: Size consequence of the strict bound
+      lean: Shannon.large_f7_4ap_free
+      module: F7AP.Solution
+      status: proved
+      note: Every sufficiently large dimension admits a set larger than the stated power.
+
+    - source: Plane alphabets
+      lean: Shannon.f7_4ap_plane
+      module: F7AP.Solution
+      status: proved
+      note: A 26-point scored alphabet in two coordinates gives Θ(P₇,₄) ≥ √26.
+
+    - source: Growth of paths with prescribed initial and final states
+      lean: Shannon.f7_4ap_powers
+      module: F7AP.Solution
+      status: proved
+      note: Each entry of A(θ)^h is at most θ^(238h) for θ = Θ(P₇,₄).
+
+    - source: Determinant form of the growth inequality
+      lean: Shannon.f7_4ap_determinant
+      module: F7AP.Solution
+      status: proved
+      note: For θ = Θ(P₇,₄), θ²³⁸ exceeds both diagonal entries and det(θ²³⁸ I − A(θ)) ≥ 0.
+
+    - source: Positive two-by-two formula in the growth argument
+      lean: Shannon.f7_4ap_radius
+      module: F7AP.Solution
+      status: proved
+      note: The explicit larger root equals the spectral radius for every positive input.
+
+    - source: Matrix inequality in the growth argument
+      lean: Shannon.f7_4ap_matrix
+      module: F7AP.Solution
+      status: proved
+      note: At capacity the spectral radius is at most Θ(P₇,₄)^238.
+
+    - source: Rational determinant test in selector.py
+      lean: Shannon.f7_4ap_test
+      module: F7AP.Solution
+      status: proved
+      note: At the stated decimal q, q²³⁸ exceeds both diagonal entries and det(q²³⁸ I − A(q)) < 0.
+
+    - source: Exact lower bound in selector.md
+      lean: Shannon.f7_4ap_exact
+      module: F7AP.Solution
+      status: proved
+      note: The unique positive root r of x²³⁸ = ρ(A(x)) satisfies 5.158206247714531362619060397353 < r ≤ Θ(P₇,₄).

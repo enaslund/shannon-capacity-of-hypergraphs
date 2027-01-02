@@ -28,11 +28,8 @@ The upper bound $r_3(\mathbb F_3^n) \le 3 G^n$ is the Ellenberg–Gijswijt polyn
 
 ### Connections and transfers
 
-- **Sunflower-to-capset transfer (Lean 4):** [`Shannon.capset_transfer`](../formalizations/2026-12-28-capset-sunflower-bound/Challenge.lean#L62) proves
-  $$
-  \Theta(C_3)^7 \ge 192\,\Theta(\mathrm{SF_3}) - 32 + \frac{6}{\Theta(\mathrm{SF_3}) - 1}.
-  $$
-- **Capflower transfers (Lean 4):** [`capflower_parabola`](../formalizations/capflower/Capflower/Challenge.lean#L104) ($3\,\Theta(CF) \le \Theta(C_3)^2$) and [`capflower_square`](../formalizations/capflower/Capflower/Challenge.lean#L124-L125) ($729\,\Theta(C_3) < 728\,\Theta(CF)^2$); see [capflower.md](capflower.md).
+- **Sunflower-to-capset transfer (Lean 4):** [`Shannon.capset_transfer`](../formalizations/2026-12-28-capset-sunflower-bound/Challenge.lean#L62) proves $\Theta(C_3)^7 \ge 192\thinspace\Theta(\mathrm{SF_3}) - 32 + \frac{6}{\Theta(\mathrm{SF_3}) - 1}$.
+- **Capflower transfers (Lean 4):** [`capflower_parabola`](../formalizations/capflower/Capflower/Challenge.lean#L104) ($3\thinspace\Theta(CF) \le \Theta(C_3)^2$) and [`capflower_square`](../formalizations/capflower/Capflower/Challenge.lean#L124-L125) ($729\thinspace\Theta(C_3) < 728\thinspace\Theta(CF)^2$); see [capflower.md](capflower.md).
 - **3-term APs:** $C_3$ is the $p = 3$ symmetric special case of [3-term arithmetic progressions](3-term-aps/torus-and-large-p.md) ($x + z = 2y$ in $\mathbb F_p^n$).
 - **Key thresholds:** Whether $\Theta(C_3) \ge 9/4 = 2.25$ and $\Theta(C_3) < 2.4$ (in particular $\Theta(C_3) < G$) remain open ([Conjecture 1.1](../OPEN_PROBLEMS.md#conjecture-11-capsets); see also [Question 4.2](../OPEN_PROBLEMS.md#question-42-supermultiplicativity-of-capsets-and-sunflowers)).
 
@@ -58,21 +55,21 @@ The upper bound $r_3(\mathbb F_3^n) \le 3 G^n$ is the Ellenberg–Gijswijt polyn
 
 ## References
 
-- G. Pellegrino, *Sul massimo ordine delle calotte in $S_{4,3}$*, Matematiche (Catania) 25 (1970), 149–157.
+- G. Pellegrino, *Sul massimo ordine delle calotte in* $S_{4,3}$, Matematiche (Catania) 25 (1970), 149–157.
 - T. C. Brown and J. P. Buhler, *A density version of a geometric Ramsey theorem*, J. Combin. Theory Ser. A 32 (1982), 20–34.
-- A. R. Calderbank and P. C. Fishburn, *Maximal three-independent subsets of $\{0, 1, 2\}^n$*, Des. Codes Cryptogr. 4 (1994), 203–211.
+- A. R. Calderbank and P. C. Fishburn, *Maximal three-independent subsets of* $\lbrace 0, 1, 2 \rbrace^n$, Des. Codes Cryptogr. 4 (1994), 203–211.
 - R. Meshulam, *On subsets of finite abelian groups with no 3-term arithmetic progressions*, J. Combin. Theory Ser. A 71 (1995), 168–172.
-- Y. Edel, S. Ferret, I. Landjev, and L. Storme, *The classification of the largest caps in $\mathrm{AG}(5,3)$*, J. Combin. Theory Ser. A 99 (2002), 95–110.
+- Y. Edel, S. Ferret, I. Landjev, and L. Storme, *The classification of the largest caps in* $\mathrm{AG}(5,3)$, J. Combin. Theory Ser. A 99 (2002), 95–110.
 - Y. Edel, *Extensions of generalized product caps*, Des. Codes Cryptogr. 31 (2004), 5–14.
-- A. Potechin, *Maximal caps in $\mathrm{AG}(6,3)$*, Des. Codes Cryptogr. 46 (2008), 243–259.
+- A. Potechin, *Maximal caps in* $\mathrm{AG}(6,3)$, Des. Codes Cryptogr. 46 (2008), 243–259.
 - M. Bateman and N. H. Katz, *New bounds on cap sets*, J. Amer. Math. Soc. 25 (2012), 585–613 ([arXiv:1101.5851](https://arxiv.org/abs/1101.5851)).
-- E. Croot, V. F. Lev, and P. P. Pach, *Progression-free sets in $\mathbb{Z}_4^n$ are exponentially small*, Ann. of Math. 185 (2017), 331–337 ([arXiv:1605.01506](https://arxiv.org/abs/1605.01506)).
-- J. S. Ellenberg and D. Gijswijt, *On large subsets of $\mathbb F_q^n$ with no three-term arithmetic progression*, Ann. of Math. 185 (2017), 339–343 ([arXiv:1605.09223](https://arxiv.org/abs/1605.09223)).
+- E. Croot, V. F. Lev, and P. P. Pach, *Progression-free sets in $`\mathbb{Z}_4^n`$ are exponentially small*, Ann. of Math. 185 (2017), 331–337 ([arXiv:1605.01506](https://arxiv.org/abs/1605.01506)).
+- J. S. Ellenberg and D. Gijswijt, *On large subsets of $`\mathbb F_q^n`$ with no three-term arithmetic progression*, Ann. of Math. 185 (2017), 339–343 ([arXiv:1605.09223](https://arxiv.org/abs/1605.09223)).
 - Z. Jiang, *Improved explicit upper bounds for the Cap Set Problem* (2021), [arXiv:2103.06481](https://arxiv.org/abs/2103.06481).
 - F. Tyrrell, *New lower bounds for cap sets*, Discrete Anal. (2023), Paper No. 20 ([arXiv:2209.10045](https://arxiv.org/abs/2209.10045)).
-- C. Elsholtz, L. Proske, and L. Sauermann, *New lower bounds for three-term progression free sets in $\mathbb F_p^n$* (2024), [arXiv:2401.12802](https://arxiv.org/abs/2401.12802).
+- C. Elsholtz, L. Proske, and L. Sauermann, *New lower bounds for three-term progression free sets in* $\mathbb F_p^n$ (2024), [arXiv:2401.12802](https://arxiv.org/abs/2401.12802).
 - B. Romera-Paredes et al. (Google DeepMind), *Mathematical discoveries from program search with large language models*, Nature 625 (2024), 468–475.
-- Y. Zhai et al., *$X$-evolve: Solution space evolution powered by large language models* (2025), [arXiv:2508.07932](https://arxiv.org/abs/2508.07932).
+- Y. Zhai et al., *$`X`$-evolve: Solution space evolution powered by large language models* (2025), [arXiv:2508.07932](https://arxiv.org/abs/2508.07932).
 - P. Hametner and F. Tyrrell, *Beating product constructions for linear equations over finite fields* (2026), [arXiv:2606.12194](https://arxiv.org/abs/2606.12194).
 - Z. Lu, *A Constructive Lower Bound for the Growth Constant of Ternary Cap Sets* (Nov–Dec 2026), [arXiv:2611.30110](https://arxiv.org/abs/2611.30110).
 - A. S. Donahue, *Ellenberg–Gijswijt Cap-Set Formalization, Torus-Reducible Decay, and Higher-Class Unitriangular Slice-Rank Bounds in Zero-Mathlib Lean 4* (Dec 2026), [PALOMAR-2026-12-19-000037](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000037&version=1).

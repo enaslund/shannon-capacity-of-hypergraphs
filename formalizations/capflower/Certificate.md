@@ -28,11 +28,11 @@ $a_q,b_q>0$ at each ternary frequency $q$, with $K(a_q,a_q,b_q)=1$.
 Hence
 
 $$
-L_p(x,y)=p\,x/x_p+(1-p)y/y_p\le S(x,y),
+L_p(x,y)=p\thinspace x/x_p+(1-p)y/y_p\le S(x,y),
 $$
 
 $$
-T_q(a,b)=(1-q)a/a_q+q\,b/b_q\le K(a,a,b).
+T_q(a,b)=(1-q)a/a_q+q\thinspace b/b_q\le K(a,a,b).
 $$
 
 Read the lists in [Parameters](Capflower/Parameters.lean) from index zero.
@@ -166,7 +166,7 @@ positive integer multiplier for row $j$ and compute
 
 $$
 B_0=\sum_j m_j(1-1/F_j(z^{\ast})),\qquad
-h_i=\sum_j m_j\frac{z_i^{\ast}\,\partial_i F_j(z^{\ast})}{F_j(z^{\ast})}.
+h_i=\sum_j m_j\frac{z_i^{\ast}\thinspace\partial_i F_j(z^{\ast})}{F_j(z^{\ast})}.
 $$
 
 This works because $\log t\ge 1-1/t$ for $t>0$. All active coordinates

@@ -109,8 +109,7 @@ the return blocks $D$, both in integer units. For each output $f$,
 the loss on decreasing $(p,u)$ to $(a,b)$ is at most
 
 $$
-(p-a)\big(f(p+1,u)-f(p,u)\big)
- + (u-b)\big(f(p,u+1)-f(p,u)\big).
+(p-a)\big(f(p+1,u)-f(p,u)\big) + (u-b)\big(f(p,u+1)-f(p,u)\big).
 $$
 
 Lean proves this estimate by induction through the sums and products.

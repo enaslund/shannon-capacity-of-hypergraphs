@@ -4,9 +4,9 @@
 
 ## Problem
 
-The **Erdős–Szemerédi 3-sunflower problem** asks for the largest family $\mathcal{F}$ of subsets of $\{1, \dots, n\}$ containing no **3-sunflower** ($\Delta$-system): three distinct sets $A, B, C \in \mathcal{F}$ with $A \cap B = A \cap C = B \cap C$.
+The **Erdős–Szemerédi 3-sunflower problem** asks for the largest family $\mathcal{F}$ of subsets of $\lbrace 1, \dots, n \rbrace$ containing no **3-sunflower** ($\Delta$-system): three distinct sets $A, B, C \in \mathcal{F}$ with $A \cap B = A \cap C = B \cap C$.
 
-As a symmetric ternary hypergraph $\mathrm{SF_3}$ on $\{0, 1\}$ (denoted `S2` in the Lean 4 formalizations), a triple $(a, b, c)$ is weak if $a + b + c \ne 2$ (zero, one, or three ones). Across indicator vectors, testing distinct triples rules out 3-sunflowers and testing repeated triples $(A, A, B)$ rules out containments $A \subsetneq B$. Because passing to the largest uniform layer loses at most a factor of $n + 1$, the Shannon capacity $\Theta(\mathrm{SF_3})$ equals the limiting exponential growth rate of ordinary 3-sunflower-free families. More generally, $\mathrm{SF}_k$ denotes the $k$-sunflower $k$-uniform hypergraph on $\{0, 1\}$ whose weak $k$-tuples have sum in $\{0, 1, k\}$.
+As a symmetric ternary hypergraph $\mathrm{SF_3}$ on $\lbrace 0, 1 \rbrace$ (denoted `S2` in the Lean 4 formalizations), a triple $(a, b, c)$ is weak if $a + b + c \ne 2$ (zero, one, or three ones). Across indicator vectors, testing distinct triples rules out 3-sunflowers and testing repeated triples $(A, A, B)$ rules out containments $A \subsetneq B$. Because passing to the largest uniform layer loses at most a factor of $n + 1$, the Shannon capacity $\Theta(\mathrm{SF_3})$ equals the limiting exponential growth rate of ordinary 3-sunflower-free families. More generally, $\mathrm{SF}_k$ denotes the $k$-sunflower $k$-uniform hypergraph on $\lbrace 0, 1 \rbrace$ whose weak $k$-tuples have sum in $\lbrace 0, 1, k \rbrace$.
 
 ## Current bounds
 
@@ -27,10 +27,10 @@ The upper bound $B_S = 1 + Q$ is proved by Della Fiore (2026) using local polyno
 
 ### Connections and transfers
 
-- **Capset transfer (Lean 4):** [`Shannon.capset_transfer`](../formalizations/2026-12-28-capset-sunflower-bound/Challenge.lean#L62) gives $\Theta(C_3)^7 \ge 192\,\Theta(\mathrm{SF_3}) - 32 + \frac{6}{\Theta(\mathrm{SF_3}) - 1}$ (see [capsets.md](capsets.md)).
+- **Capset transfer (Lean 4):** [`Shannon.capset_transfer`](../formalizations/2026-12-28-capset-sunflower-bound/Challenge.lean#L62) gives $\Theta(C_3)^7 \ge 192\thinspace\Theta(\mathrm{SF_3}) - 32 + \frac{6}{\Theta(\mathrm{SF_3}) - 1}$ (see [capsets.md](capsets.md)).
 - **Capflower comparisons (Lean 4):** [`sunflower_le_capflower`](../formalizations/capflower/Capflower/Challenge.lean#L107) and [`capflower_lt_sunflower_add_one`](../formalizations/capflower/Capflower/Challenge.lean#L203) give $\Theta(\mathrm{SF_3}) \le \Theta(CF) < \Theta(\mathrm{SF_3}) + 1$ (see [capflower.md](capflower.md)).
-- **Complete hypergraphs (Lean 4):** [`Shannon.Complete.limits`](../formalizations/complete-graph/CompleteGraph.lean) identifies the Erdős–Rado constant $c_3 = \sup_n \Theta(K_n^{(3)}) = \min\{v \ge 1 : \Theta(\mathrm{SF_3}; v, 1) = v\}$ (see [complete-hypergraph.md](complete-hypergraph.md)).
-- **Open problems:** Asymptotics of $\Theta(\mathrm{SF}_k)$ as $k \to \infty$ ([Conjecture 1.3](../OPEN_PROBLEMS.md#conjecture-13-asymptotics-of-k-sunflowers)), strict separation $\Theta(\mathrm{SF_3}) < \Theta(CF)$ ([Conjecture 1.4](../OPEN_PROBLEMS.md#conjecture-14-sunflowers-vs-capflower)), and supermultiplicativity $\Theta(C_3 \boxtimes \mathrm{SF_3}) > \Theta(C_3)\,\Theta(\mathrm{SF_3})$ ([Question 4.2](../OPEN_PROBLEMS.md#question-42-supermultiplicativity-of-capsets-and-sunflowers)).
+- **Complete hypergraphs (Lean 4):** [`Shannon.Complete.limits`](../formalizations/complete-graph/CompleteGraph.lean) identifies the Erdős–Rado constant $c_3 = \sup_n \Theta(K_n^{(3)}) = \min\lbrace v \ge 1 : \Theta(\mathrm{SF_3}; v, 1) = v \rbrace$ (see [complete-hypergraph.md](complete-hypergraph.md)).
+- **Open problems:** Asymptotics of $\Theta(\mathrm{SF}_k)$ as $k \to \infty$ ([Conjecture 1.3](../OPEN_PROBLEMS.md#conjecture-13-asymptotics-of-k-sunflowers)), strict separation $\Theta(\mathrm{SF_3}) < \Theta(CF)$ ([Conjecture 1.4](../OPEN_PROBLEMS.md#conjecture-14-sunflowers-vs-capflower)), and supermultiplicativity $\Theta(C_3 \boxtimes \mathrm{SF_3}) > \Theta(C_3)\thinspace\Theta(\mathrm{SF_3})$ ([Question 4.2](../OPEN_PROBLEMS.md#question-42-supermultiplicativity-of-capsets-and-sunflowers)).
 
 ## History
 
@@ -44,17 +44,17 @@ The upper bound $B_S = 1 + Q$ is proved by Della Fiore (2026) using local polyno
 - **Quotient recursion in Lean 4 (Dec 2026 – Jan 2027)** This repository's Dec 28 quotient recursion jumped to `> 1.5860541` in Lean 4; direct logarithmic pricing on those comparisons by Mitchell (`> 1.5860586`, Lean 4) and weighted finite-alphabet codes by Yamaguchi (`> 1.5861010`, Lean 4) followed before this repository's Solstice/Parhelion upgrades reached `> 1.5862752` and **`> 1.58629136`** (Jan 1) in Lean 4.
 
 ### Upper bounds
-- **Erdős–Szemerédi (1978):** Introduced the problem of bounding the largest $k$-sunflower-free family in $2^{[n]}$, gave a sub-$2^n$ bound, and conjectured $|\mathcal{F}| \le c_k^n$ with $c_k < 2$.
+- **Erdős–Szemerédi (1978):** Introduced the problem of bounding the largest $k$-sunflower-free family in $2^{[n]}$, gave a sub-$`2^n`$ bound, and conjectured $|\mathcal{F}| \le c_k^n$ with $c_k < 2$.
 - **Alon–Shpilka–Umans (2013):** Showed that an exponential upper bound for capsets in $\mathbb F_3^n$ implies the 3-petal Erdős–Szemerédi conjecture.
 - **Naslund–Sawin (2017):** Applied the slice-rank / polynomial method directly to prove $|\mathcal{F}| \le 3n \sum_{k \le n/3} \binom{n}{k} \le (3 / 2^{2/3})^{n(1 + o(1))} \approx 1.889882^n$, resolving the 3-petal conjecture explicitly.
 - **Bucić–He–Lee (Oct 2026):** Proved the full Erdős–Szemerédi $k$-sunflower conjecture ($\Theta(\mathrm{SF}_k) < 2$ for every fixed $k \ge 3$) in *Proof of the Erdős–Szemerédi sunflower conjecture* ([arXiv:2610.26686](https://arxiv.org/abs/2610.26686)).
 - **Della Fiore (Dec 2026):** Proved both the capset reduction $s_3(n) \le (n+1)((1 + \Theta(C_3))/2)^n$ and an unconditional local polynomial separator bound in Lean 4 (`PALOMAR-2026-12-20-000072`), lowering the $k = 3$ base to **$B_S = 1 + (1 - 2/(3\sqrt{3}))^{1/3} \approx 1.8504495064\ldots$**.
-- **Mitchell (Dec 2026):** Sharpened Della Fiore's $(n+1) B_S^n$ prefactor to the constant multiplier **$s_3(n) \le \frac{5}{4} B_S^n$** for all $n \ge 1$ (and eventually $< 1.14302\,B_S^n$) in Lean 4 (`PALOMAR-2026-12-25-000027`), with the same limiting base $B_S = 1 + Q$.
+- **Mitchell (Dec 2026):** Sharpened Della Fiore's $(n+1) B_S^n$ prefactor to the constant multiplier **$s_3(n) \le \frac{5}{4} B_S^n$** for all $n \ge 1$ (and eventually $< 1.14302\thinspace B_S^n$) in Lean 4 (`PALOMAR-2026-12-25-000027`), with the same limiting base $B_S = 1 + Q$.
 
 ## References
 
 - H. L. Abbott, D. Hanson, and N. Sauer, *Intersection theorems for systems of sets*, J. Combin. Theory Ser. A 12 (1972), 381–389.
-- H. L. Abbott and D. Hanson, *On finite $\Delta$-systems II*, Discrete Math. 17 (1977), 121–126.
+- H. L. Abbott and D. Hanson, *On finite $`\Delta`$-systems II*, Discrete Math. 17 (1977), 121–126.
 - P. Erdős and E. Szemerédi, *Combinatorial properties of systems of sets*, J. Combin. Theory Ser. A 24 (1978), 308–313.
 - W. A. Deuber, P. Erdős, D. S. Gunderson, A. V. Kostochka, and A. G. Meyer, *Intersection statements for systems of sets*, J. Combin. Theory Ser. A 79 (1997), 118–132.
 - N. Alon, A. Shpilka, and C. Umans, *On sunflowers and matrix multiplication*, Comput. Complexity 22 (2013), 219–243.

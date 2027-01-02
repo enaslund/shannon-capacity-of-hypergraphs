@@ -1,0 +1,16 @@
+{
+  "challenge_module": "F5Lines.Challenge",
+  "solution_module": "F5Lines.Solution",
+  "theorem_names": [
+    "Shannon.f5_zero_sum_record",
+    "Shannon.f5_5ap_lift",
+    "Shannon.f5_5ap_record",
+    "Shannon.f5_5ap_growth",
+    "Shannon.large_f5_5ap_free"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

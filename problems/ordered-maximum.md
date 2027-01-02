@@ -4,7 +4,7 @@
 
 ## Problem
 
-For an integer $n \ge 1$, the **ordered unique-maximum hypergraph** $O_n$ is the symmetric ternary hypergraph on $\{0, 1, \dots, n - 1\}$ whose weak triples consist of:
+For an integer $n \ge 1$, the **ordered unique-maximum hypergraph** $O_n$ is the symmetric ternary hypergraph on $\lbrace 0, 1, \dots, n - 1 \rbrace$ whose weak triples consist of:
 - constant (diagonal) triples $(x, x, x)$, and
 - triples $(x, y, z)$ with a **unique maximum** (strictly one largest letter among $x, y, z$).
 
@@ -18,23 +18,27 @@ All structural theorems below are formalized in [formalizations/complete-graph/]
 |---|---:|---:|---|---|
 | $O_1$ | `= 1` | `= 1` | Lean 4 | [`o_one`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L43) |
 | $O_2$ ($= \mathrm{SF_3}$) | `> 1.58629136` | `< 1.850449507` | Lean 4 / Literature | [`o_two`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L45), [sunflowers.md](sunflowers.md) |
-| $O_3$ | `> 1.9300289` ($1 + s(s - 1)$) | `< 2.683447` | Lean 4 (transfer) / Literature | [`ordered_step`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L74), [`F_secant`](../formalizations/complete-graph/CompleteGraph/Four.lean#L40); upper: Costa–Della Fiore (Dec 2026) |
+| $O_3$ | `> 1.9300289` ($`1 + s(s - 1)`$) | `< 2.683447` | Lean 4 (transfer) / Literature | [`ordered_step`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L74), [`F_secant`](../formalizations/complete-graph/CompleteGraph/Four.lean#L40); upper: Costa–Della Fiore (Dec 2026) |
 | General $n \ge 1$ | $o_{n+1} \ge F(o_n) > o_n$ | $o_n \le k_n = \Theta(K_n^{(3)})$ | Lean 4 | [`ordered_step`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L74), [`o_strict_step`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L83), [`o_le_k`](../formalizations/complete-graph/CompleteGraph/Challenge.lean#L121) |
 | Limit $n \to \infty$ | $\sup_n o_n = \lim_n o_n = c_3$ | — | Lean 4 | [`c₃_eq_ordered`](../formalizations/complete-graph/CompleteGraph/Challenge.lean#L120), [`tendsto_o`](../formalizations/complete-graph/CompleteGraph/Challenge.lean#L122) |
 
 ### How the bounds are proved
 
 Every weak triple of $K_n^{(3)}$ (constant or all-distinct) has a unique maximum when distinct, giving the immediate inclusion $K_n^{(3)} \subseteq O_n$ and hence $o_n \le k_n$ ([`o_le_k`](../formalizations/complete-graph/CompleteGraph/Challenge.lean#L121)). In the other direction, placing the new largest letter $n$ on the `1`-coordinates of an $\mathrm{SF_3}$-code and substituting an $O_n$-code across the `0`-coordinates gives the weighted transfer
+
 $$
 o_{n+1} \ge F(o_n) = \Theta(\mathrm{SF_3}; o_n, 1)
 $$
-([`ordered_step`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L74)). Because $o_n \le k_n < c_3$ while $c_3 = \min\{t \ge 1 : F(t) = t\}$, each step is strictly increasing (`o_strict_step`) and forces the limit to reach the full Erdős–Rado 3-sunflower constant:
+
+([`ordered_step`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L74)). Because $o_n \le k_n < c_3$ while $c_3 = \min\lbrace t \ge 1 : F(t) = t \rbrace$, each step is strictly increasing (`o_strict_step`) and forces the limit to reach the full Erdős–Rado 3-sunflower constant:
+
 $$
 \sup_{n \ge 1} o_n = \lim_{n \to \infty} o_n = c_3 = \sup_{n \ge 1} k_n
 $$
+
 ([`c₃_eq_ordered`](../formalizations/complete-graph/CompleteGraph/Challenge.lean#L120), [`tendsto_o`](../formalizations/complete-graph/CompleteGraph/Challenge.lean#L122)). Moreover, [`ordered_mass`](../formalizations/complete-graph/CompleteGraph/Challenge.lean#L294) proves that weighted capacities of $O_n$ and $K_n^{(3)}$ agree up to $(1 + 1/n)^n < e$ for every $n \ge 1$.
 
-For $O_3$, combining `o_two`, `ordered_step`, and the secant bound [`F_secant`](../formalizations/complete-graph/CompleteGraph/Four.lean#L40) at $u = 1, x = s = \Theta(\mathrm{SF_3})$ yields $o_3 \ge F(s) \ge 1 + s(s - 1) > 1.9300289$ from the Lean 4 sunflower record $s > 1.58629136$. On the upper side, Costa–Della Fiore (Dec 2026, `arXiv:2612.41326`, Theorem 4.1) proved $o_3 \le \max_{0 \le p \le 1} \min\{f(p), f(p/2)\} < 2.683447$, where $f(p) = 2^p p^{-p} (1 - p)^{-(1 - p)}$, using Strassen's upper support functional on a five-entry tight tensor.
+For $O_3$, combining `o_two`, `ordered_step`, and the secant bound [`F_secant`](../formalizations/complete-graph/CompleteGraph/Four.lean#L40) at $u = 1, x = s = \Theta(\mathrm{SF_3})$ yields $o_3 \ge F(s) \ge 1 + s(s - 1) > 1.9300289$ from the Lean 4 sunflower record $s > 1.58629136$. On the upper side, Costa–Della Fiore (Dec 2026, `arXiv:2612.41326`, Theorem 4.1) proved $o_3 \le \max_{0 \le p \le 1} \min\lbrace f(p), f(p/2) \rbrace < 2.683447$, where $f(p) = 2^p p^{-p} (1 - p)^{-(1 - p)}$, using Strassen's upper support functional on a five-entry tight tensor.
 
 ### Connections and transfers
 

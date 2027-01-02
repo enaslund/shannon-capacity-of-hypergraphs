@@ -1,6 +1,6 @@
 name = "shannon"
 version = "0.1.0"
-defaultTargets = ["Shannon"]
+defaultTargets = ["Challenge", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -9,4 +9,9 @@ rev = "c55e6e786f49471c72fbddbec5415808896aec1e"
 
 [[lean_lib]]
 name = "Shannon"
-globs = ["Shannon.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

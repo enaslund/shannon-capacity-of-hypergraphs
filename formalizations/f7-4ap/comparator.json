@@ -1,0 +1,21 @@
+{
+  "challenge_module": "F7AP.Challenge",
+  "solution_module": "F7AP.Solution",
+  "theorem_names": [
+    "Shannon.f7_4ap_record",
+    "Shannon.f7_4ap_growth",
+    "Shannon.large_f7_4ap_free",
+    "Shannon.f7_4ap_plane",
+    "Shannon.f7_4ap_powers",
+    "Shannon.f7_4ap_determinant",
+    "Shannon.f7_4ap_radius",
+    "Shannon.f7_4ap_matrix",
+    "Shannon.f7_4ap_test",
+    "Shannon.f7_4ap_exact"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

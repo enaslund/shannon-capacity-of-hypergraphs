@@ -2,12 +2,20 @@
 
 Chronological log of repository releases, catalogue additions, and Lean 4 formalization bundles. For the mathematical timeline of each constant, see the `History` section of its page in [`problems/`](problems/).
 
+## 2027-01-02
+- Added four end-to-end Lean 4 formalization bundles for 4-term and 5-term arithmetic progressions, updated [problems/4-term-aps/f5.md](problems/4-term-aps/f5.md), and created [problems/4-term-aps/f7.md](problems/4-term-aps/f7.md), [problems/5-term-aps/f5.md](problems/5-term-aps/f5.md), and [problems/5-term-aps/f7.md](problems/5-term-aps/f7.md):
+  - [formalizations/f5-4ap/](formalizations/f5-4ap/) ($\Theta(P_{5,4}) > 3.8487917777767849$, 7 theorems including an independent formalization of the Führer–Taranchuk $5^{5/6}$ norm graph)
+  - [formalizations/f7-4ap/](formalizations/f7-4ap/) ($\Theta(P_{7,4}) > 5.1582062477145313$, 10 theorems including $\ge \sqrt{26}$ and the exact spectral root $`r^{238} = \rho(A(r))`$)
+  - [formalizations/f5-5ap/](formalizations/f5-5ap/) ($\Theta(P_{5,5}) > 4.3633294466140932$, 5 theorems including $\Theta(Z) > 2.2082996731$ and $`\Theta(P_{5,5})^6 \ge 5^5\thinspace\Theta(Z)`$)
+  - [formalizations/f7-5ap/](formalizations/f7-5ap/) ($\Theta(P_{7,5}) > 5.767241112198$, 8 theorems including single quartic block $> 5.76530$ and punctured cube $\ge 169^{1/3}$)
+- Finalized [formalizations/torus-and-large-p-3ap/](formalizations/torus-and-large-p-3ap/) (50 kernel-checked Lean 4 theorems proving $\Theta(P_m) > 0.584400\thinspace m$ for all odd $m \ge 3$, $c_{\mathbb T} > 0.583100$, explicit Behrend sets $> N \cdot 2^{-2.495091\sqrt{\log_2 N}}$, and the limiting slice-rank upper bound $J_\infty$) and updated [problems/3-term-aps/torus-and-large-p.md](problems/3-term-aps/torus-and-large-p.md) and [CONTENTS.md](CONTENTS.md).
+
 ## 2027-01-01
 - Added [corners on the torus](problems/corners/torus-and-large-p.md) and for large $p$, the [paper](notes/corners-torus-and-large-p.pdf) ([LaTeX](notes/corners-torus-and-large-p.tex)), and [39 Lean 4 statements and proofs](formalizations/corners-torus-and-large-p/). The rate for lifting sums is $\sqrt{3}/2$, and $\Theta_\angle(p)/p^2>\sqrt{3}/2$ for every prime $p$ (including $\Theta_\angle(2)>3.465$).
 - Standardized $k$-sunflower notation to $\mathrm{SF}_k$ (so 3-sunflowers are $\mathrm{SF_3}$) across the documentation, reformatted [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md), and updated all cross-references.
 - Split $K_4^{(3)}$ into its own problem page ([problems/k4.md](problems/k4.md)) separate from general $K_n^{(3)}$ ([problems/complete-hypergraph.md](problems/complete-hypergraph.md)), and cleaned up bound attributions across [CONTENTS.md](CONTENTS.md).
 - Added problem pages for [problems/cyclic3.md](problems/cyclic3.md) ($\mathrm{Cyclic_3}$) and [problems/ordered-maximum.md](problems/ordered-maximum.md) ($O_n$).
-- Added problem pages for Seva Lev's $\{0, 1\}$-difference 3-APs ([problems/3-term-aps/seva-lev-f3.md](problems/3-term-aps/seva-lev-f3.md)) and 4-term arithmetic progressions in $\mathbb F_5^n$ ([problems/4-term-aps/f5.md](problems/4-term-aps/f5.md)).
+- Added problem pages for Seva Lev's $`\{0, 1\}`$-difference 3-APs ([problems/3-term-aps/seva-lev-f3.md](problems/3-term-aps/seva-lev-f3.md)) and 4-term arithmetic progressions in $\mathbb F_5^n$ ([problems/4-term-aps/f5.md](problems/4-term-aps/f5.md)).
 - Added six end-to-end Lean 4 formalization bundles with comparator checks and updated problem pages:
   - [formalizations/f2-corners/](formalizations/f2-corners/) (`X > 3.53915`, `corners_record`, `large_corner_free_sets`, `corners_bound`)
   - [formalizations/f3-corners/](formalizations/f3-corners/) (`X > 7.7945850428046`, `corner_record_improved`, `corner_record`, `large_corner_free_sets`)
@@ -31,7 +39,7 @@ Chronological log of repository releases, catalogue additions, and Lean 4 formal
 - Finalized [formalizations/2026-12-28-capset-sunflower-bound/](formalizations/2026-12-28-capset-sunflower-bound/) (`6e1c7b0`, `69afb6a`, `6dffc92`), certifying five kernel-checked theorems in Lean 4:
   - $\Theta(C_3) > 2.2453769$
   - $\Theta(\mathrm{SF_3}) > 1.5860541$
-  - $\Theta(C_3)^7 \ge 192\,\Theta(\mathrm{SF_3}) - 32 + 6/(\Theta(\mathrm{SF_3}) - 1)$
+  - $\Theta(C_3)^7 \ge 192\thinspace\Theta(\mathrm{SF_3}) - 32 + 6/(\Theta(\mathrm{SF_3}) - 1)$
   - $\Theta(A_2) > 1.929389206$
   - $\Theta(A_k) = 2$ for every integer $k \ge 3$
 

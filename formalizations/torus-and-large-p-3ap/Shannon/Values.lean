@@ -34,8 +34,6 @@ theorem nonneg (G : Graph) : 0 ≤ V.val G := G.nonneg.trans (V.bounds G).1
 theorem one_le (G : Graph) [Nonempty G] : 1 ≤ V.val G :=
   (one_le_capacity G.diag).trans (V.bounds G).1
 
-theorem pos (G : Graph) [Nonempty G] : 0 < V.val G := zero_lt_one.trans_le (V.one_le G)
-
 theorem mono {f : G → F} (h : Reads G F f) : V.val G ≤ V.val F := by
   have b : Blocks F (fun _ : Unit => G) (fun _ => f) (fun _ => 0) :=
     ⟨fun _ => h, fun _ _ _ _ _ _ _ => .inr (.inr ⟨rfl,rfl⟩)⟩
@@ -67,12 +65,6 @@ theorem vec (G : Graph) (n : ℕ) : V.val (G.vec n) = V.val G ^ n := by
       exact Fin.cases e.1 (fun j => e.2 j) i
     · intro x y z e
       exact ⟨e 0, fun i => e i.succ⟩
-
-theorem list (G : Graph) {ι : Type} [Fintype ι] (w : ι → G) (r : ι → ℕ)
-    (ho : DirectedOrder (fun i j k => G.H (w i) (w j) (w k)) r) :
-    (Fintype.card ι : ℝ) ≤ V.val G := by
-  let F : Graph := ⟨ι, fun i j k => G.H (w i) (w j) (w k), fun _ => G.diag _⟩
-  exact (V.ordered F ho).ge.trans (V.mono (G := F) (f := w) (fun _ _ _ e => e))
 
 variable {A : Type} [Finite A] [Add A]
 

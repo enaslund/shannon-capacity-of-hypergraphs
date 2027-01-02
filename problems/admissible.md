@@ -4,10 +4,10 @@
 
 ## Problem
 
-For an integer $k \ge 1$, the **admissible hypergraph** $A_k$ has alphabet $\{0, 1, \dots, k\}$. A triple $(a, b, c)$ is weak if:
+For an integer $k \ge 1$, the **admissible hypergraph** $A_k$ has alphabet $\lbrace 0, 1, \dots, k \rbrace$. A triple $(a, b, c)$ is weak if:
 - all three entries are equal ($a = b = c$),
 - all three entries are nonzero ($a, b, c \ne 0$), or
-- one entry is $0$ and the other two entries agree (permutations of $(0, i, i)$).
+- one entry is $0$ and the other two entries agree (permutations of $`(0, i, i)`$).
 
 For $k = 2$, independent sets in powers of $A_2$ are the **admissible sets** used in Edel's extended product construction for capsets: their zero-support sets form an antichain, and every triple of distinct words has a coordinate matching $(0, 0, 1)$, $(0, 0, 2)$, or $(0, 1, 2)$ up to permutation.
 
@@ -33,9 +33,9 @@ For $A_2$, an elementary two-coordinate square gives $\Theta(A_2)^2 \ge 2 + \sqr
 
 ## History
 
-- **Edel (2004):** Introduced admissible sets $I(n, w) \subseteq \{0, 1, 2\}^n$ in *Extensions of generalized product caps* to combine small capsets into asymptotically large capsets in $\mathbb F_3^n$.
-- **Tyrrell (2023):** Gave the explicit two-condition characterization encoded by $A_2$ and used SAT-based searches (such as $I(11, 7)$) to improve the capset lower bound past Edel's 2004 record.
-- **LLM-guided admissible-set search (2024–2025):** Google DeepMind's FunSearch (Romera-Paredes et al., 2024) evolved large symmetric admissible sets (including $I(15, 10)$ and partial sets in $A(24, 17)$) lifting the capset bound to `2.2202`, and $X$-evolve (Zhai et al., 2025) found a larger partial admissible set reaching `2.2203`.
+- **Edel (2004):** Introduced admissible sets $I(n, w) \subseteq \lbrace 0, 1, 2 \rbrace^n$ in *Extensions of generalized product caps* to combine small capsets into asymptotically large capsets in $\mathbb F_3^n$.
+- **Tyrrell (2023):** Gave the explicit two-condition characterization encoded by $A_2$ and used SAT-based searches (such as $`I(11, 7)`$) to improve the capset lower bound past Edel's 2004 record.
+- **LLM-guided admissible-set search (2024–2025):** Google DeepMind's FunSearch (Romera-Paredes et al., 2024) evolved large symmetric admissible sets (including $I(15, 10)$ and partial sets in $`A(24, 17)`$) lifting the capset bound to `2.2202`, and $X$-evolve (Zhai et al., 2025) found a larger partial admissible set reaching `2.2203`.
 - **This repository (Dec 2026):** Studied $\Theta(A_k)$ directly as a hypergraph Shannon capacity, proving $\Theta(A_k) = 2$ for all $k \ge 3$ and $\Theta(A_2) > 1.929389206\ldots$ in Lean 4.
 
 ## References
@@ -43,4 +43,4 @@ For $A_2$, an elementary two-coordinate square gives $\Theta(A_2)^2 \ge 2 + \sqr
 - Y. Edel, *Extensions of generalized product caps*, Des. Codes Cryptogr. 31 (2004), 5–14.
 - F. Tyrrell, *New lower bounds for cap sets*, Discrete Anal. (2023), Paper No. 20 ([arXiv:2209.10045](https://arxiv.org/abs/2209.10045)).
 - B. Romera-Paredes et al. (Google DeepMind), *Mathematical discoveries from program search with large language models*, Nature 625 (2024), 468–475.
-- Y. Zhai et al., *$X$-evolve: Solution space evolution powered by large language models* (2025), [arXiv:2508.07932](https://arxiv.org/abs/2508.07932).
+- Y. Zhai et al., *$`X`$-evolve: Solution space evolution powered by large language models* (2025), [arXiv:2508.07932](https://arxiv.org/abs/2508.07932).

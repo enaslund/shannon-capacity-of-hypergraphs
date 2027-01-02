@@ -14,7 +14,7 @@ For **every sufficiently large** $n$, both statements hold.
 
 - There is a **capset** in $\mathbb F_3^n$ with more than $(2.24540232)^n$ points.
   It contains no three-term arithmetic progression $x, x+d, x+2d$ with $d \ne 0$.
-- There is a **sunflower-free family** of more than $(1.58629136)^n$ subsets of $\{1,\ldots,n\}$.
+- There is a **sunflower-free family** of more than $(1.58629136)^n$ subsets of $\lbrace 1,\ldots,n \rbrace$.
   No three distinct members $A,B,C$ satisfy $A\cap B = A\cap C = B\cap C$.
 
 ## Quotient recursion

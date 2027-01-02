@@ -112,7 +112,7 @@ row prices $v_i$.
 
 We use eleven ordinary rules, one per row other than 8. A column
 $C_b$ leaves one digit and its successor open, a tail $X$ leaves the
-row-6 decision from term 7 onward open, and $S=\{0,1,2,3,4\}$ is a
+row-6 decision from term 7 onward open, and $S=\lbrace 0,1,2,3,4 \rbrace$ is a
 pending parameter. Each digit is charged when it is written.
 
 | Match | Inputs | Ordered choices |

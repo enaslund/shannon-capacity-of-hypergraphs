@@ -40,8 +40,6 @@ variable (V : Valuation) (G F : Graph)
   have : IsEmpty (G.part ∅) := ⟨fun x => x.property⟩
   exact le_antisymm (by simpa [mass] using (V.bounds (G.part ∅)).2) (V.nonneg _)
 
-lemma mass_nonneg (S : Set G) : 0 ≤ V.mass G S := V.nonneg _
-
 lemma sections (S : Set (F ⊠ G)) (W : F → ℝ)
     (ord : ∀ x ∈ S, ∀ y ∈ S, ∀ z ∈ S, (F ⊠ G).H x y z →
       W x.1 < W y.1 ∨ W z.1 < W y.1 ∨ (x.1 = y.1 ∧ y.1 = z.1)) :
@@ -59,3 +57,4 @@ lemma sections (S : Set (F ⊠ G)) (W : F → ℝ)
 end Valuation
 end
 end Shannon
+

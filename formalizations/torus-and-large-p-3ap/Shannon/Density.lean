@@ -17,10 +17,6 @@ noncomputable section
 open Finset Filter Topology
 open scoped Classical
 
-def HasDensity (A : Set ℤ) (b : ℝ) : Prop :=
-  Tendsto (fun m : ℕ =>
-    (((Icc (-(m:ℤ)) m).filter (· ∈ A)).card : ℝ) / (2*m+1)) atTop (𝓝 b)
-
 namespace Density
 
 def avg (a : ℤ → ℝ) (m : ℕ) := (∑ j ∈ Icc (-(m:ℤ)) m, a j) / (2*m+1)

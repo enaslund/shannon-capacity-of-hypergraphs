@@ -77,9 +77,10 @@ lemma at_middle {x y z : UnitAddCircle} (hy : frac y ∈ Ioo η (1-η))
     rw [← hh,frac_coe (by constructor <;> linarith [hy.1,hy.2])]
   linarith
 
-theorem SmallSteps.trim {K : Set (Torus d)} (h : SmallSteps q η K)
+lemma SmallSteps.trim_in {K : Set (Torus d)} (h : SmallSteps q η K)
     (hq : 0 < q) (hK : MeasurableSet K) (hη : 0 < η) (hη' : η < 1/2) :
-    ∃ E : Set (Torus d), MeasurableSet E ∧ Lifts q E ∧
+    ∃ (E : Set (Torus d)) (t : Torus d), MeasurableSet E ∧ Lifts q E ∧
+      (∀ x ∈ E, t+x ∈ K) ∧
       (1-2*η)^d * volume.real K ≤ volume.real E := by
   let s := band (2*η) (2-2*η)
   let B : Set (Torus d) := univ.pi (fun _ => (fun x => q • x) ⁻¹' s)
@@ -94,7 +95,7 @@ theorem SmallSteps.trim {K : Set (Torus d)} (h : SmallSteps q η K)
     ring
   obtain ⟨t,ht⟩ := translated_box hK hB
   rw [hs] at ht
-  refine ⟨_,hB.inter (hK.preimage (measurable_const.add measurable_id)),?_,ht⟩
+  refine ⟨_,t,hB.inter (hK.preimage (measurable_const.add measurable_id)),?_,fun _ hx => hx.2,ht⟩
   intro x hx y hy z hz e i
   have h₁ := h hx.2 hy.2 hz.2 (by
     change (t+x)+(t+z) = (t+y)+(t+y)
@@ -110,5 +111,12 @@ theorem SmallSteps.trim {K : Set (Torus d)} (h : SmallSteps q η K)
     exact congrArg (q • ·) (congrFun e i)
   · rw [← smul_sub]
     exact (pi_norm_lt_iff hη).mp h₁ i
+
+theorem SmallSteps.trim {K : Set (Torus d)} (h : SmallSteps q η K)
+    (hq : 0 < q) (hK : MeasurableSet K) (hη : 0 < η) (hη' : η < 1/2) :
+    ∃ E : Set (Torus d), MeasurableSet E ∧ Lifts q E ∧
+      (1-2*η)^d * volume.real K ≤ volume.real E := by
+  obtain ⟨A,_,hA,hl,_,ha⟩ := h.trim_in hq hK hη hη'
+  exact ⟨A,hA,hl,ha⟩
 
 end Shannon

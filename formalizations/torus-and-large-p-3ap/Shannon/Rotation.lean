@@ -17,14 +17,6 @@ namespace Shannon
 noncomputable section
 open MeasureTheory Set Filter Topology
 
-def RotationSet {n : ℕ} (θ : Torus n) (δ : ℝ) (A : Set ℤ) : Prop :=
-  ∀ j r : ℤ, j-r ∈ A → j ∈ A → j+r ∈ A → ‖r • θ‖ < δ
-
-def IntegerRate (R : ℝ) : Prop :=
-  ∀ δ : ℝ, 0 < δ → δ < R → ∀ᶠ n in atTop,
-    ∃ (θ : Torus n) (A : Set ℤ) (b : ℝ),
-      Generic θ ∧ HasDensity A b ∧ (R-δ)^n ≤ b ∧ RotationSet θ δ A
-
 variable {n q : ℕ} {K : Set (Torus n)} {δ : ℝ}
 
 lemma SmallSteps.thicken (h : SmallSteps q δ K) (hc : IsCompact K) :

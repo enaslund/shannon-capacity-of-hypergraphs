@@ -98,3 +98,4 @@ theorem Blocks.sum_le (h : Blocks G B f r) : ∑ i, (B i).cap ≤ G.cap := by
   simpa only [he', prod_const, card_univ] using hC i (Fintype.card (slots l i))
 
 end Shannon.Graph
+

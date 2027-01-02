@@ -3,15 +3,13 @@ module
 public import Shannon.Behrend
 public import Shannon.Potential
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
+import Mathlib.Analysis.Complex.ExponentialBounds
 
 @[expose] public section
 
 namespace Shannon
 noncomputable section
 open Real Filter Topology
-
-/-- The logarithmic loss in the integer progression problem. -/
-def loss (N : ℕ) := logb 2 ((N:ℝ)/rothNumberNat N) / √(logb 2 N)
 
 lemma loss_nonneg (N : ℕ) : 0 ≤ loss N := by
   unfold loss
@@ -86,9 +84,9 @@ lemma balance {s L : ℝ} (hs : 1 ≤ s) (hL : 0 < L) :
   change _ ≤ 2*t*s + logb 2 s + (L + logb 2 (2/t+1))
   linarith
 
-
-theorem loss_at {a : ℝ} (ha : 0 < a) (h : a < cT) :
-    limsup loss atTop ≤ √(8*logb 2 a⁻¹) := by
+lemma loss_majorant {a : ℝ} (ha : 0 < a) (h : a < cT) :
+    ∃ u : ℕ → ℝ, Tendsto u atTop (𝓝 (√(8*logb 2 a⁻¹))) ∧
+      ∀ᶠ N in atTop, loss N ≤ u N := by
   obtain ⟨C,hC,hh⟩ := behrend_power ha h
   let L := logb 2 a⁻¹
   have hL : 0 < L :=
@@ -101,9 +99,7 @@ theorem loss_at {a : ℝ} (ha : 0 < a) (h : a < cT) :
     simpa using ((tendsto_const_nhds (x := √(8*L))).add
       ((isLittleO_logb_id_atTop (b := 2)).tendsto_div_nhds_zero.comp hsTop)).add
       ((tendsto_const_nhds (x := D)).div_atTop hsTop)
-  have hb : IsBoundedUnder (· ≥ ·) atTop loss :=
-    isBoundedUnder_of_eventually_ge (Eventually.of_forall loss_nonneg)
-  refine (limsup_le_limsup ?_ hb.isCoboundedUnder_le ht.isBoundedUnder_le).trans_eq ht.limsup_eq
+  refine ⟨_,ht,?_⟩
   filter_upwards [hsTop.eventually (eventually_ge_atTop 1), eventually_gt_atTop 0] with N hs hN
   obtain ⟨n,hn,he⟩ := balance hs hL
   have ht' := log_bound ha hC hN hn (hh N n hN hn)
@@ -116,6 +112,13 @@ theorem loss_at {a : ℝ} (ha : 0 < a) (h : a < cT) :
   unfold D L at *
   linarith
 
+theorem loss_at {a : ℝ} (ha : 0 < a) (h : a < cT) :
+    limsup loss atTop ≤ √(8*logb 2 a⁻¹) := by
+  obtain ⟨_,ht,hu⟩ := loss_majorant ha h
+  have hb : IsBoundedUnder (· ≥ ·) atTop loss :=
+    isBoundedUnder_of_eventually_ge (Eventually.of_forall loss_nonneg)
+  exact (limsup_le_limsup hu hb.isCoboundedUnder_le ht.isBoundedUnder_le).trans_eq ht.limsup_eq
+
 theorem behrend_limit :
     limsup loss atTop ≤ √(8*logb 2 (1/cT)) := by
   rw [one_div]
@@ -125,6 +128,38 @@ theorem behrend_limit :
   apply ge_of_tendsto (ht.continuousWithinAt (s := Set.Iio cT)).tendsto
   filter_upwards [Ioo_mem_nhdsLT cT_pos] with a ha
   exact loss_at ha.1 ha.2
+
+/-- Ten terms of the exponential series suffice for the numerical
+exponents in the integer bounds. -/
+lemma coefficient_lt {a C : ℝ} (ha : 0 < a) (hc : 0 < C)
+    (h : a⁻¹ < ∑ j ∈ Finset.range 10, (0.6931471803*C^2/8)^j / Nat.factorial j) :
+    √(8*logb 2 a⁻¹) < C := by
+  have hex : a⁻¹ < exp (0.6931471803*C^2/8) :=
+    h.trans_le (sum_le_exp_of_nonneg (by positivity) _)
+  have hl := (log_lt_iff_lt_exp (inv_pos.mpr ha)).mpr hex
+  rw [sqrt_lt' hc,mul_comm,logb,div_mul_eq_mul_div,div_lt_iff₀ (log_pos (by norm_num))]
+  linarith only [hl,mul_lt_mul_of_pos_left log_two_gt_d9 (pow_pos hc 2)]
+
+theorem integer_sets {a C : ℝ} (ha : 0 < a) (h : a < cT)
+    (hc : √(8*logb 2 a⁻¹) < C) :
+    limsup loss atTop < C ∧ ∀ᶠ N : ℕ in atTop,
+      ∃ S ⊆ Finset.range N, ThreeAPFree (S : Set ℕ) ∧
+        (N:ℝ) < S.card * (2:ℝ) ^ (C * √(logb 2 N)) := by
+  refine ⟨(loss_at ha h).trans_lt hc,?_⟩
+  obtain ⟨u,ht,hu⟩ := loss_majorant ha h
+  filter_upwards [eventually_gt_atTop 1,hu,ht.eventually (gt_mem_nhds hc)] with N hN hu hC
+  have hN' : 1 < (N:ℝ) := by exact_mod_cast hN
+  have hp : 0 < (rothNumberNat N:ℝ) := by
+    have hh : 1 ≤ rothNumberNat N :=
+      ThreeAPFree.le_rothNumberNat {0} (by simp) (by simp; omega) rfl
+    exact_mod_cast hh
+  have ht' := (div_lt_iff₀ (sqrt_pos.mpr (logb_pos (by norm_num : (1:ℝ) < 2) hN'))).mp
+    (show loss N < C from hu.trans_lt hC)
+  obtain ⟨S,hs,hs',hS⟩ := rothNumberNat_spec N
+  refine ⟨S,hs,hS,?_⟩
+  rw [hs',mul_comm,← div_lt_iff₀ hp]
+  exact (logb_lt_iff_lt_rpow (by norm_num : (1:ℝ) < 2)
+    (div_pos (by linarith) hp)).mp ht'
 
 end
 end Shannon

@@ -1,0 +1,171 @@
+version: v0.4
+
+project:
+  name: Line-free sets over the five-element field
+  description: >-
+    The maximum size of a subset of 𝔽₅ⁿ containing no affine line
+    has exponential growth rate greater than 4.363329446614093268789174094845.
+    We identify this growth rate with the ordered Shannon capacity
+    Θ(P₅,₅) and prove a strict size bound for every sufficiently large n.
+
+    For the relation Z of five field elements with sum zero, we prove
+    Θ(Z) > 2.208299673146382193638823438372424544225565078.
+    A cubic lift gives the exact inequality Θ(P₅,₅)⁶ ≥ 5⁵ Θ(Z).
+    Lean verifies the signed blocks, the marked words with a checksum
+    and parity condition, and the rational inequalities in all three
+    branches of the construction.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 11B75]
+
+sources:
+  - title: Five-term lines via a signed three-coordinate block
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, worktree recursion-web-codex-f5-5ap
+      data/constructions/2027-01-01-f5-lines/README.md
+    relationship: formalizes
+    note: >-
+      Section 1 gives the lift. Sections 2 through 5 give the weighted
+      relations and the finite constructions. Section 6 specifies the
+      full 45-place zero-sum threshold and the cyclic contradiction.
+      SHA-256 of README.md is
+      ebe0ecdbdfd22d869082816370fbd86e96e6fc959bfe851077ee0a3ed0479fd4.
+
+  - title: Signed block generator and rational certificate
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, worktree recursion-web-codex-f5-5ap
+      data/constructions/2027-01-01-f5-lines/construct.py
+      data/constructions/2027-01-01-f5-lines/certificate.json
+    relationship: adapts
+    note: >-
+      SHA-256 of construct.py is
+      50c3f1713d4551649a2f7847329d17199bff1f71160864fd0e2d93dc1f9a1966.
+      SHA-256 of certificate.json is
+      a8f82dfc76b84d5ebaa746b4b1b0878627e216bf44e870d8086b03ef0e994c0c.
+      The proof recomputes the four initial triples and three branches
+      of 81 triples by integer division in Lean.
+
+  - title: Independent integer and finite-field checks for the five-term construction
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, worktree recursion-web-codex-f5-5ap
+      data/certificates/2027-01-01-f5-lines-check/verify.py
+    relationship: background
+    note: >-
+      The standalone checker provided an independent cross-check of
+      the combinatorial conditions and the arithmetic. SHA-256 of verify.py is
+      cf5f8f7262ee1a45c6a9fcfaff6bb36a104da32bd92f104984bddb0069ced013.
+
+  - title: From five-term progressions to five-term zero sums
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, worktree recursion-web-codex-f5-5ap
+      data/constructions/2026-12-30-f5-lines/base.md
+    relationship: formalizes
+    note: >-
+      The earlier construction cited by the signed block gives the
+      expanded cubic and the lift in equation (1). SHA-256 of base.md is
+      298034b4c672e2625c422b217ef52059edcbafd5132564e69ca64de473b8f944.
+
+related_formalizations:
+  - id: enaslund/shannon-capacity-of-hypergraphs@e4466ae086b167153703c12bb906551f11e25abc
+    relationship: builds-on
+    note: >-
+      The definitions follow the code model in f5-3ap and capflower.
+      Growth adapts the concatenation and padding argument from
+      capset-sunflower/Shannon/CodeGrowth.lean. The five-row analogue
+      of the common valuation in Shannon.Global is proved here from
+      a maximal collection of consistent prices. Mathlib is the only
+      direct dependency.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6]
+      framework: Codex
+      tool_setup: >-
+        Python was used during development to explore the finite checks
+        and compare Lean's results with the original certificate. The
+        build uses only Lean sources and pinned dependencies.
+      prompting_notes: >-
+        Eric Naslund supplied the bounds, the source construction and
+        checker, and examples of the Palomar format. Codex developed
+        the Lean proofs and documentation and ran the local checks.
+
+status:
+  scope: Two strict capacity bounds, an exact lift, a limit and a size theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    The row labels are fixed across coordinates. A maximal consistent
+    system of prices supplies a multiplicative valuation exact at the
+    target. Two transfers give the equal-ratio implication. The checksum
+    and parity are extra independent coordinates, which account for
+    their costs directly. The proof negates all field values in the
+    marking argument and packs the cyclic polynomial coefficients into
+    natural numbers with a proved bound excluding carries.
+
+    The challenge uses exact decimal literals. The five-term set
+    statements use the usual vector-space definition of an affine line.
+
+review:
+  status: self-assessed
+  notes: >-
+    A clean lake build, lake comparator and lake comparator --paranoid
+    passed locally. The isolated challenge comparison, Verso rendering,
+    core notation audit and a verified replay with Palomar's pinned
+    con-ron also passed. Lean reports exactly the three listed axioms
+    for each theorem. Only the five statement placeholders in
+    F5Lines.Challenge contain sorry. All 247 triples match the supplied
+    certificate. All 1,248 polynomial coefficients match the independent
+    checker after conversion to the same integer weights.
+
+    This review was automated. No separate human review is claimed.
+    The mathematical sources were supplied as working files without
+    committed revisions. The paths and digests identify the versions
+    checked. Novelty and priority are unassessed.
+
+alignment:
+  namespace: Shannon
+  statements:
+    - source: Zero-sum bound in section 6
+      lean: Shannon.f5_zero_sum_record
+      module: F5Lines.Solution
+      status: proved
+      note: Θ(Z) > 2.208299673146382193638823438372424544225565078.
+
+    - source: Six-coordinate lift in section 1, equation (1)
+      lean: Shannon.f5_5ap_lift
+      module: F5Lines.Solution
+      status: proved
+      note: Θ(P₅,₅)⁶ ≥ 5⁵ Θ(Z).
+
+    - source: Line bound in the introduction and section 6
+      lean: Shannon.f5_5ap_record
+      module: F5Lines.Solution
+      status: proved
+      note: Θ(P₅,₅) > 4.363329446614093268789174094845.
+
+    - source: Capacity as a growth rate in section 2
+      lean: Shannon.f5_5ap_growth
+      module: F5Lines.Solution
+      status: proved
+      note: The nth root of the maximum line-free size tends to Θ(P₅,₅).
+
+    - source: Size consequence of the line bound
+      lean: Shannon.large_f5_5ap_free
+      module: F5Lines.Solution
+      status: proved
+      note: The strict exponential lower bound holds for all sufficiently large n.

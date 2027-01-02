@@ -5,7 +5,7 @@ $U=\Theta(A_2)$. The main result is
 
 $$
 \boxed{\displaystyle C> f(\Gamma),\qquad
-f(g)=\max\left\{\frac{4613g}{2866g+1},\sqrt[4]{\frac{85g}{29}}\right\}.}
+f(g)=\max\left\lbrace\frac{4613g}{2866g+1},\sqrt[4]{\frac{85g}{29}}\right\rbrace.}
 $$
 
 For any $0<g\le\Gamma$, the [transfer theorem](Capflower/Lower.lean)
@@ -74,7 +74,7 @@ example (h : 2.2454 ≤ capacity C3) : 1.609310288 < capacity CF :=
 
 A code is a set of words such that any three words forming a weak triple
 in every position are all equal. The test includes repetitions. Capacity
-is the supremum over positive lengths $n$ of the $n$th root of the largest
+is the supremum over positive lengths $n$ of the $n$-th root of the largest
 code size.
 
 * In $CF$ a triple in $\mathbb F_3$ is weak if its sum is $0$ or $1$.
@@ -121,7 +121,7 @@ of length $n>0$ and $r$ is independent of the code and length.
 ### Weighted comparisons
 
 For nonnegative weights $u$, write $\Theta(H;u)$ for the supremum
-of the $n$th roots of the [weighted code sizes](Capflower/Weighted.lean)
+of the $n$-th roots of the [weighted code sizes](Capflower/Weighted.lean)
 
 $$
 \sum_{a\in A}\prod_{i=1}^n u(a_i).
@@ -194,7 +194,7 @@ $$
 $$
 
 The [signed comparison](Capflower/Sixth.lean) uses the two arms
-$\{01,10\}$ and $\{00\}$ opposite the center $11$ in $S_2^2$. At binary weights
+$\lbrace 01,10 \rbrace$ and $\lbrace 00 \rbrace$ opposite the center $11$ in $S_2^2$. At binary weights
 $(2C,\Gamma)$ their weights are $4C\Gamma$ and $4C^2$, and the
 center has weight $\Gamma^2$. Apply the cube twice.
 
@@ -218,7 +218,7 @@ $F(t)\ge t+1/2$ give
 $$
 F(1/3)^{216}\ge F(10^{13}/3^{27})
 \ge \frac12+\frac{10^{13}}{3^{27}}
->\left(\frac{729}{728}\right)^{432}.
+\gt \left(\frac{729}{728}\right)^{432}.
 $$
 
 This holds for every valuation. Choosing one attaining the weighted
@@ -370,10 +370,10 @@ then bound the code size by $2\sum_{j\le n/3}\binom nj$.
 ### Why the finite comparison is strict
 
 The [finite theorem](Capflower/Finite.lean) gives a number $0<r<1$,
-independent of $n$, such that every length-$n$ capflower code $A$ satisfies
+independent of $n$, such that every length-$`n`$ capflower code $A$ satisfies
 
 $$
-3^n |A|\le r\,\Gamma^{2n}.
+3^n |A|\le r\thinspace\Gamma^{2n}.
 $$
 
 In particular `capflower_rate` gives $3|A|^{1/n}<\Gamma^2$. The factor
@@ -400,7 +400,7 @@ $$
 
 The ratio $3^n|A|/\Gamma^{2n}$ is therefore at most
 $(1-d/\Gamma^k)/(1-3^{-k})<1$. Apply this to $k$ concatenated copies
-and take a $k$th root to cover all positive lengths.
+and take a $k$-th root to cover all positive lengths.
 
 ## Checking the proof
 

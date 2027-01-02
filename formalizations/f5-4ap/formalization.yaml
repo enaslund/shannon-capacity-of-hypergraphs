@@ -1,0 +1,175 @@
+version: v0.4
+
+project:
+  name: Four-term progression-free sets over the five-element field
+  description: >-
+    Let r₄(n) be the largest size of a subset of 𝔽₅ⁿ containing no
+    four-term arithmetic progression with nonzero step. We prove that
+    the limit of r₄(n)^(1/n) equals Θ(P₅,₄) and that it exceeds
+    3.8487917777767849051269231725. In particular, the corresponding
+    strict exponential lower bound holds in every sufficiently large
+    dimension.
+
+    We also verify a six-dimensional graph with 3125 points, giving
+    the earlier rate 5^(5/6) of Führer and Taranchuk. The improvement
+    combines eight translated graphs in 37 coordinates. An inequality
+    for labeled codes reduces the count to three values of a convex
+    function. Lean checks both the finite configurations and the
+    integer bounds on those values.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 11B75]
+
+sources:
+  - title: A lower bound for four-term progressions over the five-element field
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, 1 January 2027
+      data/constructions/2027-01-01-f5-4ap/README.md
+      SHA-256 301448f5ed14e148ddce518b0b8e9d6ce0453f93afaf547421eec19dcdc884fa
+      data/constructions/2027-01-01-f5-4ap/rates.json
+      SHA-256 a731c0645b08442956f35e22eeb1e705cc28b3bfe81a45b561ae9d53e9b0aa04
+    relationship: formalizes
+    note: >-
+      The two input bits, the eight sites, the cubic checks and the
+      plane tests come from this construction. We prove the same strict
+      bound with a smaller choice of shifts and a different count.
+
+  - title: A six-dimensional benchmark for four-term progressions
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, 1 January 2027
+      data/constructions/2027-01-01-f5-4ap/norm.md
+      SHA-256 bb6b939257a36d201ae14de23095c48bc42f66b9ef3fd248f6bd466798d48e28
+      data/constructions/2027-01-01-f5-4ap/norm.json
+      SHA-256 40e70f1494c2252eee566f20d72e743b02c6be0ee59fd95ef121a46d6c8aecc1
+    relationship: formalizes
+    note: >-
+      The cubic and quadratic in the statement are the explicit
+      polynomials of this certificate.
+
+  - title: Large line-free sets and their applications
+    authors: [Jakob Führer, Vladislav Taranchuk]
+    type: paper
+    id: https://arxiv.org/abs/2403.18611
+    location: Theorem 1.1 and section 2, specialized to q = 5 and t = 3
+    relationship: adapts
+    note: >-
+      We prove the graph bound by finite differences. We use those
+      same identities with translating tags for the improved construction.
+
+  - title: Independent checks of the four-term progression constructions
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, 1 January 2027
+      data/certificates/2027-01-01-f5-4ap-check/verify.py
+      SHA-256 56d52cf11e45a1e72d17b835837113c4af7c9b6d05921f323b6d91230e2b415b
+      data/certificates/2027-01-01-f5-4ap-check/check_norm.py
+      SHA-256 5d56f287de8b4c3155487ed36a2a31f9156e1f0c3c1677c39b48138dbb5c774f
+    relationship: background
+    note: >-
+      These checkers describe the original certificates. The Lean
+      proofs have no dependency on either program or its output.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6]
+      framework: Codex
+      tool_setup: >-
+        Python was used to transcribe the plane tests, search for weights
+        and select rational evaluation points. Lean checks the data, the
+        recovery arguments and all comparisons in the kernel.
+      prompting_notes: >-
+        Eric Naslund specified the mathematical results, the research
+        files and the Palomar conventions. Codex developed the Lean
+        proofs, wrote the guide and ran the local checks.
+
+status:
+  scope: The strict capacity bound, its growth consequences and the independent norm graph bound.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    A single ordered quadruple is used across all coordinates. The
+    public statements use sets of vectors with entries in ZMod 5.
+    Products and Fekete's lemma identify the supremum of the finite
+    rates with the limit. All decimal constants are exact.
+
+    We put the point at infinity third, multiply the shift at each
+    site by the listed scale for the plane test, and check all scales.
+    The notes use the inverse scales. We omit blank blocks and mode 3,
+    keep shifts of support at most three, and redistribute some row
+    weights while preserving unmarked coverage. We use one exponent
+    for the cost of labels and a covering argument on powers of the
+    block. Concavity allows us to average over pairs of marks. Convexity
+    then reduces the final comparison to rational powers at 43/56,
+    10/13 and 47/61.
+
+review:
+  status: self-assessed
+  notes: >-
+    The project passed lake build with two threads, lake comparator,
+    lake comparator --paranoid and lake check. Lean reports exactly
+    propext, Classical.choice and Quot.sound for each public proof.
+    The only placeholders are the seven statements in Challenge.lean.
+
+    Local checks also passed for the isolated challenge with Palomar's
+    protected comparator configuration, the Verso rendering, the core
+    notation audit and a separate verified replay of the solution with
+    Palomar's pinned con-ron. The two original Python verifiers passed.
+    All 630 retained plane masks match the supplied certificate.
+
+alignment:
+  namespace: Shannon
+  statements:
+    - source: Strict capacity bound in the construction notes
+      lean: Shannon.f5_4ap_record
+      module: Solution
+      status: proved
+      note: Θ(P₅,₄) > 3.8487917777767849051269231725.
+
+    - source: Limit in section 1 of the construction notes
+      lean: Shannon.f5_4ap_growth
+      module: Solution
+      status: proved
+      note: The nth root of r₄(n) tends to Θ(P₅,₄).
+
+    - source: Size consequence of the strict capacity bound
+      lean: Shannon.large_f5_4ap_free
+      module: Solution
+      status: proved
+      note: The exponential bound holds in every sufficiently large dimension.
+
+    - source: Six-dimensional graph in the benchmark notes
+      lean: Shannon.f5_4ap_norm_graph
+      module: Solution
+      status: proved
+      note: The given polynomial graph is progression-free and has exactly 3125 elements.
+
+    - source: Products of the graph in the benchmark notes
+      lean: Shannon.f5_4ap_norm_powers
+      module: Solution
+      status: proved
+      note: For every natural m, 3125^m ≤ r₄(6m).
+
+    - source: Benchmark rate and decimal estimate
+      lean: Shannon.f5_4ap_norm_bound
+      module: Solution
+      status: proved
+      note: 3.82362245665865006928133242542674692994516935672594 < 5^(5/6) ≤ Θ(P₅,₄).
+
+    - source: Strict comparison with the benchmark
+      lean: Shannon.f5_4ap_improvement
+      module: Solution
+      status: proved
+      note: 5^(5/6) < 3.8487917777767849051269231725.

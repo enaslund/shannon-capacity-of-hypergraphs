@@ -19,8 +19,6 @@ namespace Shannon
 noncomputable section
 open Set MeasureTheory Finset
 
-def frac (x : UnitAddCircle) : ℝ := (AddCircle.equivIco 1 0 x).val
-
 @[fun_prop] lemma measurable_frac : Measurable frac :=
   measurable_subtype_coe.comp (AddCircle.measurableEquivIco 1 0).measurable
 
@@ -46,16 +44,6 @@ lemma nsmul_preserves {q : ℕ} (hq : 0 < q) :
     (volume : Measure UnitAddCircle) (show (q:ℤ) ≠ 0 by omega)
 
 variable {d q m : ℕ}
-
-def Lifts (q : ℕ) (E : Set (Torus d)) : Prop :=
-  ∀ ⦃x⦄, x ∈ E → ∀ ⦃y⦄, y ∈ E → ∀ ⦃z⦄, z ∈ E → x+z = y+y →
-    ∀ i, frac (q • x i) + frac (q • z i) = frac (q • y i) + frac (q • y i)
-
-def torusRates : Set ℝ :=
-  {r | ∃ (d q : ℕ) (E : Set (Torus d)), 0 < d ∧ 0 < q ∧ MeasurableSet E ∧
-    Lifts q E ∧ r = volume.real E ^ (d⁻¹ : ℝ)}
-
-def cT := sSup torusRates
 
 theorem torusRates_bdd : BddAbove torusRates := by
   refine ⟨1,?_⟩

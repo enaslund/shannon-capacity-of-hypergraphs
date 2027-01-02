@@ -1,0 +1,19 @@
+{
+  "challenge_module": "F7AP.Challenge",
+  "solution_module": "F7AP.Solution",
+  "theorem_names": [
+    "Shannon.f7_5ap_record",
+    "Shannon.f7_5ap_improved",
+    "Shannon.f7_5ap_growth",
+    "Shannon.large_f7_5ap_free",
+    "Shannon.f7_5ap_quartic",
+    "Shannon.f7_5ap_quartic_bound",
+    "Shannon.f7_5ap_nonzero",
+    "Shannon.f7_5ap_nonzero_growth"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

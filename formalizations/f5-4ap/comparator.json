@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Shannon.f5_4ap_record",
+    "Shannon.f5_4ap_growth",
+    "Shannon.large_f5_4ap_free",
+    "Shannon.f5_4ap_norm_graph",
+    "Shannon.f5_4ap_norm_powers",
+    "Shannon.f5_4ap_norm_bound",
+    "Shannon.f5_4ap_improvement"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

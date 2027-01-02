@@ -17,7 +17,7 @@ $y$ is the midpoint in every coordinate.
 | Theorem | Conclusion |
 | --- | --- |
 | `f11_record` | The supremum of positive-length code rates exceeds $q$. |
-| `f11_rate_tendsto` | The $n$th roots of the largest `ThreeAPFree` set sizes tend to this supremum. |
+| `f11_rate_tendsto` | The $n$-th roots of the largest `ThreeAPFree` set sizes tend to this supremum. |
 | `large_f11_three_ap_free` | Every sufficiently large $n$ admits a `ThreeAPFree` set of more than $q^n$ vectors. |
 
 A code is an indexed family of words. A coordinatewise progression
@@ -31,7 +31,7 @@ and padding the last few coordinates gives the last theorem.
 The [pinned Shannon library](https://github.com/enaslund/shannon-capacity-of-hypergraphs/tree/1e7bc01807d43ca7062c0b134398aefc1b3e1aaf/formalizations/2026-12-30-capset-sunflower-bound)
 gives a single valuation $V$ that multiplies on products, respects the
 quotient inequality and takes the value $\theta=\Theta(P_{11,3})$ on
-the full digit alphabet. In particular a set of length-$m$ words has
+the full digit alphabet. In particular a set of length-$`m`$ words has
 value at most $\theta^m$.
 
 Suppose a list of blocks has the following property. In a progression
@@ -41,7 +41,7 @@ block values. [Order](F11/Order.lean) splits off the first block.
 On the two labels, a zero in the midpoint forces zeros at both ends.
 Thus each layer of words with a fixed number of zeros is a code.
 One of the $n+1$ layers carries at least $1/(n+1)$ of the total
-weight. The loss disappears on taking $n$th roots. The quotient
+weight. The loss disappears on taking $n$-th roots. The quotient
 inequality and [induction on the list](F11/Words.lean) give the claim.
 
 ## The two recursions
@@ -53,7 +53,7 @@ a nonzero field element. A tag $11j+c$ means state $j$ with multiplier
 $c$. A line uses $(x-t,y+t,z)$ with $t$ in one of the alphabets
 
 $$
- A=\{0,1,2,3,4,5,6\},\qquad B=\{0,1,2,3,4,5,7\},\qquad D=A\cup B.
+ A=\lbrace 0,1,2,3,4,5,6 \rbrace,\qquad B=\lbrace 0,1,2,3,4,5,7 \rbrace,\qquad D=A\cup B.
 $$
 
 The short block writes $6,2$, returns to state 17 and appends a free
@@ -94,9 +94,9 @@ comparisons gives the [four inequalities](F11/Parameters.lean)
 
 $$
 \begin{aligned}
-a^2b^2 &\ge 43+203b+4b^2+2(1+b)r,\\
-ab &\ge 24+b+2r,\\
-abd &\ge 35+(23+b)d+dr,\\
+a^2b^2 &\ge 43+203b+4b^2+2(1+b)r,\cr
+ab &\ge 24+b+2r,\cr
+abd &\ge 35+(23+b)d+dr,\cr
 br &\ge 22+r.
 \end{aligned}
 $$

@@ -1,0 +1,461 @@
+version: v0.4
+
+project:
+  name: Three-term progressions in cyclic groups and on the torus
+  description: >-
+    We prove Θ(Pₘ) > 0.584400 m for every odd integer m ≥ 3, together
+    with finite-modulus corrections, ordered lists in dimensions two
+    and three and bounds for induced intervals. We prove c_T > 0.583100
+    for the torus lifting capacity and the corresponding statement for
+    dense rotations on the integers. A separate implication gives
+    c_T > 0.584400 if the joint dyadic supremum equals one.
+
+    We also prove the slice-rank comparison for primes, its limit,
+    upper bounds for reducible torus sets and a strict loss at each
+    fixed dyadic exponent. Lean verifies the numerical inequalities
+    using exact arithmetic.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO, math.NT]
+  msc2020: [11B25, 11B75, 05D05]
+
+sources:
+  - title: Ordered quotients in two and three dimensions
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@91de32ab3dc292002ed90a9cb80630cffeca8134
+      findings/2026-12-30-ordered-planes.md
+      data/constructions/2026-12-30-ordered-planes/
+      data/certificates/2026-12-30-ordered-planes-check/
+    relationship: adapts
+    note: >-
+      We use the two lifts of the doubled angle, the cube of planes,
+      the scored interval recursion and the finite interval example.
+      A rational change of parameters gives 3,113 points at modulus 101.
+
+  - title: Paired and wide midpoint constructions
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@91de32ab3dc292002ed90a9cb80630cffeca8134
+      findings/2026-12-30-paired-midpoints.md
+      findings/2026-12-30-wide-midpoints.md
+      data/constructions/2026-12-30-paired-midpoints/
+      data/constructions/2026-12-30-wide-midpoints/
+    relationship: adapts
+    note: >-
+      The residue-dependent constants follow by combining the uniform
+      inequality with finite comparisons for the outstanding small moduli.
+
+  - title: Nested quotient recursions for directed midpoint progressions
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity@91de32ab3dc292002ed90a9cb80630cffeca8134
+      findings/2026-12-30-overlapping-midpoints.md
+      data/constructions/2026-12-30-overlapping-midpoints/
+      data/certificates/2026-12-30-overlapping-midpoints-check/
+    relationship: adapts
+    note: >-
+      Includes the interval and plane tests, the shared test in apex.md,
+      the two stages of trim.md and trim-prices.md, and the upper
+      comparisons in torus-upper-bound.md. We use separate numerical
+      certificates for the Lean proof.
+
+  - title: A lower bound on the torus using both preimages under doubling
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, recursion-web-directed-graphs working copy
+      data/constructions/2026-12-31-torus-pairs/
+      data/certificates/2026-12-31-torus-pairs-check/
+      tests.md SHA-256 6152aad3edc721015caa037ac2b8ca62828aa841442a4404634854e055ecedd0
+    relationship: adapts
+    note: >-
+      Includes tests.md, blocks.md, arcs.md, dyadic.md and fixed-powers.md.
+      The construction uses common rules for both preimages, and the
+      conditional reduction uses subsets with even progression differences.
+
+  - title: Torus capacity
+    type: other
+    location: enaslund/shannon-capacity-of-hypergraphs, notes/torus-capacity.md
+    relationship: adapts
+    note: >-
+      We use the definition by one common dilation and prove transfers
+      to dense rotations, finite grids and progression-free integer sets.
+
+  - title: On large subsets of F_q^n with no three-term arithmetic progression
+    authors: [J. S. Ellenberg, D. Gijswijt]
+    type: paper
+    id: https://arxiv.org/abs/1605.09223
+    location: Polynomial method, page 2
+    relationship: adapts
+    note: Polynomial upper bound on the prime grids.
+
+  - title: A tower of reducible sets and new lower bounds for three-term progression-free sets in finite vector spaces and in the integers
+    authors: [C. Elsholtz, A. Roth]
+    type: paper
+    id: https://arxiv.org/abs/2611.40206
+    location: Remark 7.4 and Proposition 7.5
+    relationship: adapts
+    note: Translated grids give the comparison for measurable reducible sets.
+
+related_formalizations:
+  - id: enaslund/shannon-capacity-of-hypergraphs@b49ebbf0762b6f4d1c155df7e8f2922316e4bc62
+    relationship: builds-on
+    note: >-
+      Capacity.lean and Growth.lean adapt the finite code model and rate
+      lemmas in formalizations/capset-sunflower. This project includes
+      those lemmas locally. Its directed quotients keep the middle role
+      fixed and its numerical comparisons use separate certificates.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex, OpenAI GPT-6]
+      framework: Codex
+      tool_setup: >-
+        Python and C++ were used to search for parameters, compute
+        comparisons and write finite Lean expressions. Lean checks
+        the hypotheses of the comparisons and the exact arithmetic.
+        The search programs are unnecessary for replay.
+      prompting_notes: >-
+        Eric Naslund specified the source constructions, bounds and
+        submission format. Codex developed the proofs, checked the
+        formalization and wrote the guide.
+
+fidelity:
+  divergences: >-
+    Capacity is defined by a supremum over positive lengths. The limit
+    theorem identifies it with the exponential growth rate. The
+    uniform proof uses one system of prices for each of two regimes.
+    A shared continuation proves the unconditional torus bound.
+    Separate continuations prove the odd-modulus bound and the
+    implication from the joint dyadic hypothesis. The weighted power
+    bounds and several earlier estimates follow from stronger inequalities.
+    The ordered-list claims have independent witnesses. For the joint
+    price inequality one product with twelve reads over four bins
+    replaces the seven affine estimates in branch-prices.md.
+
+    The torus lifting constant and the condition that every finite
+    subset be reducible are stated separately. The former has a
+    lower bound with a power-of-two witness. The latter implies
+    the half-volume bound and the comparison at every odd modulus.
+    Integer density is the limit over symmetric intervals. The
+    argument for the obstruction at each fixed dyadic exponent uses
+    a maximum-entropy distribution on digit triples and ordered
+    elimination to bound the progression count inside parity classes.
+    The joint dyadic supremum remains open.
+
+review:
+  status: self-assessed
+  notes: >-
+    The solution proof terms use only propext, Classical.choice and
+    Quot.sound. The checks are automated. No independent human review
+    is claimed.
+
+alignment:
+  namespace: Shannon
+  statements:
+    - source: Extremal interpretation of directed capacity
+      lean: Shannon.cyclic_rate
+      module: Solution
+      status: proved
+      note: The nth roots of the finite extremal numbers converge to Θ(Pₘ).
+
+    - source: Shortened rows and two-stage interval pricing
+      lean: Shannon.odd_capacity
+      module: Solution
+      status: proved
+      note: Θ(Pₘ) > 0.584400 m for every odd m ≥ 3.
+
+    - source: Finite consequence of the uniform bound
+      lean: Shannon.large_ap_free_sets
+      module: Solution
+      status: proved
+      note: The strict bound holds for sets in every sufficiently large dimension.
+
+    - source: Limit along the primes
+      lean: Shannon.large_prime_lower
+      module: Solution
+      status: proved
+      note: The odd-grid construction is uniform in the modulus. The lower limit of Θ(Pₚ)/p is strictly greater than 0.584400.
+
+    - source: Transfer of separate continuations to odd grids
+      lean: Shannon.common_odd_grids
+      module: Solution
+      status: proved
+      note: One dimension and one measurable set suffice for all odd moduli. Every translated grid admits point removal and a translate of at least average size yields the list.
+
+    - source: Shared, wide and paired midpoint bounds
+      lean: Shannon.finite_modulus_bounds
+      module: Solution
+      status: proved
+      note: The shared-test correction and all three estimates in the wide-midpoints table.
+
+    - source: Successive overlapping quotients
+      lean: Shannon.overlap_bounds
+      module: Solution
+      status: proved
+      note: Six additive estimates from 0.583031 m + 0.041 to 0.583875 m + 0.0044.
+
+    - source: Sharper reset, second-test, joint, signed and apex comparisons
+      lean: Shannon.overlap_refinements
+      module: Solution
+      status: proved
+      note: The uniform theorem and the paired correction together give all six refinements for every odd modulus.
+
+    - source: Two-lift plane and cube of planes
+      lean: Shannon.ordered_planes_and_cubes
+      module: Solution
+      status: proved
+      note: The stated ceilings are sizes of actual injective lists.
+
+    - source: Balanced products of ordered lists
+      lean: Shannon.ordered_list_bound
+      module: Solution
+      status: proved
+      note: Any length-N list in dimension d gives N ≤ Θ(Pₘ)^d.
+
+    - source: Line maximum and the 101-grid
+      lean: Shannon.line_and_plane
+      module: Solution
+      status: proved
+      note: Exact line maximum and lists of lengths up to 3,113 in the plane.
+
+    - source: Area of the ordered plane
+      lean: Shannon.reducible_plane
+      module: Solution
+      status: proved
+      note: A measurable ordinary reducible set of exactly the plane area in the two-dimensional torus.
+
+    - source: Weighted plane and cube estimates
+      lean: Shannon.weighted_bounds
+      module: Solution
+      status: proved
+      note: Θ² > 0.304836484 m² and Θ³ > 0.176606601 m³.
+
+    - source: Pooled interval test
+      lean: Shannon.interval_quotient
+      module: Solution
+      status: proved
+      note: The gain over m/2 exceeds 0.091 times the excess length.
+
+    - source: Pooled interval lower bounds
+      lean: Shannon.pooled_intervals
+      module: Solution
+      status: proved
+      note: The complete convex price on the positive range through 1/4 and the improvement at 59/100.
+
+    - source: Surviving intervals in the square and cube
+      lean: Shannon.interval_101
+      module: Solution
+      status: proved
+      note: Both polynomial inequalities, the strict bound 51.765 and proper midpoints.
+
+    - source: Four directed cubes over modulus 101, M8 and M9
+      lean: Shannon.mixed_cubes
+      module: Solution
+      status: proved
+      note: Simultaneous inequalities for each target and the capacity bounds for the two intervals, disjoint union and product.
+
+    - source: Ordered product weights
+      lean: Shannon.ordered_weights
+      module: Solution
+      status: proved
+      note: The finite weighted sums are bounded above and below with a polynomial loss.
+
+    - source: Simultaneous prices for finite directed quotients
+      lean: Shannon.finite_prices
+      module: Solution
+      status: proved
+      note: One multiplicative valuation works for all blocks, with exact value at the chosen target.
+
+    - source: Two-coordinate tests on the torus
+      lean: Shannon.torus_lower
+      module: Solution
+      status: proved
+      note: A common power-of-two dilation witnesses c_T > 0.583100.
+
+    - source: Torus pairs and the extended tests
+      lean: Shannon.rotation_bounds
+      module: Solution
+      status: proved
+      note: The two integer rotation rates 0.582920 and 0.583100.
+
+    - source: Rotation transfer
+      lean: Shannon.prescribed_rotations
+      module: Solution
+      status: proved
+      note: Any prescribed dense rotation works in all sufficiently large dimensions.
+
+    - source: Behrend estimate from lifting sets
+      lean: Shannon.behrend_bounds
+      module: Solution
+      status: proved
+      note: Finite and asymptotic bounds for the logarithmic loss.
+
+    - source: Unconditional interval recursion
+      lean: Shannon.torus_interval_bound
+      module: Solution
+      status: proved
+      note: A measurable witness with common projection and a finite removal rule.
+
+    - source: Unconditional projected torus intervals
+      lean: Shannon.torus_interval_prices
+      module: Solution
+      status: proved
+      note: Measurable potentials implement the pooled and two-letter tests as well as the linear recursion.
+
+    - source: Transfer of projected interval products
+      lean: Shannon.interval_transfer
+      module: Solution
+      status: proved
+      note: The two powers of two are units on every odd grid.
+
+    - source: Projected capacity on the full circle
+      lean: Shannon.projected_circle
+      module: Solution
+      status: proved
+      note: The potential formulation with arbitrary positive multipliers gives exactly the lifting capacity.
+
+    - source: Products of arcs, equation (14)
+      lean: Shannon.projected_products
+      module: Solution
+      status: proved
+      note: Repetition, grouping and fiber integration for arbitrary measurable torus alphabets.
+
+    - source: Torus pairs, blocks.md (17)
+      lean: Shannon.torus_prices
+      module: Solution
+      status: proved
+      note: Simultaneous values for arbitrary measurable torus alphabets, allowing separate branches when the dyadic supremum is one.
+
+    - source: Torus pairs, blocks.md (15) and (16)
+      lean: Shannon.torus_blocks
+      module: Solution
+      status: proved
+      note: Ordered quotient with variable stops, measure-preserving homomorphisms, measurable translations and an arbitrary appended factor.
+
+    - source: Unconditional interval products and the cubic inequality in blocks.md
+      lean: Shannon.projected_intervals
+      module: Solution
+      status: proved
+      note: The actual projected capacity satisfies the convex price and the two-coordinate cubic.
+
+    - source: Torus pairs, blocks.md (18), (19) and arcs.md (20), (21)
+      lean: Shannon.common_arc_prices
+      module: Solution
+      status: proved
+      note: The common interval coefficient gives the strict 0.0038684 estimate. The supremum of the positive parts from (20) gives the 0.0033615 estimate for separated pairs.
+
+    - source: Ordered measurements and translated grids
+      lean: Shannon.reading_transfer
+      module: Solution
+      status: proved
+      note: If equality of all readings determines the point up to torsion of order q, a coprime grid has a removal order. Shared choices work at any coprime modulus and on the torus. Separate choices work at odd coprime moduli and on the torus if ρ = 1.
+
+    - source: Dyadic reduction by sequential readings
+      lean: Shannon.dyadic_transfer
+      module: Solution
+      status: proved
+      note: The price of separating B binary levels is at most a factor ρ^B in the lower bound.
+
+    - source: Conditional transfer of the odd-grid construction
+      lean: Shannon.dyadic_conditional
+      module: Solution
+      status: proved
+      note: If ρ = 1, then c_T > 0.584400 and the integer rate 0.584400 is attainable.
+
+    - source: Behrend construction on the integers
+      lean: Shannon.behrend_sets
+      module: Solution
+      status: proved
+      note: The logarithmic loss has upper limit below 2.495091, or below 2.489935 under the dyadic hypothesis. The same constants give sets in every sufficiently long interval.
+
+    - source: Dyadic obstruction
+      lean: Shannon.fixed_powers
+      module: Solution
+      status: proved
+      note: Each positive fixed exponent gives a strict loss, with monotone convergence to ρ.
+
+    - source: Base-four construction
+      lean: Shannon.mod_four_layer
+      module: Solution
+      status: proved
+      note: A layer of relative size at least (3/4)^n divided by n + 1.
+
+    - source: Coprime translated grids
+      lean: Shannon.dilated_transfer
+      module: Solution
+      status: proved
+      note: The volume rate of a lifting set is at most Θ(Pₘ)/m when m is coprime to the dilation.
+
+    - source: Finite removal for a common dilation
+      lean: Shannon.lifting_removal
+      module: Solution
+      status: proved
+      note: Maximal energy allows removal up to the kernel. Ordinary removal is equivalent to removal within each fibre and holds when q divides two or the dilation is injective.
+
+    - source: Half bound and odd dilations
+      lean: Shannon.lifting_measure
+      module: Solution
+      status: proved
+      note: Coprime odd grids give the half bound and the two-grid gives the stronger obstruction for odd dilation.
+
+    - source: Translated grids of reducible and lifting sets
+      lean: Shannon.grid_removal
+      module: Solution
+      status: proved
+      note: The order exists on every translate. A lifting witness needs the dilation to be coprime to the modulus.
+
+    - source: Balanced words on the translated grid
+      lean: Shannon.ordered_grid_transfer
+      module: Solution
+      status: proved
+      note: A k-letter order of at least the mean size gives a set of size at least k^n/(n+1)^k in dimension nd.
+
+    - source: Torus capacity note, finite fields
+      lean: Shannon.finite_grid_transfer
+      module: Solution
+      status: proved
+      note: The energy layer gives denominator 1 + ndm² for every modulus coprime to the dilation.
+
+    - source: Restriction of reducible sets to odd grids
+      lean: Shannon.reducible_bounds
+      module: Solution
+      status: proved
+      note: Includes the half-volume bound and the comparison with the prime lower limit.
+
+    - source: Translation continuity
+      lean: Shannon.local_progressions
+      module: Solution
+      status: proved
+      note: Every sufficiently small step occurs in a measurable set of positive volume. In positive dimension the set contains three distinct points in progression.
+
+    - source: Translation continuity
+      lean: Shannon.null_progression_free
+      module: Solution
+      status: proved
+      note: A measurable progression-free set has zero measure in positive dimension.
+
+    - source: Slice-rank bound and limiting constant
+      lean: Shannon.prime_upper_bounds
+      module: Solution
+      status: proved
+      note: The normalized bound Jₚ, its limit and an enclosure for J∞ of width 10⁻¹⁰.
+
+    - source: Geometric series representation
+      lean: Shannon.prime_formula
+      module: Solution
+      status: proved
+      note: The exponential parametrization gives the usual infimum over 0 < s < 1.
+
+    - source: Ordered quotients and averaging
+      lean: Shannon.block_upper_bounds
+      module: Solution
+      status: proved
+      note: One translation-invariant system of block values satisfies both upper bounds and evaluates the whole grid at Θ(Pₚ)ᵈ. The order may depend on the translation.

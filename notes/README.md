@@ -1,5 +1,7 @@
 # Notes
 
+Short, self-contained mathematical notes and proofs (Markdown, LaTeX, or PDF) supporting the problems catalogued in [`problems/`](../problems/)—such as equivalences between definitions, transfer arguments, and upper bounds that are too detailed for a problem overview page or not yet formalized in Lean 4 under [`formalizations/`](../formalizations/).
+
 - [Torus capacity for three-term arithmetic progressions](torus-capacity.md)
   ([Lean proof](../formalizations/torus-capacity-note/README.md))
   proves the equivalence of the lifting and integer definitions, compares

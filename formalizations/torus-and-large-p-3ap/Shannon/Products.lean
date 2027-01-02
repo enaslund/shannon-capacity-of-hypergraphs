@@ -181,3 +181,4 @@ lemma le_prod (G F : Graph) : G.cap * F.cap ≤ (G ⊠ F).cap := by
     hw.card_le_capacity_pow (G ⊠ F).diag hn
 
 end Shannon.Graph
+

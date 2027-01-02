@@ -1,6 +1,7 @@
 module
 
 public import Shannon.Order
+public import Shannon.Definitions
 public import Mathlib.MeasureTheory.Group.AddCircle
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Integral.Average
@@ -24,17 +25,11 @@ namespace Shannon
 open MeasureTheory Filter Topology
 open scoped Pointwise
 
-abbrev Torus (d : ℕ) := Fin d → UnitAddCircle
-
 variable {d m : ℕ}
 
 instance torusProbability (ι : Type) [Fintype ι] :
     IsProbabilityMeasure (volume : Measure (ι → UnitAddCircle)) where
   measure_univ := by rw [volume_pi, Measure.pi_univ]; simp
-
-/-- A translated copy of the m-torsion subgroup. -/
-def grid [NeZero m] (t : Torus d) (x : Fin d → ZMod m) : Torus d :=
-  fun i => ZMod.toAddCircle (x i) + t i
 
 theorem grid_injective [NeZero m] (t : Torus d) :
     Function.Injective (grid (m := m) t) := by
@@ -71,29 +66,46 @@ theorem sample_grid (m : ℕ) [NeZero m] {E : Set (Torus d)} (hE : MeasurableSet
   change E.indicator 1 (grid t x) = _
   by_cases hx : grid t x ∈ E <;> simp [hx]
 
-theorem Reducible.preimage_grid [NeZero m] {E : Set (Torus d)} (h : Reducible E)
-    (t : Torus d) : Reducible (grid (m := m) t ⁻¹' E) := by
+theorem Reducible.preimage {G H : Type} [Add G] [Add H] {E : Set H} (h : Reducible E)
+    {f : G → H} (hi : Function.Injective f)
+    (ha : ∀ {x y z}, x+z=y+y → f x+f z=f y+f y) : Reducible (f ⁻¹' E) := by
   classical
   intro F hF hn
-  obtain ⟨_, hy, good⟩ := h (F.image (grid t)) (by
+  obtain ⟨_,hy,good⟩ := h (F.image f) (by
     intro y hy
     obtain ⟨x,hx,rfl⟩ := Finset.mem_image.mp hy
     exact hF hx) (hn.image _)
   obtain ⟨y,hyF,rfl⟩ := Finset.mem_image.mp hy
-  exact ⟨y, hyF, fun x hx z hz e => grid_injective t <|
-    good _ (Finset.mem_image_of_mem _ hx) _ (Finset.mem_image_of_mem _ hz) (grid_ap t e)⟩
+  exact ⟨y,hyF,fun x hx z hz e => hi <|
+    good _ (Finset.mem_image_of_mem _ hx) _ (Finset.mem_image_of_mem _ hz) (ha e)⟩
 
-theorem Reducible.transfer [NeZero m] (hm : Odd m) (hd : 0 < d)
-    {E : Set (Torus d)} (hE : MeasurableSet E) (h : Reducible E) :
-    volume.real E ^ (d⁻¹ : ℝ) ≤ capacity (P m) / m := by
+theorem Reducible.preimage_grid [NeZero m] {E : Set (Torus d)} (h : Reducible E)
+    (t : Torus d) : Reducible (grid (m := m) t ⁻¹' E) :=
+  h.preimage (grid_injective t) (grid_ap t)
+
+theorem sample_reducible [NeZero m] {E : Set (Torus d)} (hE : MeasurableSet E)
+    (h : ∀ t, Reducible (grid (m := m) t ⁻¹' E)) :
+    ∃ s : Finset (Fin d → ZMod m), Reducible (s : Set (Fin d → ZMod m)) ∧
+      (m:ℝ)^d * volume.real E ≤ s.card := by
   obtain ⟨t,s,hs,hn⟩ := sample_grid m hE
-  have h₁ := hn.trans ((h.preimage_grid t).grid_bound hm hd s (fun x hx => hs x hx))
+  exact ⟨s,fun _ hf => h t _ (hf.trans fun x hx => hs x hx),hn⟩
+
+theorem transfer_from_grids [NeZero m] (hm : Odd m) (hd : 0 < d)
+    {E : Set (Torus d)} (hE : MeasurableSet E) (h : ∀ t, Reducible (grid (m := m) t ⁻¹' E)) :
+    volume.real E ^ (d⁻¹ : ℝ) ≤ capacity (P m) / m := by
+  obtain ⟨s,hs,hn⟩ := sample_reducible (m := m) hE h
+  have h₁ := hn.trans (hs.grid_bound hm hd s (Set.Subset.refl _))
   have hp := one_le_capacity (P_diag m)
   have hm' : 0 < m := NeZero.pos m
   apply le_of_pow_le_pow_left₀ hd.ne' (by positivity)
   rw [Real.rpow_inv_natCast_pow measureReal_nonneg hd.ne', div_pow, le_div_iff₀ (by positivity),
     mul_comm]
   exact h₁
+
+theorem Reducible.transfer [NeZero m] (hm : Odd m) (hd : 0 < d)
+    {E : Set (Torus d)} (hE : MeasurableSet E) (h : Reducible E) :
+    volume.real E ^ (d⁻¹ : ℝ) ≤ capacity (P m) / m :=
+  transfer_from_grids hm hd hE h.preimage_grid
 
 /-- Reflection in the first deleted point injects the remaining points into the complement. -/
 theorem Reducible.half_grid [NeZero m] (hm : Odd m) (s : Finset (Fin d → ZMod m))
@@ -117,59 +129,82 @@ theorem Reducible.half_grid [NeZero m] (hm : Odd m) (s : Finset (Fin d → ZMod 
   simp only [Fintype.card_fun, Fintype.card_fin, ZMod.card] at hcard hs
   omega
 
-theorem Reducible.half (hd : 0 < d) {E : Set (Torus d)}
-    (hE : MeasurableSet E) (h : Reducible E) : volume.real E ≤ 1 / 2 := by
+theorem half_of_grids {q : ℕ} {E : Set (Torus d)} (hd : 0 < d) (hq : 0 < q)
+    (hE : MeasurableSet E)
+    (h : ∀ (m : ℕ) [NeZero m], Odd m → q.Coprime m → ∀ t, Reducible (grid (m := m) t ⁻¹' E)) :
+    volume.real E ≤ 1/2 := by
   by_contra! hh
-  obtain ⟨n,hn⟩ := exists_nat_gt (1 / (2 * volume.real E - 1))
-  let m := 2*n+1
-  have hm : Odd m := ⟨n,rfl⟩
+  obtain ⟨n,hn⟩ := exists_nat_gt (1 / (2*volume.real E-1))
+  let m := 1+2*(n*q)
+  have hm : Odd m := ⟨n*q,Nat.add_comm _ _⟩
   have : NeZero m := ⟨by unfold m; omega⟩
-  obtain ⟨t,s,hs,hsize⟩ := sample_grid m hE
-  have hr : Reducible (s : Set (Fin d → ZMod m)) :=
-    fun F hf => h.preimage_grid t F (hf.trans fun x hx => hs x hx)
-  have hc : 2 * (s.card : ℝ) ≤ (m : ℝ) ^ d + 1 := by exact_mod_cast hr.half_grid hm s
-  have hm' : n ≤ m ^ d := (show n ≤ m by unfold m; omega).trans (Nat.le_self_pow hd.ne' m)
-  have hl := (div_lt_iff₀ (by linarith : 0 < 2 * volume.real E - 1)).mp
-    (hn.trans_le (Nat.cast_le.mpr hm'))
-  push_cast at hl
+  have hc : q.Coprime m := by
+    unfold m
+    rw [← mul_assoc,Nat.coprime_add_mul_right_right]
+    exact Nat.coprime_one_right q
+  obtain ⟨s,hr,hs'⟩ := sample_reducible hE (h m hm hc)
+  have hu : 2*(s.card:ℝ) ≤ (m:ℝ)^d+1 := by exact_mod_cast hr.half_grid hm s
+  have hl : n ≤ m ^ d :=
+    (show n ≤ m by unfold m; have := Nat.le_mul_of_pos_right n hq; omega).trans
+      (Nat.le_self_pow hd.ne' m)
+  have hb := (div_lt_iff₀ (by linarith : 0 < 2*volume.real E-1)).mp
+    (hn.trans_le (Nat.cast_le.mpr hl))
+  push_cast at hb
   linarith
 
-/-- Measurable sets with no nonconstant progression have zero measure.
-A positive compact subset would overlap both of its small translates. -/
-theorem ap_free_null (hd : 0 < d) {E : Set (Torus d)} (hE : MeasurableSet E)
-    (h : ThreeAPFree E) : volume E = 0 := by
-  by_contra h₀
+theorem Reducible.half (hd : 0 < d) {E : Set (Torus d)}
+    (hE : MeasurableSet E) (h : Reducible E) : volume.real E ≤ 1/2 :=
+  half_of_grids hd one_pos hE fun _ _ _ _ => h.preimage_grid
+
+/-- Every sufficiently small step occurs in a set of positive measure.
+A compact subset still overlaps both of its small translates. -/
+theorem small_steps {E : Set (Torus d)} (hE : MeasurableSet E) (h₀ : volume E ≠ 0) :
+    ∀ᶠ h in 𝓝 (0 : Torus d), ∃ x ∈ E, h + x ∈ E ∧ -h + x ∈ E := by
   obtain ⟨K, hK, hc, hp⟩ :=
     hE.exists_lt_isCompact_of_ne_top (measure_ne_top _ _) (pos_of_ne_zero h₀)
-  let u (t : ℝ) : Torus d := fun _ => (t : UnitAddCircle)
-  have ht : Tendsto u (𝓝[>] 0) (𝓝 0) := by
-    have c : Continuous u := by unfold u; fun_prop
-    simpa [u] using! (c.continuousWithinAt (s := Set.Ioi (0 : ℝ)) (x := 0)).tendsto
   have ev := eventually_nhds_zero_measure_vadd_sdiff_lt (μ := volume) hc hc.isClosed
     (ENNReal.half_pos hp.ne').ne'
-  have small : ∀ᶠ t in 𝓝[>] (0:ℝ), t ∈ Set.Ioo 0 1 := Ioo_mem_nhdsGT zero_lt_one
-  have hn : Tendsto (fun t => -u t) (𝓝[>] 0) (𝓝 0) := by simpa using ht.neg
-  obtain ⟨t,⟨ha,hb⟩,hl,hr⟩ := (small.and ((ht.eventually ev).and (hn.eventually ev))).exists
-  have hu : u t ≠ 0 := by
-    intro e
-    have h₁ : t ∈ Set.Ico (0:ℝ) (0+1) := ⟨ha.le, by simpa using hb⟩
-    have h₂ : (0:ℝ) ∈ Set.Ico (0:ℝ) (0+1) := by simp
-    exact ha.ne' ((AddCircle.coe_eq_coe_iff_of_mem_Ico h₁ h₂).mp
-      (by simpa [u] using congrFun e ⟨0,hd⟩))
+  have hn : Tendsto (fun h : Torus d => -h) (𝓝 0) (𝓝 0) := by
+    simpa using (show Tendsto (fun h : Torus d => h) (𝓝 0) (𝓝 0) from tendsto_id).neg
+  filter_upwards [ev, hn.eventually ev] with h hl hr
+  by_contra hex
   let bad (a : Torus d) := (fun x => a + x) ⁻¹' ((a +ᵥ K) \ K)
-  have sub : K ⊆ bad (u t) ∪ bad (-u t) := by
+  have sub : K ⊆ bad h ∪ bad (-h) := by
     intro x hx
-    by_cases hy : u t + x ∈ K
-    · right
-      refine ⟨Set.mem_vadd_set.mpr ⟨x,hx,rfl⟩, ?_⟩
-      intro hz
-      change -u t + x ∈ K at hz
-      have he := h (hK hy) (hK hx) (hK hz) (by rw [add_add_add_comm, add_neg_cancel, zero_add])
-      exact hu (add_right_cancel (he.trans (zero_add x).symm))
-    · exact Or.inl ⟨Set.mem_vadd_set.mpr ⟨x,hx,rfl⟩, hy⟩
+    by_cases hy : h + x ∈ K
+    · exact Or.inr ⟨Set.mem_vadd_set.mpr ⟨x,hx,rfl⟩,
+        fun hz => hex ⟨x,hK hx,hK hy,hK hz⟩⟩
+    · exact Or.inl ⟨Set.mem_vadd_set.mpr ⟨x,hx,rfl⟩,hy⟩
   have hle := (measure_mono (μ := volume) sub).trans (measure_union_le _ _)
   unfold bad at hle
   rw [measure_preimage_add, measure_preimage_add] at hle
   exact (not_lt_of_ge hle) ((ENNReal.add_lt_add hl hr).trans_eq (ENNReal.add_halves _))
 
+/-- The nullity assertion holds even if equal endpoints are allowed. -/
+theorem distinct_free_null (hd : 0 < d) {E : Set (Torus d)} (hE : MeasurableSet E)
+    (h : ∀ x ∈ E, ∀ y ∈ E, ∀ z ∈ E, x+z=y+y → x=z) : volume E = 0 := by
+  by_contra h₀
+  let u (t : ℝ) : Torus d := fun _ => (t : UnitAddCircle)
+  have ht : Tendsto u (𝓝[>] 0) (𝓝 0) := by
+    have c : Continuous u := by unfold u; fun_prop
+    simpa [u] using! (c.continuousWithinAt (s := Set.Ioi (0 : ℝ)) (x := 0)).tendsto
+  have small : ∀ᶠ t in 𝓝[>] (0:ℝ), t ∈ Set.Ioo 0 (1/2) := Ioo_mem_nhdsGT (by norm_num)
+  obtain ⟨t,⟨ha,hb⟩,x,hx,hl,hr⟩ := (small.and (ht.eventually (small_steps hE h₀))).exists
+  have hu : u t = -u t := add_right_cancel (h _ hl _ hx _ hr
+    (by rw [add_add_add_comm,add_neg_cancel,zero_add]))
+  have h₁ : t+t ∈ Set.Ico (0:ℝ) (0+1) := ⟨by linarith,by linarith⟩
+  have h₂ : (0:ℝ) ∈ Set.Ico (0:ℝ) (0+1) := by simp
+  have e : u t + u t = 0 := eq_neg_iff_add_eq_zero.mp hu
+  have : t+t = 0 := (AddCircle.coe_eq_coe_iff_of_mem_Ico h₁ h₂).mp
+    (by simpa [u] using congrFun e ⟨0,hd⟩)
+  linarith
+
+theorem ap_free_null (hd : 0 < d) {E : Set (Torus d)} (hE : MeasurableSet E)
+    (h : ThreeAPFree E) : volume E = 0 :=
+  distinct_free_null hd hE fun x hx y hy z hz e => by
+    obtain rfl := h hx hy hz e
+    exact (add_left_cancel e).symm
+
 end Shannon
+
+

@@ -17,8 +17,6 @@ open Set TopologicalSpace Metric
 
 variable {n q : ℕ}
 
-def Generic (θ : Torus n) : Prop := DenseRange (fun j : ℤ => j • θ)
-
 lemma exists_generic (n : ℕ) : ∃ θ : Torus n, Generic θ := by
   obtain ⟨B,hB,hne,hb⟩ := exists_countable_basis (Torus n)
   let hit (U : Set (Torus n)) := ⋃ j : ℤ, (fun x : Torus n => j • x) ⁻¹' U

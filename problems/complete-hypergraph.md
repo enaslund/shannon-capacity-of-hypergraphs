@@ -1,22 +1,22 @@
 # Complete 3-Uniform Hypergraphs ($K_n^{(3)}$)
 
-[All problems](../CONTENTS.md) · [Lean entry point](../formalizations/complete-graph/CompleteGraph.lean) · [Proof guide](../formalizations/complete-graph/README.md) · [$K_4^{(3)}$](k4.md)
+[All problems](../CONTENTS.md) · [Lean entry point](../formalizations/complete-graph/CompleteGraph.lean) · [Proof guide](../formalizations/complete-graph/README.md) · [4-vertex case](k4.md)
 
 ## Problem
 
-For $n \ge 3$, the **complete 3-uniform hypergraph** $K_n^{(3)}$ on alphabet $\{1, \dots, n\}$ has weak triples consisting of:
+For $n \ge 3$, the **complete 3-uniform hypergraph** $K_n^{(3)}$ on alphabet $\lbrace 1, \dots, n \rbrace$ has weak triples consisting of:
 - constant (diagonal) triples $(a, a, a)$, and
 - triples $(a, b, c)$ with all three entries pairwise distinct.
 
-Equivalently, a code in $(K_n^{(3)})^d$ is a set of words over $\{1, \dots, n\}$ in which every triple of distinct words has at least one coordinate with **exactly two** equal letters—equivalently, a 3-sunflower-free family of $d$-element transversal sets in $[d] \times [n]$. Write $k_n = \Theta(K_n^{(3)}) = \sup_{d \ge 1} \alpha_d(n)^{1/d}$.
+Equivalently, a code in $(K_n^{(3)})^d$ is a set of words over $\lbrace 1, \dots, n \rbrace$ in which every triple of distinct words has at least one coordinate with **exactly two** equal letters—equivalently, a 3-sunflower-free family of $d$-element transversal sets in $[d] \times [n]$. Write $k_n = \Theta(K_n^{(3)}) = \sup_{d \ge 1} \alpha_d(n)^{1/d}$.
 
 ## Current bounds
 
-All finite-$n$ bounds below are formalized in [formalizations/complete-graph/](../formalizations/complete-graph/) (namespace `Shannon.Complete`), which also certifies explicit strict lower and upper intervals for every $4 \le n \le 512$ ([bounds.csv](../formalizations/complete-graph/bounds.csv); see [k4.md](k4.md) for $K_4^{(3)}$).
+All finite-$`n`$ bounds below are formalized in [formalizations/complete-graph/](../formalizations/complete-graph/) (namespace `Shannon.Complete`), which also certifies explicit strict lower and upper intervals for every $4 \le n \le 512$ ([bounds.csv](../formalizations/complete-graph/bounds.csv); see [k4.md](k4.md) for $K_4^{(3)}$).
 
 | Quantity | Lower bound | Upper bound | Source |
 |---|---:|---:|---|
-| $K_n^{(3)}$ (general $n \ge 4$) | $> \sqrt{10}\,e^{-9.36(n + 3 + \frac{9}{8}\log(n+6))^{-\log_2 3}}$ | $< (41.9847\,n - 0.1)^{1/3}$ | [`bounds_refined`](../formalizations/complete-graph/CompleteGraph/Results.lean), [`cube_uniform`](../formalizations/complete-graph/CompleteGraph/Results.lean) (this repo) |
+| $K_n^{(3)}$ (general $n \ge 4$) | $> \sqrt{10}\thinspace e^{-9.36(n + 3 + \frac{9}{8}\log(n+6))^{-\log_2 3}}$ | $< (41.9847\thinspace n - 0.1)^{1/3}$ | [`bounds_refined`](../formalizations/complete-graph/CompleteGraph/Results.lean), [`cube_uniform`](../formalizations/complete-graph/CompleteGraph/Results.lean) (this repo) |
 | Limit $c_3 = \sup_n k_n = \lim_n k_n$ | $\ge \sqrt{10} \approx 3.162278$ | $< \infty$ | Abbott–Hanson–Sauer (1972) & [`limits`](../formalizations/complete-graph/CompleteGraph.lean) (this repo); finiteness: OpenAI (Nov 2026) |
 
 For large $n$, [`cube_log`](../formalizations/complete-graph/CompleteGraph/Explicit/Log.lean) lowers the asymptotic cubic upper coefficient to `41.852738838`, and for small $n \ge 3$ the scalar bound $k_n \le 1 + 2\sqrt{n - 2}$ also holds. For the four-vertex base case $2.441271042380505 < k_4 < 3.494075659390222$, see [k4.md](k4.md).
@@ -24,17 +24,19 @@ For large $n$, [`cube_log`](../formalizations/complete-graph/CompleteGraph/Expli
 ### How the bounds are proved
 
 The exact identification with the uniform 3-petal Erdős–Rado sunflower constant $c_3 = \lim_{r \to \infty} M_3(r)^{1/r}$ is proved unconditionally in extended reals by [`limits`](../formalizations/complete-graph/CompleteGraph.lean) (and in $\mathbb{R}$ given any finite uniform bound by `real_limits`):
+
 $$
-c_3 = \lim_{r \to \infty} M_3(r)^{1/r} = \sup_{n \ge 1} k_n = \lim_{n \to \infty} k_n = \lim_{\substack{n \to \infty \\ d \to \infty}} \alpha_d(n)^{1/d},
+c_3 = \lim_{r \to \infty} M_3(r)^{1/r} = \sup_{n \ge 1} k_n = \lim_{n \to \infty} k_n = \lim_{\substack{n \to \infty \cr d \to \infty}} \alpha_d(n)^{1/d},
 $$
+
 along with strict monotonicity $k_{n+1} > k_n$ and the finite gap $k_n + c_3^{2-n} \le c_3$ for $n \ge 2$.
 
-On the lower side, finite-alphabet quotient constructions and weighted sunflower inputs break past the Pell baseline $1 + \sqrt{2}$ on $K_4^{(3)}$ and track Abbott–Hanson–Sauer's $\sqrt{10}$ envelope across all $n \ge 4$. On the upper side, Clifford matrix pairings sharpen $K_4^{(3)}$–$K_9^{(3)}$, finite column tests bound $K_{10}^{(3)}$–$K_{25}^{(3)}$, and an explicit cubic polynomial/matrix argument improves the asymptotic growth rate on finite alphabets from $O(n^{2/3})$ and $O(n^{1/2})$ to $O(n^{1/3})$. Full details and build targets are in the [proof guide](../formalizations/complete-graph/README.md) and [certificate guide](../formalizations/complete-graph/Certificate.md).
+On the lower side, finite-alphabet quotient constructions and weighted sunflower inputs break past the Pell baseline $1 + \sqrt{2}$ on $K_4^{(3)}$ and track Abbott–Hanson–Sauer's $\sqrt{10}$ envelope across all $n \ge 4$. On the upper side, Clifford matrix pairings sharpen $`K_4^{(3)}`$–$`K_9^{(3)}`$, finite column tests bound $`K_{10}^{(3)}`$–$`K_{25}^{(3)}`$, and an explicit cubic polynomial/matrix argument improves the asymptotic growth rate on finite alphabets from $O(n^{2/3})$ and $O(n^{1/2})$ to $O(n^{1/3})$. Full details and build targets are in the [proof guide](../formalizations/complete-graph/README.md) and [certificate guide](../formalizations/complete-graph/Certificate.md).
 
 ### Connections and transfers
 
-- **Four-vertex case ($K_4^{(3)}$):** See [k4.md](k4.md) for the dedicated bounds and transfers ($2\,\Theta(K_4^{(3)}) \le \Theta(C_3)^2$, `sunflower_of_four`).
-- **Weighted sunflower cutoff:** $c_3 = \min\{v \ge 1 : \Theta(\mathrm{SF_3}; v, 1) = v\}$ (see [sunflowers.md](sunflowers.md)).
+- **Four-vertex case ($K_4^{(3)}$):** See [k4.md](k4.md) for the dedicated bounds and transfers ($2\thinspace\Theta(K_4^{(3)}) \le \Theta(C_3)^2$, `sunflower_of_four`).
+- **Weighted sunflower cutoff:** $c_3 = \min\lbrace v \ge 1 : \Theta(\mathrm{SF_3}; v, 1) = v \rbrace$ (see [sunflowers.md](sunflowers.md)).
 - **Ordered unique-maximum variant:** The ordered relation $O_n$ satisfies $o_n \le k_n \le (1 + 1/n)^n o_n$ and converges to the same constant $\lim_n o_n = c_3$ (see [ordered-maximum.md](ordered-maximum.md)).
 - **Open problem:** Whether $c_3 = \sup_n \Theta(K_n^{(3)}) = \sqrt{10}$ remains open (Conjecture 1.2 in [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md)).
 

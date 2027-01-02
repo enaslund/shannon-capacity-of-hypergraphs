@@ -8,13 +8,8 @@ namespace Shannon
 noncomputable section
 open Filter MeasureTheory Topology
 
-/-- The limit filter along the primes. -/
-def throughPrimes : Filter ℕ := atTop ⊓ 𝓟 {p | Nat.Prime p}
-
 instance : throughPrimes.NeBot :=
   frequently_iff_neBot.mp (frequently_atTop.mpr Nat.exists_infinite_primes)
-
-def normalized (m : ℕ) := capacity (P m) / m
 
 lemma ev_prime : ∀ᶠ p in throughPrimes, Nat.Prime p :=
   le_principal_iff.mp (inf_le_right (a := (atTop : Filter ℕ)))

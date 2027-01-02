@@ -18,7 +18,7 @@ Write $\tau=3.027886516939529631716935613535$. All decimals are exact.
 | `large_sets` | Every sufficiently large dimension $n$ admits a progression-free set of size greater than $\tau^n$. |
 | `eight_blocks` | $6980^m\le (118m+1)r(n)$ whenever $8m\le n$. |
 | `ordered_bound` | $3.02330475<6980^{1/8}\le T$. |
-| `finite_bound` | $123\cdot82^{384}<100\,r(1536)$. |
+| `finite_bound` | $123\cdot82^{384}<100\thinspace r(1536)$. |
 
 The predicate `Free` permits triples such as $(0,2,0)$. If the endpoints
 differ, cancellation forces the midpoint to differ from each of them.

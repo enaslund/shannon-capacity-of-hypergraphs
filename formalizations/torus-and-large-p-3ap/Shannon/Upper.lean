@@ -16,15 +16,6 @@ the lower side, so no interchange of infimum and limit is needed.
 namespace Shannon
 open Finset Real Filter Topology
 
-noncomputable def Jterm (p : ℕ) (z : ℝ) : ℝ :=
-  exp z * (∑ i : Fin p, exp (-3 * z / (p - 1 : ℝ)) ^ i.val) / p
-
-noncomputable def J (p : ℕ) : ℝ := ⨅ z : Set.Ioi (0 : ℝ), Jterm p z
-
-noncomputable def JlimitTerm (z : ℝ) : ℝ := (exp z - exp (-2 * z)) / (3 * z)
-
-noncomputable def Jinf : ℝ := ⨅ z : Set.Ioi (0 : ℝ), JlimitTerm z
-
 variable {p : ℕ}
 
 theorem J_le (p : ℕ) {z : ℝ} (hz : 0 < z) : J p ≤ Jterm p z :=
@@ -159,3 +150,4 @@ theorem Reducible.upper {d : ℕ} (hd : 0 < d) {E : Set (Torus d)}
     (hprime.odd_of_ne_two (by omega)) hd hE).trans (prime_upper q))
 
 end Shannon
+
