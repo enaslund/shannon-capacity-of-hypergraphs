@@ -40,7 +40,7 @@ Role-ordered ternary relation $x + z = 2y$ on $\mathbb{Z}/m\mathbb{Z}$ with fixe
 | [**3-APs**](problems/3-term-aps/f5.md) in $\mathbb F_5^n$ ($P_{5,3}$) | > 3.3414732762 (this work) | < 4.461577766 (Ellenberg–Gijswijt 2017) | [f5-3ap](formalizations/f5-3ap/) | 2027-01-01 |
 | [**3-APs**](problems/3-term-aps/f7.md) in $\mathbb F_7^n$ ($P_{7,3}$) | > 4.4552977662 (this work) | < 6.156204864 (Ellenberg–Gijswijt 2017) | [f7-3ap](formalizations/f7-3ap/) | 2027-01-01 |
 | [**3-APs**](problems/3-term-aps/f11.md) in $\mathbb F_{11}^n$ ($P_{11,3}$) | > 6.7219410381 (this work) | < 9.533685393 (Ellenberg–Gijswijt 2017) | [f11-3ap](formalizations/f11-3ap/) | 2027-01-01 |
-| [**Seva Lev 3-APs**](problems/3-term-aps/seva-lev-f3.md) ($\{0, 1\}$-diff. in $\mathbb F_3^n$, $L_3$) | > 2.6079126 (from $C_3$, this work) | ≤ 3 ($o(3^n)$: Furstenberg–Katznelson 1991) | — | 2027-01-01 |
+| [**Seva Lev 3-APs**](problems/3-term-aps/seva-lev-f3.md) ($\{0, 1\}$-diff. in $\mathbb F_3^n$, $L_3$) | > 2.6079126 (this work) | ≤ 3 ($o(3^n)$: Furstenberg–Katznelson 1991) | — | 2027-01-01 |
 | [**Torus & large-p 3-APs**](problems/3-term-aps/torus-and-large-p.md) ($\mathbb{T}^d$, $P_m$) | $\Theta(P_m) \ge 0.580517\,m$, $c_{\mathbb{T}} \ge 0.58064$ (Donahue 2026) | $\limsup_{p \to \infty} \Theta(P_p)/p \le 0.841434373$ (Ellenberg–Gijswijt 2017; Blasiak et al. 2017) | — | 2027-01-01 |
 
 ---
