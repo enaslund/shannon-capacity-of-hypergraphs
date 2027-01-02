@@ -47,7 +47,7 @@ $$
 (\delta, Y, Z) \mapsto \bigl(d\delta,\quad B(dY + e\delta, eZ),\quad B(dZ, eY)\bigr),
 $$
 
-together with a continuous limiting flow along $v = (1 - d^2)/2$ ($0 < d \le 1$). Across hypergraphs, [Capflower/Challenge.lean](../formalizations/capflower/Capflower/Challenge.lean#L147-L152) relates $\mathrm{Cyclic_3}$ directly to [capsets](capsets.md), [sunflowers](sunflowers.md), and [capflower](capflower.md):
+together with a continuous limiting flow along $v = (1 - d^2)/2$ ($0 < d \le 1$). Across hypergraphs, [Capflower/Challenge.lean](../formalizations/capflower/Capflower/Challenge.lean#L147-L152) relates $\mathrm{Cyclic_3}$ directly to [capsets](capsets.md), [3-sunflowers](3-sunflowers.md), and [capflower](capflower.md):
 
 $$
 \Theta(\mathrm{SF_3}) \le \Theta(CF) \le \Theta(\mathrm{Cyclic_3}) \le 2, \qquad 3\thinspace\Theta(CF) \le \Theta(C_3 \boxtimes \mathrm{Cyclic_3}) \le \Theta(C_3)^2.

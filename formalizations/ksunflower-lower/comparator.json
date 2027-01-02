@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Petals.Challenge",
+  "solution_module": "Petals.Solution",
+  "theorem_names": [
+    "Shannon.sf_three",
+    "Shannon.sf_growth",
+    "Shannon.sf_fractional_le",
+    "Shannon.sf_fractional_weight",
+    "Shannon.sf_fractional_upper",
+    "Shannon.sf_geometric",
+    "Shannon.sf_fractional_lower",
+    "Shannon.sf_lower",
+    "Shannon.sf_fractional_limit",
+    "Shannon.sf_limsup",
+    "Shannon.sf4_marked",
+    "Shannon.sf4_lower",
+    "Shannon.sf5_periodic",
+    "Shannon.sf5_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

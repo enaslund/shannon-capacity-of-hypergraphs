@@ -33,7 +33,7 @@ $$
 
 ### Key formulas
 
-The [Lean 4 bundle](../../formalizations/seva-lev-f3/SevaLev/Challenge.lean) proves direct finite and asymptotic transfers from [capsets](../capsets.md) $C_3$ and [3-sunflowers](../sunflowers.md) $\mathrm{SF_3}$.
+The [Lean 4 bundle](../../formalizations/seva-lev-f3/SevaLev/Challenge.lean) proves direct finite and asymptotic transfers from [capsets](../capsets.md) $C_3$ and [3-sunflowers](../3-sunflowers.md) $\mathrm{SF_3}$.
 
 **Pair-sum and eight-coordinate transfers** ([`seva_lev_pair_transfer`](../../formalizations/seva-lev-f3/SevaLev/Challenge.lean#L98), [`seva_lev_pair_finite`](../../formalizations/seva-lev-f3/SevaLev/Challenge.lean#L101), [`seva_lev_transfer`](../../formalizations/seva-lev-f3/SevaLev/Challenge.lean#L85), [`seva_lev_finite`](../../formalizations/seva-lev-f3/SevaLev/Challenge.lean#L89)):
 

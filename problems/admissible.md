@@ -27,7 +27,7 @@ For $A_2$, an elementary two-coordinate square gives $\Theta(A_2)^2 \ge 2 + \sqr
 
 ### Connections and transfers
 
-- **Role in capset, sunflower, and capflower proofs:** Weighted $A_2$ prices $A(a, b, c)$ serve as the primary signed-arm engine inside the [capset](capsets.md), [sunflower](sunflowers.md), and [capflower](capflower.md) quotient-recursion proofs (e.g., [`capflower_sixth`](../formalizations/capflower/Capflower/Challenge.lean#L128-L129)).
+- **Role in capset, sunflower, and capflower proofs:** Weighted $A_2$ prices $A(a, b, c)$ serve as the primary signed-arm engine inside the [capset](capsets.md), [3-sunflower](3-sunflowers.md), and [capflower](capflower.md) quotient-recursion proofs (e.g., [`capflower_sixth`](../formalizations/capflower/Capflower/Challenge.lean#L128-L129)), and [`Shannon.Petals.Four.rate`](../formalizations/ksunflower-lower/Petals/Four.lean#L74-L75) directly transfers $\Theta(A_2)$ to [4-sunflowers](4-sunflowers.md) via $\Theta(\mathrm{SF}_4)^{40} \ge R^4 + 108 R^2$ ($1 \le R < 116\thinspace\Theta(A_2) - 71$).
 - **Open threshold:** Whether $\Theta(A_2) = 2$ or $\Theta(A_2) < 2$ remains open ([Question 4.1](../OPEN_PROBLEMS.md#question-41-admissible-sets)).
 
 ## History

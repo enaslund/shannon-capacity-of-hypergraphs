@@ -21,11 +21,13 @@ The Erdős–Rado 3-sunflower constant equals $\sqrt{10}$; that is, $c_3 = \sup_
 
 Let $\mathrm{SF}_k$ denote the $k$-sunflower capacity $k$-graph on $\lbrace 0, 1 \rbrace$, whose edge set is $\mathrm{Sym}(1, 0, \dots, 0)$ (the $k$-tuples of sum $1$). Then
 
-$$\Theta(\mathrm{SF}_k) = 2 - \frac{1}{k} + o\left(\frac{1}{k}\right) \qquad \text{as } k \to \infty.$$
+$$\Theta(\mathrm{SF}_k) = 2 - \frac{1}{k} + o\left(\frac{1}{k}\right) \qquad \text{as } k \to \infty$$
+
+([k-sunflowers.md](problems/k-sunflowers.md)).
 
 ### Conjecture 1.4: Sunflowers vs. capflower
 
-We have the strict separation $\Theta(\mathrm{SF_3}) < \Theta(CF)$ ([sunflowers.md](problems/sunflowers.md), [capflower.md](problems/capflower.md)). Note that $\Theta(\mathrm{SF_3}) \le \Theta(CF)$ is straightforward since $CF$ contains $\mathrm{SF_3}$.
+We have the strict separation $\Theta(\mathrm{SF_3}) < \Theta(CF)$ ([3-sunflowers.md](problems/3-sunflowers.md), [capflower.md](problems/capflower.md)). Note that $\Theta(\mathrm{SF_3}) \le \Theta(CF)$ is straightforward since $CF$ contains $\mathrm{SF_3}$.
 
 ## 2. Arithmetic Progressions
 
@@ -125,4 +127,4 @@ Is $\Theta(A_2) = 2$? ([admissible.md](problems/admissible.md); currently $1.929
 
 ### Question 4.2: Supermultiplicativity of capsets and sunflowers
 
-Is $\Theta(C_3 \boxtimes \mathrm{SF_3}) > \Theta(C_3)\thinspace\Theta(\mathrm{SF_3})$? ([capsets.md](problems/capsets.md), [sunflowers.md](problems/sunflowers.md).)
+Is $\Theta(C_3 \boxtimes \mathrm{SF_3}) > \Theta(C_3)\thinspace\Theta(\mathrm{SF_3})$? ([capsets.md](problems/capsets.md), [3-sunflowers.md](problems/3-sunflowers.md).)

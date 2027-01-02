@@ -1,12 +1,12 @@
-# Sunflowers ($\mathrm{SF_3}$)
+# 3-Sunflowers ($\mathrm{SF_3}$)
 
-[All problems](../CONTENTS.md) · [Lean statements](../formalizations/capset-sunflower/Challenge.lean) · [Proof guide](../formalizations/capset-sunflower/README.md) · [Tracker](https://teorth.github.io/optimizationproblems/constants/49a.html)
+[All problems](../CONTENTS.md) · [Lean statements](../formalizations/capset-sunflower/Challenge.lean) · [Proof guide](../formalizations/capset-sunflower/README.md) · [4-Sunflowers](4-sunflowers.md) · [k-Sunflowers](k-sunflowers.md) · [Tracker](https://teorth.github.io/optimizationproblems/constants/49a.html)
 
 ## Problem
 
 The **Erdős–Szemerédi 3-sunflower problem** asks for the largest family $\mathcal{F}$ of subsets of $\lbrace 1, \dots, n \rbrace$ containing no **3-sunflower** ($\Delta$-system): three distinct sets $A, B, C \in \mathcal{F}$ with $A \cap B = A \cap C = B \cap C$.
 
-As a symmetric capacity 3-graph $\mathrm{SF_3} = (\lbrace 0, 1 \rbrace, \mathrm{Sym}(1, 0, 0))$ (denoted `S2` in the Lean 4 formalizations), the edges are the partially degenerate triples $(a, b, c)$ with $a + b + c = 1$ (so the reflexive closure $E^\bullet(\mathrm{SF_3}) = E(\mathrm{SF_3}) \cup \Delta$ consists of all triples with $a + b + c \ne 2$). Across indicator vectors in $\mathrm{SF_3}^{\boxtimes n}$, non-diagonal edges with distinct sets forbid 3-sunflowers and partially repeated edges $(A, A, B)$ forbid containments $A \subsetneq B$. Because passing to the largest uniform layer loses at most a factor of $n + 1$, the Shannon capacity $\Theta(\mathrm{SF_3})$ equals the limiting exponential growth rate of ordinary 3-sunflower-free families. More generally, $\mathrm{SF}_k = (\lbrace 0, 1 \rbrace, \mathrm{Sym}(1, 0, \dots, 0))$ denotes the $k$-sunflower capacity $k$-graph on $\lbrace 0, 1 \rbrace$ whose edges are the $k$-tuples of sum $1$.
+As a symmetric capacity 3-graph $\mathrm{SF_3} = (\lbrace 0, 1 \rbrace, \mathrm{Sym}(1, 0, 0))$ (denoted `S2` in the Lean 4 formalizations), the edges are the partially degenerate triples $(a, b, c)$ with $a + b + c = 1$ (so the reflexive closure $E^\bullet(\mathrm{SF_3}) = E(\mathrm{SF_3}) \cup \Delta$ consists of all triples with $a + b + c \ne 2$). Across indicator vectors in $\mathrm{SF_3}^{\boxtimes n}$, non-diagonal edges with distinct sets forbid 3-sunflowers and partially repeated edges $(A, A, B)$ forbid containments $A \subsetneq B$. Because passing to the largest uniform layer loses at most a factor of $n + 1$, the Shannon capacity $\Theta(\mathrm{SF_3})$ equals the limiting exponential growth rate of ordinary 3-sunflower-free families. For general $k \ge 3$ ($\mathrm{SF}_k$), see [k-sunflowers.md](k-sunflowers.md).
 
 ## Current bounds
 
@@ -27,6 +27,7 @@ The upper bound $B_S = 1 + Q$ is proved by Della Fiore (2026) using local polyno
 
 ### Connections and transfers
 
+- **Higher-$`k`$ sunflowers (Lean 4):** [`Shannon.sf_three`](../formalizations/ksunflower-lower/Petals/Challenge.lean#L83) identifies $\mathrm{SF_3}$ with the $k = 3$ specialization of $\mathrm{SF}_k$; see [4-sunflowers.md](4-sunflowers.md) and [k-sunflowers.md](k-sunflowers.md).
 - **Capset transfer (Lean 4):** [`Shannon.capset_transfer`](../formalizations/2026-12-28-capset-sunflower-bound/Challenge.lean#L62) gives $\Theta(C_3)^7 \ge 192\thinspace\Theta(\mathrm{SF_3}) - 32 + \frac{6}{\Theta(\mathrm{SF_3}) - 1}$ (see [capsets.md](capsets.md)).
 - **Capflower comparisons (Lean 4):** [`sunflower_le_capflower`](../formalizations/capflower/Capflower/Challenge.lean#L107) and [`capflower_lt_sunflower_add_one`](../formalizations/capflower/Capflower/Challenge.lean#L203) give $\Theta(\mathrm{SF_3}) \le \Theta(CF) < \Theta(\mathrm{SF_3}) + 1$ (see [capflower.md](capflower.md)).
 - **Complete hypergraphs (Lean 4):** [`Shannon.Complete.limits`](../formalizations/complete-graph/CompleteGraph.lean) identifies the Erdős–Rado constant $c_3 = \sup_n \Theta(K_n^{(3)}) = \min\lbrace v \ge 1 : \Theta(\mathrm{SF_3}; v, 1) = v \rbrace$ (see [complete-hypergraph.md](complete-hypergraph.md)).

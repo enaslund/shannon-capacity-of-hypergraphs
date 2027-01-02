@@ -1,0 +1,254 @@
+version: v0.4
+
+project:
+  name: Lower bounds for binary sunflower capacities
+  description: >-
+    Let Θ(SFₖ) be the capacity of the binary k-sunflower hypergraph.
+    We prove Θ(SFₖ) ≥ 2 − 1/k − 1000/k^(3/2) and
+    limsup k(2 − Θ(SFₖ)) ≤ 1. The same lower bound holds when the
+    rows in a sunflower may carry arbitrary positive masses of total k.
+    In this fractional model the limit of k times the deficit is one.
+    For nonnegative prices u and v the fractional capacity is at most
+    max(u, u + v − u/k).
+
+    We also prove that Θ(SFₖ) equals the limiting exponential growth
+    rate of families with no k distinct sets having a common pairwise
+    intersection, for k ≥ 2. At k = 3 it agrees with Θ(S₂).
+
+    Two finite constructions give Θ(SF₄) > 1.65372 and
+    Θ(SF₅) > 1.72643. The first uses signed ten-site layers and a
+    choice of 108 marks. The second uses a three-state walk with a
+    period of 45 binary sites.
+  authors: [Eric Naslund]
+  responsible_maintainers: [Eric Naslund]
+  license: Apache-2.0
+
+repository:
+  role: substantive-development
+
+classification:
+  arxiv: [math.CO]
+  msc2020: [05D05, 05C65]
+
+sources:
+  - title: Many petals and the block rank
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, 1–2 January 2027
+      findings/2027-01-01-many-petals.md
+      SHA-256 a5a3ce18bdfa8f03d7bb4e1843c5c9a59ed95ec2e3def97a588b001ded9081a9
+      findings/2027-01-02-block-rank.md
+      SHA-256 531d568f546c8c1f1b1e30c951a43879eebc23f3d577278eaba15dabb923d7d0
+    relationship: adapts
+    note: >-
+      We specialize the block argument to equal prices and use a
+      quadratic correction in the incoming rank. We use blocks of
+      length 2⌊k/4⌋ for k ≥ 10⁶, a geometric rank below that threshold
+      and a finite interval count in both cases. We also prove the
+      equivalence of the two growth rates in the conventions section.
+
+  - title: The leading coefficient under fractional exclusion
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, 2 January 2027
+      findings/2027-01-02-fractional-petals.md
+      SHA-256 a865c8a3925b22c2aa856ce4382766ca02ab4c9e5a2ed2ac984cea1533d8131b
+      lean/Shannon/ManyPetals.lean
+      SHA-256 6538a11846f8fd3915d458ae856a9bdd74d72fa5e6b6a1485538a3b1a3f3e823
+    relationship: formalizes
+    note: >-
+      We adapt the draft's Kraft inequality for subfamilies and
+      prove the weighted upper bound, the second-order error estimate
+      at unit prices and the capacity limit.
+
+  - title: Signed quadruples and single marks
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, 1–2 January 2027
+      findings/2027-01-02-signed-quadruples.md
+      SHA-256 1f6097013232cf8c42fa652ce04038b83e1a93e0fd3ae160a6609e2eb3b0b4b2
+      findings/2027-01-01-single-mark.md
+      SHA-256 22b066dbac6b1ae5b229dcd92cc26ebc5fd90cdb6ea13cd5415b70928be48009
+    relationship: adapts
+    note: >-
+      We project the regular positions to admissible triples.
+      A direct expansion gives their weighted rate. A mark fixes
+      two positions of a group of four, one carrying a mask of size
+      eight and the other a singleton identifying the first position.
+
+  - title: Binary mask families and periodic route tables
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, 1 January 2027
+      data/constructions/2027-01-01-many-petals/masks.json
+      SHA-256 8daf07699e44571c400942943b5ac1f9cf6bb25a602392e9ffd6ab417f640cd8
+      data/constructions/2027-01-01-many-petals/routes.json
+      SHA-256 ad1b151587b33aa5dc36565cc9aff9e3193bc46e25f1af8133c337dc117e75ac
+    relationship: adapts
+    note: >-
+      We use the three supplied pairs of size-five and size-seven
+      mask families for the two finite constructions. For five petals
+      we also use two families of size-eight masks. The two phases
+      have 30 and 16 routes, with all choices checked in Lean.
+
+  - title: Many-petal sunflower bounds for Palomar
+    type: other
+    location: |-
+      enaslund/lower-bounds-shannon-capacity, 1–2 January 2027
+      data/certificates/2027-01-01-many-petals-independent-audit/REPORT.md
+      SHA-256 0088dc8b782c05df26cf43f620c7bf9f8dbc166a971832eecc3eab6434ac90d3
+      data/certificates/2027-01-01-many-petals-independent-audit/palomar.py
+      SHA-256 513e3d6ce8fe18e48a9cbff58ddc0de6a45b48dd745396f2114b01319bbf8786
+    relationship: background
+    note: >-
+      The report specifies the code convention and the two target
+      decimals. Lean checks the finite witnesses directly.
+
+related_formalizations:
+  - id: enaslund/shannon-capacity-of-hypergraphs@1e7bc01807d43ca7062c0b134398aefc1b3e1aaf
+    relationship: builds-on
+    note: >-
+      The pinned package in formalizations/2026-12-28-capset-sunflower-bound
+      supplies the ternary definitions and the proved lower bound
+      Shannon.Adm.Partition.record. Only the four-petal argument uses
+      that bound. The passage from codes to families adapts the layer
+      and limit arguments in Shannon.SunflowerFamily and Shannon.RateLimit.
+
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI GPT-6]
+      framework: Codex
+      tool_setup: >-
+        Python and C++ were used to explore witnesses and select route
+        tables. Lean checks the combinatorics and arithmetic, including
+        the mask lists and the integer vector for one period.
+      prompting_notes: >-
+        Eric Naslund specified the results, the source materials and
+        the Palomar conventions. Codex developed and checked the Lean
+        proofs and wrote the accompanying guide.
+
+status:
+  scope: >-
+    The set-family growth rate, the two capacity asymptotics, the weighted
+    fractional upper bound and the four- and five-petal lower bounds.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    Capacity is the supremum of the roots of code sizes over positive
+    lengths. Weak readings allow repeated words and must be constant.
+    A one means membership. Fractional readings use arbitrary finite
+    index sets and positive real masses. Their unit-price capacity
+    is fracSF k 1 1.
+
+    The equal-price block proof uses an explicit absolute constant.
+    It makes no claim about the optimized Gaussian coefficient.
+    The signed and periodic constructions use modified witnesses.
+    They prove slightly stronger bounds than the two stated targets
+    without the auxiliary signed valuation and one-mark certificates.
+    All decimals in the theorem statements are exact.
+
+review:
+  status: self-assessed
+  notes: >-
+    The project passed lake build and lake comparator. All fourteen
+    targets use only propext, Classical.choice and Quot.sound.
+    The axiom audit also covered all declarations in the local proof
+    modules. Only Petals/Challenge.lean contains placeholders.
+
+    Palomar's pinned con-ron accepted all 38,046 declarations in the
+    solution export with --verified --jobs=2. The bundled NanoDa also
+    accepted this export with two workers. The isolated Mathlib
+    challenge export matched the comparator export byte for byte.
+    All fourteen statements passed the core notation audit and the
+    Verso rendering and sanitization checks.
+
+alignment:
+  namespace: Shannon
+  statements:
+    - source: Specialization to three petals
+      lean: Shannon.sf_three
+      module: Petals.Solution
+      status: proved
+      note: The binary k-sunflower capacity at k = 3 agrees with Θ(S₂).
+
+    - source: Conventions for codes and families in Many petals
+      lean: Shannon.sf_growth
+      module: Petals.Solution
+      status: proved
+      note: The nth roots of the maximum sizes of ordinary sunflower-free families tend to Θ(SFₖ).
+
+    - source: Fractional readings with unit masses
+      lean: Shannon.sf_fractional_le
+      module: Petals.Solution
+      status: proved
+      note: The fractional capacity at unit prices is at most Θ(SFₖ).
+
+    - source: Finite weight estimate in the proof of F3
+      lean: Shannon.sf_fractional_weight
+      module: Petals.Solution
+      status: proved
+      note: The sum of product weights is at most max(u, u + v − u/k)^n.
+
+    - source: Fractional upper bound F3
+      lean: Shannon.sf_fractional_upper
+      module: Petals.Solution
+      status: proved
+      note: The weighted fractional capacity is at most max(u, u + v − u/k).
+
+    - source: Prefix weights with contraction 1 − 1/k
+      lean: Shannon.sf_geometric
+      module: Petals.Solution
+      status: proved
+      note: The fractional capacity at unit prices is at least 2 − 2/k.
+
+    - source: Fractional version of B1 at unit prices
+      lean: Shannon.sf_fractional_lower
+      module: Petals.Solution
+      status: proved
+      note: The lower bound holds with constant 1000 for every positive k.
+
+    - source: Block rank estimate B1 at unit prices
+      lean: Shannon.sf_lower
+      module: Petals.Solution
+      status: proved
+      note: Θ(SFₖ) ≥ 2 − 1/k − 1000/k^(3/2).
+
+    - source: Fractional limit F1
+      lean: Shannon.sf_fractional_limit
+      module: Petals.Solution
+      status: proved
+      note: The limit of k times the fractional deficit is one.
+
+    - source: First-order consequence of B1
+      lean: Shannon.sf_limsup
+      module: Petals.Solution
+      status: proved
+      note: The limsup of k times the ordinary deficit is at most one.
+
+    - source: Ten-site signed construction with an additional mark
+      lean: Shannon.sf4_marked
+      module: Petals.Solution
+      status: proved
+      note: Θ(SF₄) > 1.65372.
+
+    - source: Four-petal target in the independent audit
+      lean: Shannon.sf4_lower
+      module: Petals.Solution
+      status: proved
+      note: Θ(SF₄) > 1.653683187194.
+
+    - source: Periodic construction with the additional size-eight layers
+      lean: Shannon.sf5_periodic
+      module: Petals.Solution
+      status: proved
+      note: Θ(SF₅) > 1.72643.
+
+    - source: Five-petal target in the independent audit
+      lean: Shannon.sf5_lower
+      module: Petals.Solution
+      status: proved
+      note: Θ(SF₅) > 1.726421969008.

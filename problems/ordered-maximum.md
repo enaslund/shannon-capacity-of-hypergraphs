@@ -15,7 +15,7 @@ All structural theorems below are formalized in [formalizations/complete-graph/]
 | Graph | Lower bound | Upper bound | Evidence | Source |
 |---|---:|---:|---|---|
 | $O_1$ | `= 1` | `= 1` | Lean 4 | [`o_one`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L43) |
-| $O_2$ ($= \mathrm{SF_3}$) | `> 1.58629136` | `< 1.850449507` | Lean 4 / Literature | [`o_two`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L45), [sunflowers.md](sunflowers.md) |
+| $O_2$ ($= \mathrm{SF_3}$) | `> 1.58629136` | `< 1.850449507` | Lean 4 / Literature | [`o_two`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L45), [3-sunflowers.md](3-sunflowers.md) |
 | $O_3$ | `> 1.9300289` ($`1 + s(s - 1)`$) | `< 2.683447` | Lean 4 (transfer) / Literature | [`ordered_step`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L74), [`F_secant`](../formalizations/complete-graph/CompleteGraph/Four.lean#L40); upper: Costa–Della Fiore (Dec 2026) |
 | General $n \ge 1$ | $o_{n+1} \ge F(o_n) > o_n$ | $o_n \le k_n = \Theta(K_n^{(3)})$ | Lean 4 | [`ordered_step`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L74), [`o_strict_step`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L83), [`o_le_k`](../formalizations/complete-graph/CompleteGraph/Challenge.lean#L121) |
 | Limit $n \to \infty$ | $\sup_n o_n = \lim_n o_n = c_3$ | — | Lean 4 | [`c₃_eq_ordered`](../formalizations/complete-graph/CompleteGraph/Challenge.lean#L120), [`tendsto_o`](../formalizations/complete-graph/CompleteGraph/Challenge.lean#L122) |
@@ -40,7 +40,7 @@ For $O_3$, combining `o_two`, `ordered_step`, and the secant bound [`F_secant`](
 
 ### Connections and transfers
 
-- **Sunflowers ($\mathrm{SF_3}$):** $O_2 = \mathrm{SF_3}$ ([`o_two`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L45)), and $O_n$ is the natural finite-alphabet iteration of the weighted sunflower operator $F(t) = \Theta(\mathrm{SF_3}; t, 1)$ (see [sunflowers.md](sunflowers.md)).
+- **3-Sunflowers ($\mathrm{SF_3}$):** $O_2 = \mathrm{SF_3}$ ([`o_two`](../formalizations/complete-graph/CompleteGraph/Ordered.lean#L45)), and $O_n$ is the natural finite-alphabet iteration of the weighted sunflower operator $F(t) = \Theta(\mathrm{SF_3}; t, 1)$ (see [3-sunflowers.md](3-sunflowers.md)).
 - **Complete 3-uniform hypergraphs ($K_n^{(3)}$):** $o_n \le k_n \le (1 + 1/n)^n o_n$, and both sequences converge strictly monotonically to the Erdős–Rado constant $c_3$ (see [complete-hypergraph.md](complete-hypergraph.md) and Conjecture 1.2 in [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md)).
 - **Ternary separation family:** Reversing the alphabet identifies $O_3$ with Case I of the six ternary separation capacities analyzed by Costa–Della Fiore (Dec 2026, `arXiv:2612.41326`, Section 4).
 

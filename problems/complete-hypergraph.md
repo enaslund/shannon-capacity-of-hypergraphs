@@ -34,7 +34,7 @@ On the lower side, finite-alphabet quotient constructions and weighted sunflower
 ### Connections and transfers
 
 - **Four-vertex case ($K_4^{(3)}$):** See [k4.md](k4.md) for the dedicated bounds and transfers ($2\thinspace\Theta(K_4^{(3)}) \le \Theta(C_3)^2$, `sunflower_of_four`).
-- **Weighted sunflower cutoff:** $c_3 = \min\lbrace v \ge 1 : \Theta(\mathrm{SF_3}; v, 1) = v \rbrace$ (see [sunflowers.md](sunflowers.md)).
+- **Weighted sunflower cutoff:** $c_3 = \min\lbrace v \ge 1 : \Theta(\mathrm{SF_3}; v, 1) = v \rbrace$ (see [3-sunflowers.md](3-sunflowers.md)).
 - **Ordered unique-maximum variant:** The ordered relation $O_n$ satisfies $o_n \le k_n \le (1 + 1/n)^n o_n$ and converges to the same constant $\lim_n o_n = c_3$ (see [ordered-maximum.md](ordered-maximum.md)).
 - **Open problem:** Whether $c_3 = \sup_n \Theta(K_n^{(3)}) = \sqrt{10}$ remains open (Conjecture 1.2 in [OPEN_PROBLEMS.md](../OPEN_PROBLEMS.md)).
 
